@@ -1,0 +1,21 @@
+# 英国银行 / 汇款 / Krak
+# 从 PassWall 对应分流导出；在 Loon 中单独选择对应国家策略。
+# DOMAIN-KEYWORD 保留原有未加前缀的 PassWall 域名匹配语义。
+DOMAIN-SUFFIX,lloydsbank.com
+DOMAIN-SUFFIX,lloydsbank.co.uk
+DOMAIN-SUFFIX,monzo.com
+DOMAIN-SUFFIX,monzo.me
+DOMAIN-SUFFIX,taptapsend.com
+DOMAIN-SUFFIX,lemfi.com
+DOMAIN-KEYWORD,ee.co.uk
+DOMAIN-KEYWORD,www.taptapsend.com
+DOMAIN-KEYWORD,taptapsend.com
+DOMAIN-KEYWORD,api.taptapsend.com
+DOMAIN-KEYWORD,taptapsend.onelink.me
+DOMAIN-KEYWORD,taptapsend.zendesk.com
+DOMAIN,taptapsend.onelink.me
+DOMAIN,taptapsend.zendesk.com
+DOMAIN-KEYWORD,app.lemonade.finance
+DOMAIN-KEYWORD,vfgb.idemia.io
+DOMAIN-SUFFIX,krak.app
+DOMAIN-SUFFIX,kraken.com
