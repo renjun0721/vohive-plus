@@ -1,0 +1,13 @@
+# 德国 O2 / Norma、OKX、Coinbase
+# 在 Loon 的 Remote Rule 中将本列表绑定到德国策略组。
+# 规则仅包含公开域名，不包含节点、账户或密钥。
+DOMAIN-SUFFIX,o2online.de
+DOMAIN-SUFFIX,o2.de
+DOMAIN-SUFFIX,norma-connect.de
+DOMAIN,static.spectrum.telefonica.de
+DOMAIN-SUFFIX,o9.de
+DOMAIN,library.telefonica.de
+DOMAIN-SUFFIX,okx.com
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,coinbase.com
+DOMAIN-SUFFIX,coinbasecdn.net
