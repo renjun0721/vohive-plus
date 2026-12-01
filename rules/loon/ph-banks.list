@@ -1,0 +1,19 @@
+# 菲律宾银行 / GCash / MEXC
+# 从 PassWall 对应分流导出；在 Loon 中单独选择对应国家策略。
+# DOMAIN-KEYWORD 保留原有未加前缀的 PassWall 域名匹配语义。
+DOMAIN-SUFFIX,gcash.com
+DOMAIN-SUFFIX,mynt.xyz
+DOMAIN-SUFFIX,mynt.com.ph
+DOMAIN-KEYWORD,mexc.com
+DOMAIN-KEYWORD,mexc.link
+DOMAIN-KEYWORD,mexc.app
+DOMAIN-KEYWORD,mexc.live
+DOMAIN-KEYWORD,mexc.zone
+DOMAIN-KEYWORD,mxc.com
+DOMAIN-KEYWORD,mxc.ai
+DOMAIN-KEYWORD,mexc-api.com
+DOMAIN-KEYWORD,mexcapi.com
+DOMAIN-KEYWORD,mexccdn.com
+DOMAIN-KEYWORD,mxcapi.com
+DOMAIN-KEYWORD,mexc.co
+DOMAIN-KEYWORD,mexc.io
