@@ -1,0 +1,7 @@
+# VoHive / Groundwire 私有网络访问
+# Loon 远程规则订阅：将本列表绑定到你的 Tailscale 节点或策略组。
+# 策略由 Loon 添加订阅时选择，本文件不固定节点名称。
+# Tailscale 节点须允许 UDP，并接受已获批的子网路由。
+DOMAIN,vohive.721609.xyz
+IP-CIDR,100.71.142.28/32,no-resolve
+IP-CIDR,192.168.100.1/32,no-resolve
