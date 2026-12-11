@@ -1,7 +1,6 @@
 package imscore
 
 import (
-	"context"
 	"fmt"
 	"strings"
 	"time"
@@ -18,6 +17,8 @@ type portSFailoverCause struct {
 
 func (cause portSFailoverCause) policy() string {
 	switch cause.reason {
+	case giffgaffPortSUnavailable:
+		return "giffgaff_port_s_unavailable"
 	case "downlink_validation_timeout":
 		return "vodafone_uk_downlink_validation"
 	case portSTransportTimeoutFailure:
@@ -81,7 +82,7 @@ func (s *Service) recoverPortSOnAlternate(failedRegistrar, next string, cause po
 		"previous", failedRegistrar, "next", next,
 		"failure_at", cause.observedAt, "deprioritized_until", cause.deprioritizedUntil)
 	baseline := s.captureDownlinkCheckpoint()
-	ctx, cancel := context.WithTimeout(context.Background(), pcscfInitialRegistrationTimeout)
+	ctx, cancel := s.recoveryRegistrationContext()
 	err := s.registerLocked(ctx)
 	cancel()
 	if err != nil {
@@ -182,5 +183,5 @@ func (s *Service) requestFreshRuntimeAfterPortSFailure(registrar string, cause p
 		"device", s.DeviceID(), "policy", cause.policy(),
 		"pcscf", registrar, "reason", reason,
 		"failure_at", cause.observedAt, "deprioritized_until", cause.deprioritizedUntil)
-	s.reportRegistrationRuntimeError(err)
+	s.reportRegistrationRuntimeError(s.giffgaffRecoveryRetryError(err))
 }

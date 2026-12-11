@@ -1268,9 +1268,16 @@ func (s *Service) scheduleRegistrationRefresh(expires time.Duration) {
 }
 
 func (s *Service) refreshRegistration() {
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancel := s.recoveryRegistrationContext()
 	defer cancel()
-	if err := s.Register(ctx); err != nil {
+	// StopCurrent may be called while the registration owner holds registerMu.
+	// A maintenance goroutine counted in networkDone must be able to leave
+	// that queue on stop, otherwise the owner and shutdown wait for each other.
+	if !s.lockMaintenanceRegistration(ctx) {
+		return
+	}
+	defer s.registerMu.Unlock()
+	if err := s.registerLocked(ctx); err != nil {
 		logRegisterRetryAttemptFailure(s.DeviceID(), "periodic", err)
 		s.reportRegistrationRuntimeError(fmt.Errorf("imscore: registration refresh failed: %w", err))
 	}

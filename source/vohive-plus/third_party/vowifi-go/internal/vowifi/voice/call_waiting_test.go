@@ -79,7 +79,9 @@ func TestTUECWTimeoutSends480Cause19(t *testing.T) {
 	var last imscore.InboundVoiceResponse
 	for time.Now().Before(deadline) {
 		last = secondResponder.lastResponse()
-		if last.StatusCode == 480 {
+		// Sending 480 precedes removing the call; wait for both asynchronous
+		// effects rather than racing the cleanup immediately after the reply.
+		if last.StatusCode == 480 && agent.callByID(second.CallID) == nil {
 			break
 		}
 		time.Sleep(10 * time.Millisecond)

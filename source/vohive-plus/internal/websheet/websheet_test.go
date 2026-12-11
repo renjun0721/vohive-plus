@@ -208,9 +208,12 @@ func TestSessionExpires(t *testing.T) {
 		TTL: time.Minute,
 		Now: func() time.Time { return now },
 	})
-	s, err := b.Create(context.Background(), Request{URL: "https://example.com/"})
+	s, err := b.Create(context.Background(), Request{URL: "https://203.0.113.10/"})
 	if err != nil {
 		t.Fatal(err)
+	}
+	if _, err := b.Get(s.Info().ID); err != nil {
+		t.Fatalf("Get live session: %v", err)
 	}
 	now = now.Add(2 * time.Minute)
 	if _, err := b.Get(s.Info().ID); !errors.Is(err, ErrNotFound) {

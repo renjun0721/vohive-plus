@@ -25,7 +25,7 @@ func (s *Service) startReplacementDownlinkWatch(baseline downlinkCheckpoint) {
 func (s *Service) watchReplacementDownlink(baseline downlinkCheckpoint, delay time.Duration) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.stopped() || s.regState != regRegistered || !usesVodafoneUKPortSResetRecovery(s.cfg) ||
+	if s.stopped() || s.regState != regRegistered || !usesPortSRegistrarRecovery(s.cfg) ||
 		!s.registrarPenalties.recoveryNeedsDownlinkValidation() || !s.protectedSMSPushRequiredLocked() ||
 		s.downlinkEvidenceSinceLocked(baseline) != "" {
 		return

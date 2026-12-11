@@ -9,7 +9,7 @@ import (
 )
 
 func TestIPSec3GPPListenerAppliesTCPMSS(t *testing.T) {
-	base, err := net.ListenTCP("tcp4", &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1)})
+	base, err := (&SystemIMSNetwork{}).ListenTCP(&net.TCPAddr{IP: net.IPv4(127, 0, 0, 1)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -19,6 +19,9 @@ func TestIPSec3GPPListenerAppliesTCPMSS(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer listener.Close()
+	if got := socketTCPMSS(t, base); got != ipsec3gppTCPMSS {
+		t.Fatalf("listener TCP MSS = %d, want %d", got, ipsec3gppTCPMSS)
+	}
 	accepted := make(chan net.Conn, 1)
 	acceptErr := make(chan error, 1)
 	go func() {
@@ -39,13 +42,14 @@ func TestIPSec3GPPListenerAppliesTCPMSS(t *testing.T) {
 		t.Fatal(err)
 	case conn := <-accepted:
 		defer conn.Close()
-		if got := socketTCPMSS(t, conn); got != ipsec3gppTCPMSS {
-			t.Fatalf("accepted TCP MSS = %d, want %d", got, ipsec3gppTCPMSS)
+		// The negotiated effective MSS may be lower due to TCP options or peer limits.
+		if got := socketTCPMSS(t, conn); got <= 0 || got > ipsec3gppTCPMSS {
+			t.Fatalf("accepted TCP MSS = %d, want positive and <= %d", got, ipsec3gppTCPMSS)
 		}
 	}
 }
 
-func socketTCPMSS(t *testing.T, conn net.Conn) int {
+func socketTCPMSS(t *testing.T, conn any) int {
 	t.Helper()
 	syscallConn, ok := conn.(syscall.Conn)
 	if !ok {

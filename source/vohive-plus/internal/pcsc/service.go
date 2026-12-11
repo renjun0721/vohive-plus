@@ -208,22 +208,6 @@ func (service *Service) ReadIdentity(ctx context.Context, selector Selector, pin
 	return session.readIdentity(ctx, pin)
 }
 
-func MatchReader(readers []Reader, selector Selector) (Reader, bool) {
-	path := strings.TrimSpace(selector.USBPath)
-	name := strings.TrimSpace(selector.ReaderName)
-	for _, reader := range readers {
-		if path != "" && reader.USBPath == path {
-			return reader, true
-		}
-	}
-	for _, reader := range readers {
-		if name != "" && reader.Name == name {
-			return reader, true
-		}
-	}
-	return Reader{}, false
-}
-
 func requireService(service *Service) error {
 	if service == nil || service.backend == nil {
 		return ErrUnavailable

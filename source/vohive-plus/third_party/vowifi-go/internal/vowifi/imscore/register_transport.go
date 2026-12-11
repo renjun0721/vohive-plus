@@ -491,6 +491,9 @@ func (s *Service) completePortSRecovery(err error, bindingPreserved bool) {
 		}
 		return
 	}
+	if s.queueGiffgaffPortSUnavailable(err) {
+		return
+	}
 	backoff := s.recordPortSRecoveryFailure(err, time.Now())
 	if s.portSPushReady.Load() {
 		// The failed REGISTER itself may have prompted this connection.

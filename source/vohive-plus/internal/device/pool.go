@@ -260,6 +260,7 @@ type Pool struct {
 	runtimeQMIAttachments map[string]config.DeviceConfig
 	pcscService           *pcsc.Service
 	pcscReconcileMu       sync.Mutex
+	pcscReaderClaims      map[*Worker]pcsc.Reader
 	roamingOperators      *roamingOperatorManager
 }
 
@@ -371,6 +372,11 @@ func (p *Pool) workerLifecycleOwnerCurrent(owner workerLifecycleOwner) bool {
 }
 
 func (p *Pool) registerWorkerStarting(worker *Worker) error {
+	return p.registerWorkerStartingChecked(worker, nil)
+}
+
+// Resource checks and publication share the pool lock.
+func (p *Pool) registerWorkerStartingChecked(worker *Worker, check func() error) error {
 	if p == nil || worker == nil || strings.TrimSpace(worker.ID) == "" {
 		return fmt.Errorf("worker_nil")
 	}
@@ -381,6 +387,12 @@ func (p *Pool) registerWorkerStarting(worker *Worker) error {
 	if current := p.workers[worker.ID]; current != nil && current != worker {
 		p.mu.Unlock()
 		return fmt.Errorf("设备已存在")
+	}
+	if check != nil {
+		if err := check(); err != nil {
+			p.mu.Unlock()
+			return err
+		}
 	}
 	if worker.generation == 0 {
 		worker.generation = p.nextWorkerGenerationLocked(worker.ID)
@@ -1172,14 +1184,21 @@ func (p *Pool) confirmSIMRemovedForOwner(owner workerLifecycleOwner, source stri
 	}
 	_ = w.RefreshRuntime(ctx, "sim_removed")
 	p.clearDesiredVoWiFiRecoverState(deviceID)
-	if !p.IsVoWiFiActive(deviceID) {
-		return
-	}
-	logger.Warn("检测到 SIM 已拔出，自动停止 VoWiFi", "device", deviceID, "source", source)
+	p.stopNativeVoLTE(deviceID, "sim_removed")
 	if !p.workerLifecycleOwnerCurrent(owner) {
 		return
 	}
-	if err := p.voWiFiHost().Disable(baseCtx, deviceID, "sim_removed", false); err != nil {
+	// Bounded: this runs under the device and policy transition locks.
+	stopCtx, cancel := context.WithTimeout(baseCtx, voWiFiStopWaitTimeout)
+	defer cancel()
+	err = nil
+	if p.GetVoWiFiAppForDevice(deviceID) != nil {
+		logger.Warn("检测到 SIM 已拔出，自动停止 VoWiFi", "device", deviceID, "source", source)
+		err = p.voWiFiHost().Disable(stopCtx, deviceID, "sim_removed", false)
+	} else {
+		err = p.voWiFiHost().StopOrDrain(stopCtx, deviceID, "sim_removed", false)
+	}
+	if err != nil && !vowifihost.IsCleanupOnlyError(err) {
 		logger.Warn("SIM 拔出后停止 VoWiFi 失败", "device", deviceID, "source", source, "err", err)
 	}
 }
@@ -1322,6 +1341,17 @@ func (p *Pool) RemoveWorker(deviceID string) error {
 var errWorkerInitializationPending = errors.New("worker initialization pending")
 
 func (p *Pool) removeWorkerForPolicyTransition(deviceID string) error {
+	// Cancel and drain startup before removing the hardware it still owns.
+	stopCtx, cancel := p.voWiFiStopContext()
+	err := p.voWiFiHost().Disable(stopCtx, deviceID, "remove_worker", false)
+	cancel()
+	if vowifihost.IsCleanupOnlyError(err) {
+		logger.Error("移除设备：旧 VoWiFi 任务已退出但本地清理失败，继续移除", "device", deviceID, "err", err)
+		err = nil
+	}
+	if err != nil {
+		return err
+	}
 	p.cancelWorkerLifecycleTimers(deviceID)
 	p.mu.Lock()
 	worker := p.workers[deviceID]
@@ -1927,7 +1957,10 @@ func (p *Pool) rescanAndReconnect(opts rescanReconnectOptions) error {
 			if p.lifecycle != nil {
 				p.lifecycle.BeginRecovery(md.ID, LifecyclePhaseWorkerStarting, "rescan_reinitialize", qmiLifecycleRecoveryTTL)
 			}
-			_ = p.RemoveWorker(md.ID)
+			if err := p.RemoveWorker(md.ID); err != nil {
+				logger.Warn("旧 Worker 未能安全停止，暂缓重建", "device", md.ID, "err", err)
+				continue
+			}
 			cfg := md
 			if !useQMI {
 				if hw.NetInterface != "" {
@@ -2017,7 +2050,10 @@ func (p *Pool) rescanAndReconnect(opts rescanReconnectOptions) error {
 				if p.lifecycle != nil {
 					p.lifecycle.BeginRecovery(md.ID, LifecyclePhaseWorkerStarting, "rescan_port_change", qmiLifecycleRecoveryTTL)
 				}
-				_ = p.RemoveWorker(md.ID)
+				if err := p.RemoveWorker(md.ID); err != nil {
+					logger.Warn("旧 Worker 未能安全停止，暂缓重建", "device", md.ID, "err", err)
+					continue
+				}
 				cfg := md
 				if !useQMI {
 					if hw.NetInterface != "" {
@@ -2059,7 +2095,10 @@ func (p *Pool) rescanAndReconnect(opts rescanReconnectOptions) error {
 			if p.lifecycle != nil {
 				p.lifecycle.BeginRecovery(md.ID, LifecyclePhaseUSBWait, "rescan_device_missing", qmiLifecycleRecoveryTTL)
 			}
-			_ = p.RemoveWorker(md.ID)
+			if err := p.RemoveWorker(md.ID); err != nil {
+				logger.Warn("旧 Worker 未能安全停止，暂缓重建", "device", md.ID, "err", err)
+				continue
+			}
 		}
 	}
 
@@ -2107,11 +2146,19 @@ func (p *Pool) RebuildWorker(deviceID string) error {
 	// 先停止 VoWiFi（如有），并让任何正在启动中的旧实例失效。
 	p.voWiFiHost().InvalidateRuntime(deviceID, "rebuild_worker")
 	if err := p.DisableVoWiFi(deviceID); err != nil {
+		if vowifihost.IsOldTaskRunning(err) {
+			// The old VoWiFi task still uses the modem: rebuilding now would
+			// let the new Worker operate it at the same time.
+			return fmt.Errorf("RebuildWorker 中止，旧 VoWiFi 任务未退出: %w", err)
+		}
 		logger.Warn("RebuildWorker 停止旧 VoWiFi 失败", "device", deviceID, "err", err)
 	}
 
 	// 移除旧 Worker
 	if err := p.RemoveWorker(deviceID); err != nil {
+		if vowifihost.IsOldTaskRunning(err) {
+			return fmt.Errorf("RebuildWorker 中止，旧 VoWiFi 任务未退出: %w", err)
+		}
 		logger.Warn("RebuildWorker 移除旧 Worker 失败", "device", deviceID, "err", err)
 	}
 	time.Sleep(1 * time.Second) // 等待资源释放
@@ -2332,7 +2379,7 @@ func configureWorkerAPDUArbiter(w *Worker, qmiTransport esim.QMIAPDUTransport) {
 func newESIMManagerForWorker(
 	w *Worker,
 	qmiTransport esim.QMIAPDUTransport,
-	onBefore func(esim.SwitchOperation, string) uint64,
+	onBefore func(esim.SwitchOperation, string) (uint64, error),
 	onAfter func(uint64),
 	onFailed func(uint64, error),
 	onDegraded func(uint64, esim.SwitchPhase, error),
@@ -2342,9 +2389,9 @@ func newESIMManagerForWorker(
 		return nil, fmt.Errorf("worker 不能为空")
 	}
 
-	var beforeWithOperation func(esim.SwitchOperation, string) uint64
+	var beforeWithOperation func(esim.SwitchOperation, string) (uint64, error)
 	if onBefore != nil {
-		beforeWithOperation = func(operation esim.SwitchOperation, targetICCID string) uint64 {
+		beforeWithOperation = func(operation esim.SwitchOperation, targetICCID string) (uint64, error) {
 			return onBefore(operation, targetICCID)
 		}
 	}
@@ -2647,7 +2694,9 @@ func (p *Pool) ShutdownContext(ctx context.Context) error {
 	devIDs := p.voWiFiHost().InstanceIDs()
 	for _, devID := range devIDs {
 		logger.Info("正在关闭 VoWiFi", "device", devID)
-		_ = p.stopVoWiFiAppForTeardown(ctx, devID, "shutdown")
+		if err := p.voWiFiHost().Disable(ctx, devID, "shutdown", false); err != nil && !vowifihost.IsCleanupOnlyError(err) {
+			return fmt.Errorf("关闭前旧 VoWiFi 任务未退出: %w", err)
+		}
 	}
 
 	mappingErr := p.removeAllDynamicInterfaceMappings(ctx)

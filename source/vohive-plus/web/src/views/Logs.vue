@@ -224,7 +224,7 @@ watch(levelFilter, () => {
     <div class="ui-card overflow-hidden">
       <div
         ref="logContainer"
-        class="h-[60vh] overflow-auto font-mono text-sm bg-gray-900 dark:bg-black text-gray-100 p-4"
+        class="mobile-log-view h-[60vh] overflow-auto font-mono text-sm bg-gray-900 dark:bg-black text-gray-100 p-4"
       >
         <div v-if="filteredLogs.length === 0" class="text-gray-500 text-center py-8">
           {{ connected ? '等待日志...' : '未连接到日志流' }}
@@ -232,7 +232,7 @@ watch(levelFilter, () => {
         <div
           v-for="(log, idx) in filteredLogs"
           :key="idx"
-          class="py-0.5 hover:bg-white/5 px-2 -mx-2 rounded whitespace-nowrap"
+          class="mobile-log-line py-0.5 hover:bg-white/5 px-2 -mx-2 rounded whitespace-nowrap"
         >
           <span class="text-gray-500">[{{ formatDateTime(log.time) }}]</span>
           <span class="font-bold ml-1 inline-block w-14" :class="getLevelClass(log.level)">{{ log.level.toUpperCase().padEnd(5) }}</span>

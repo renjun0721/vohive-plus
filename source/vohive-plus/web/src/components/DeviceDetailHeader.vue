@@ -19,7 +19,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="ui-card p-6">
+  <div class="device-detail-header ui-card p-6">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="min-w-0">
         <div class="flex items-center gap-3">
@@ -35,7 +35,7 @@ const emit = defineEmits<{
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="device-detail-actions flex flex-wrap items-center gap-2">
         <el-button v-if="device?.vowifi_enabled" :loading="reconnectingVoWiFi" @click="emit('reconnect-vowifi')" class="ui-glass-border !border-0">
           <el-icon><ArrowSync24Regular /></el-icon>
           重连 VoWiFi

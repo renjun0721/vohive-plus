@@ -163,6 +163,7 @@ func (s *Service) dispatchInboundSIPMessageWithPeer(
 	reply func(string) error,
 	peer net.Conn,
 ) error {
+	s.traceVoiceProtocol("接收", raw, nil)
 	s.UpdateLastPingAt()
 	s.signalTCPKeepalivePong()
 	s.inboundSIPParsedMessage.Add(1)

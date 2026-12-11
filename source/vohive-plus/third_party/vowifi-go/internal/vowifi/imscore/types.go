@@ -130,18 +130,28 @@ func (n *SystemIMSNetwork) LookupSRV(ctx context.Context, service, proto, name s
 // DialContext dials a TCP connection.
 func (n *SystemIMSNetwork) DialContext(ctx context.Context, network, addr string) (net.Conn, error) {
 	var d net.Dialer
+	d.SetMultipathTCP(false)
 	return d.DialContext(ctx, network, addr)
 }
 
 // DialTCPContext dials TCP from an explicit local IMS address and port.
 func (n *SystemIMSNetwork) DialTCPContext(ctx context.Context, local, remote *net.TCPAddr) (net.Conn, error) {
 	dialer := net.Dialer{LocalAddr: local}
+	dialer.SetMultipathTCP(false)
 	return dialer.DialContext(ctx, "tcp", remote.String())
 }
 
 // ListenTCP listens for TCP connections.
 func (n *SystemIMSNetwork) ListenTCP(addr *net.TCPAddr) (net.Listener, error) {
-	return net.ListenTCP("tcp", addr)
+	// IMS IPsec port reservations and TCP_MAXSEG require ordinary TCP sockets.
+	// Do not inherit MPTCP defaults from Go or GODEBUG on the host.
+	var lc net.ListenConfig
+	lc.SetMultipathTCP(false)
+	address := ":0"
+	if addr != nil {
+		address = addr.String()
+	}
+	return lc.Listen(context.Background(), "tcp", address)
 }
 
 // ListenPacket listens for UDP packets.
@@ -315,6 +325,10 @@ type Service struct {
 	reginfoAOR             string
 
 	stop chan struct{}
+	// pcscfRecoveryWG tracks the 503 P-CSCF recovery goroutine; StopCurrent
+	// waits for it because its registration may still use the SIM for AKA.
+	pcscfRecoveryWG sync.WaitGroup
+	stopOnce        sync.Once
 
 	// RFC 3842 MWI subscription. Independent of the RFC 3680 reg dialog.
 	mwiSubscriptionDialog        registrationSubscriptionDialog

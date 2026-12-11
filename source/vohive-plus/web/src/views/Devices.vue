@@ -69,6 +69,7 @@ const statusFilter = ref<'all' | 'online' | 'offline'>('all')
 const sortKey = ref<'name' | 'signal'>('name')
 const sortDir = ref<'asc' | 'desc'>('asc')
 const selectedId = ref('')
+const mobileDeviceListOpen = ref(false)
 const selectedDetail = ref<DeviceOverviewItem | null>(null)
 const detailLoading = ref(false)
 const detailError = ref<AppError | null>(null)
@@ -843,6 +844,7 @@ function scheduleRefreshDeviceViews(delayMs: number) {
 async function selectDevice(id: string) {
   const next = String(id || '').trim()
   if (!next) return
+  mobileDeviceListOpen.value = false
   if (selectedId.value === next && selectedDetail.value) return
   selectedId.value = next
   hasAutoSelected.value = true
@@ -1401,6 +1403,13 @@ async function copyText(text: string) {
     />
 
     <div class="devices-layout">
+      <button v-if="devices.length" type="button" class="mobile-device-picker"
+        :aria-expanded="mobileDeviceListOpen || !selectedDevice" aria-controls="device-picker-list"
+        @click="mobileDeviceListOpen = !mobileDeviceListOpen">
+        <span><small>当前设备 · {{ devices.length }} 台</small><strong>{{ selectedDevice?.name || selectedDevice?.id || '选择设备' }}</strong></span>
+        <span class="mobile-device-picker-action">{{ mobileDeviceListOpen ? '收起列表' : '切换设备' }} <span aria-hidden="true">{{ mobileDeviceListOpen ? '⌃' : '⌄' }}</span></span>
+      </button>
+      <div id="device-picker-list" class="device-picker-panel" :class="{ 'is-collapsed': selectedDevice && !mobileDeviceListOpen }">
       <DeviceListPanel
         :loading="loading"
         :query="query"
@@ -1417,8 +1426,9 @@ async function copyText(text: string) {
         @update:sort-dir="sortDir = $event"
         @select-device="selectDevice"
       />
+      </div>
 
-      <div v-if="selectedDevice" class="space-y-6">
+      <div v-if="selectedDevice" class="device-detail-panel space-y-6">
         <DeviceDetailHeader
           :device="selectedDevice"
           :rotating="rotating"
@@ -1534,6 +1544,18 @@ async function copyText(text: string) {
 <style scoped>
 .devices-page {
   container-type: inline-size;
+  min-width: 0;
+}
+.device-picker-panel, .device-detail-panel { min-width: 0; }
+.mobile-device-picker { display: none; }
+@media (max-width: 979px) {
+  .device-picker-panel.is-collapsed { display: none; }
+  .mobile-device-picker { width: 100%; min-height: 72px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--next-line); border-radius: 20px; background: var(--next-panel); text-align: left; }
+  .mobile-device-picker > span:first-child { min-width: 0; display: grid; gap: 4px; }
+  .mobile-device-picker small { color: var(--next-muted); font-size: 12px; }
+  .mobile-device-picker strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+  .mobile-device-picker-action { flex-shrink: 0; color: var(--next-accent); font-size: 13px; }
+  .devices-layout { gap: 16px; }
 }
 
 .devices-layout {

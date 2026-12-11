@@ -107,6 +107,12 @@ func parseSIPMessage(raw string) (sip.Message, error) {
 
 func newSIPParser() *sip.Parser {
 	parsers := maps.Clone(sip.DefaultHeadersParser())
+	for _, name := range []string{"via", "v"} {
+		base := parsers[name]
+		parsers[name] = func(headerName []byte, value string) (sip.Header, error) {
+			return base(headerName, normalizeViaQuotedTokens(value))
+		}
+	}
 	for _, name := range []string{"to", "t", "from", "f", "contact", "m", "route", "record-route", "refer-to", "referred-by"} {
 		base := parsers[name]
 		parsers[name] = func(headerName []byte, value string) (sip.Header, error) {

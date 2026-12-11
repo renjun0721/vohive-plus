@@ -30,7 +30,7 @@ func (err *registrarRecoveryRetryError) RetryAt() time.Time { return err.retryAt
 // A replacement service must not reset the recovery attempt count when its
 // initial REGISTER fails. Ordinary startup and other carriers stay unchanged.
 func (s *Service) scheduleInitialRecoveryFailure(err error) error {
-	if err == nil || !usesVodafoneUKPortSResetRecovery(s.cfg) || errors.Is(err, context.Canceled) {
+	if err == nil || !usesPortSRegistrarRecovery(s.cfg) || errors.Is(err, context.Canceled) {
 		return err
 	}
 	var scheduled interface{ RetryAt() time.Time }

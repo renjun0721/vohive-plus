@@ -1,0 +1,87 @@
+{
+  "version": "0.1.25-personal-classic",
+  "binary_sha256": "d49673cf3a9129169462f4a606361fdda864d15e4800b4bcf6dfccd14b691aad",
+  "source_commit": "c5a588b326b9b3193c5d84d92e3b40733b093dfd",
+  "tests": [
+    {
+      "name": "qmi-manager-race",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/qmi-manager-race.log",
+      "log_sha256": "291fc81794690f7661cf777b8d5fb0b9cc5058df4cf218c506201b69ae7391fd"
+    },
+    {
+      "name": "backend",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/backend.log",
+      "log_sha256": "037adc3755d225d2a8518f8d0218ad7d419a9686e9e2886cf833babf1434545b"
+    },
+    {
+      "name": "targeted-race",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/targeted-race.log",
+      "log_sha256": "9b2003d10e5ce0b56011673271a9ce4cd25e68126f5e2a761df4dc166eaf4ee5"
+    },
+    {
+      "name": "ims",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/ims.log",
+      "log_sha256": "4968f7f668fc35ef11e7481c8bf5030f6defe80520fb4e7a5eb1468b87d80736"
+    },
+    {
+      "name": "retained-ims-race",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/retained-ims-race.log",
+      "log_sha256": "9b0760cb2e479dc38aed7c48f4505a4b51bd130fb112a91b631463afe6372517"
+    },
+    {
+      "name": "voice-race",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/voice-race.log",
+      "log_sha256": "c031a300a9d2d1162a3e244cd13bc0a800583093a960d507281a20446f981b96"
+    },
+    {
+      "name": "vet",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/vet.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "vet",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/qmi-vet.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "third-party QMI manager"
+    },
+    {
+      "name": "groundwire-race",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/groundwire-race.log",
+      "log_sha256": "21eaf8685b80386dbfa9ff48c8205476620a49977c2df40fd15e64042246a8fb"
+    },
+    {
+      "name": "native-codec",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/native-codec.log",
+      "log_sha256": "e8fa21d800ecf544b1f5e93efc43329d09c11d1b7f346caf62566821e8e294a4"
+    },
+    {
+      "name": "deployment-version",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/deployment-version.log",
+      "log_sha256": "b88bfba870c1e0b71574156643963e27326ff57c775aabd98c98f1771a9e0be3"
+    },
+    {
+      "name": "final-image-native-codecs",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-025/final-image-codec.log",
+      "log_sha256": "a44da24508f5abe413a666ece122f1840ef91690daa705bd48c6299d25ee557a"
+    }
+  ],
+  "frontend_changed": false,
+  "real_sms_calls_or_notifications_tested": false,
+  "limitations": [
+    "Backend suite has two opt-in audio fixture skips; synthetic native codec check passed separately.",
+    "External recorded-audio fixture remains unconfigured.",
+    "No real carrier SMS, notification delivery or calls performed."
+  ]
+}

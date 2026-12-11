@@ -36,6 +36,7 @@ import (
 	proxytraffic "github.com/yibaiba/hideck/internal/proxy/traffic"
 	"github.com/yibaiba/hideck/internal/volte"
 	vwebsheet "github.com/yibaiba/hideck/internal/websheet"
+	"github.com/yibaiba/hideck/internal/workflow"
 	"github.com/yibaiba/hideck/pkg/smscodec"
 
 	"github.com/spf13/viper"
@@ -116,6 +117,7 @@ type Server struct {
 	feishuQR                *notify.FeishuQRService
 	commandCenter           *commandcenter.Service
 	automaticTasks          automaticTaskService
+	workflows               *workflow.Service
 	balance                 *balance.Service
 	carrierRules            carrierRuleStore
 	websheets               *vwebsheet.Broker
@@ -187,6 +189,7 @@ func New(cfg *config.Config, pool *device.Pool, fs http.FileSystem, proxyMgr *se
 	s.backendSwitch = newDeviceBackendSwitchService(pool, configPath)
 	s.initializeCommandCenter()
 	s.initializeAutomaticTasks()
+	s.initializeWorkflows()
 	if cfg.Web.PasswordSource == config.WebPasswordSourceEnvironment && s.passwordStatus("").ChangeRequired {
 		logger.Warn("Web 登录密码由环境变量注入且强度不足，请修改后重启服务", "environment_variable", config.WebPasswordEnvironmentVariable)
 	}
@@ -540,6 +543,7 @@ func (s *Server) newRouter() *gin.Engine {
 		// ===== 命令中心与余额查询 =====
 		s.registerCommandCenterRoutes(api)
 		s.registerAutomaticTaskRoutes(api)
+		s.registerWorkflowRoutes(api)
 	}
 	return r
 }
@@ -581,6 +585,10 @@ func isCommandEventStreamPath(path string) bool {
 }
 
 func (s *Server) Shutdown(ctx context.Context) error {
+	var workflowErr error
+	if s.workflows != nil {
+		workflowErr = s.workflows.Stop(ctx)
+	}
 	var automaticTaskErr error
 	if s.automaticTasks != nil {
 		automaticTaskErr = s.automaticTasks.Stop(ctx)
@@ -603,7 +611,7 @@ func (s *Server) Shutdown(ctx context.Context) error {
 	httpServer, httpsServer := s.httpSrv, s.httpsSrv
 	s.httpSrvMu.Unlock()
 	if httpServer == nil && httpsServer == nil {
-		return errors.Join(automaticTaskErr, phoneErr)
+		return errors.Join(workflowErr, automaticTaskErr, phoneErr)
 	}
 	shutdownErrors := make(chan error, 2)
 	shutdownCount := 0
@@ -615,7 +623,7 @@ func (s *Server) Shutdown(ctx context.Context) error {
 		shutdownCount++
 		go func() { shutdownErrors <- httpsServer.Shutdown(ctx) }()
 	}
-	result := errors.Join(automaticTaskErr, phoneErr)
+	result := errors.Join(workflowErr, automaticTaskErr, phoneErr)
 	for range shutdownCount {
 		result = errors.Join(result, <-shutdownErrors)
 	}

@@ -8,7 +8,7 @@ async function source(path: string) {
 
 test('personal console extends the original VoHive identity', async () => {
   const [shell,login,header,settings]=await Promise.all(['../src/layouts/AuthenticatedShell.vue','../src/views/Login.vue','../src/components/PageHeader.vue','../src/views/Settings.vue'].map(source))
-  assert.match(shell, /sidebar-brand-title">VoHive/); assert.match(shell, /classic-plus/); assert.match(login, /VoHive Plus/); assert.match(header, /title/); assert.match(settings, /title="系统设置"/);
+  assert.match(shell, /<strong>VoHive/); assert.match(shell, /<small>Plus/); assert.match(login, /VoHive Plus/); assert.match(header, /title/); assert.match(settings, /title="系统设置"/);
 })
 
 test('frontend integration identifiers use the HiDeck namespace', async () => {

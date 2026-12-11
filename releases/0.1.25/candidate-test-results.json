@@ -1,0 +1,202 @@
+[
+  {
+    "name": "qmi-manager-race",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-json",
+      "-race",
+      "-count=3",
+      "-timeout=180s",
+      "./pkg/manager"
+    ],
+    "cwd": "/build/candidate-025-personal/third_party/quectel-qmi-go",
+    "exit_code": 0,
+    "elapsed_seconds": 8.16,
+    "test_events": {
+      "pass": 543,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "291fc81794690f7661cf777b8d5fb0b9cc5058df4cf218c506201b69ae7391fd"
+  },
+  {
+    "name": "backend",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-json",
+      "-tags=with_utls,nomsgpack",
+      "-count=1",
+      "-timeout=240s",
+      "./..."
+    ],
+    "cwd": "/build/candidate-025-personal",
+    "exit_code": 0,
+    "elapsed_seconds": 74.39,
+    "test_events": {
+      "pass": 2739,
+      "fail": 0,
+      "skip": 2
+    },
+    "failed_tests": [],
+    "skipped_tests": [
+      "github.com/yibaiba/hideck/internal/audiotranscode/TestPersonalNativeCodecsWithSyntheticAudio",
+      "github.com/yibaiba/hideck/internal/audiotranscode/TestNativeTranscodeWhenConfigured"
+    ],
+    "log_sha256": "037adc3755d225d2a8518f8d0218ad7d419a9686e9e2886cf833babf1434545b"
+  },
+  {
+    "name": "targeted-race",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-json",
+      "-race",
+      "-tags=with_utls,nomsgpack",
+      "-count=2",
+      "-timeout=240s",
+      "./internal/api",
+      "./internal/device",
+      "./internal/pcsc",
+      "./internal/qmi",
+      "./internal/db",
+      "./internal/notify",
+      "./internal/smsnotify",
+      "./internal/esim",
+      "./internal/workflow",
+      "./internal/websheet",
+      "./pkg/smscodec"
+    ],
+    "cwd": "/build/candidate-025-personal",
+    "exit_code": 0,
+    "elapsed_seconds": 155.41,
+    "test_events": {
+      "pass": 3672,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "9b2003d10e5ce0b56011673271a9ce4cd25e68126f5e2a761df4dc166eaf4ee5"
+  },
+  {
+    "name": "ims",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-json",
+      "-race",
+      "-count=1",
+      "-timeout=240s",
+      "./internal/vowifi/imscore"
+    ],
+    "cwd": "/build/candidate-025-personal/third_party/vowifi-go",
+    "exit_code": 0,
+    "elapsed_seconds": 16.68,
+    "test_events": {
+      "pass": 990,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "4968f7f668fc35ef11e7481c8bf5030f6defe80520fb4e7a5eb1468b87d80736"
+  },
+  {
+    "name": "retained-ims-race",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-json",
+      "-race",
+      "-count=20",
+      "-timeout=180s",
+      "-run",
+      "TestGiffgaff|TestIMSQuotedViaTokenPreservesResponseBranch",
+      "./internal/vowifi/imscore"
+    ],
+    "cwd": "/build/candidate-025-personal/third_party/vowifi-go",
+    "exit_code": 0,
+    "elapsed_seconds": 2.99,
+    "test_events": {
+      "pass": 220,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "9b0760cb2e479dc38aed7c48f4505a4b51bd130fb112a91b631463afe6372517"
+  },
+  {
+    "name": "voice-race",
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "-json",
+      "-race",
+      "-count=1",
+      "-timeout=180s",
+      "./internal/vowifi/voice/..."
+    ],
+    "cwd": "/build/candidate-025-personal/third_party/vowifi-go",
+    "exit_code": 0,
+    "elapsed_seconds": 22.52,
+    "test_events": {
+      "pass": 266,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "c031a300a9d2d1162a3e244cd13bc0a800583093a960d507281a20446f981b96"
+  },
+  {
+    "name": "vet",
+    "command": [
+      "go",
+      "vet",
+      "-p=2",
+      "-tags=with_utls,nomsgpack",
+      "./..."
+    ],
+    "cwd": "/build/candidate-025-personal",
+    "exit_code": 0,
+    "elapsed_seconds": 2.84,
+    "test_events": {
+      "pass": 0,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "qmi-vet",
+    "command": [
+      "go",
+      "vet",
+      "./pkg/manager"
+    ],
+    "cwd": "/build/candidate-025-personal/third_party/quectel-qmi-go",
+    "exit_code": 0,
+    "elapsed_seconds": 0.13,
+    "test_events": {
+      "pass": 0,
+      "fail": 0,
+      "skip": 0
+    },
+    "failed_tests": [],
+    "skipped_tests": [],
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

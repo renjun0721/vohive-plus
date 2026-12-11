@@ -1,19 +1,11 @@
 {
-  "date": "2026-11-28",
-  "version": "0.1.20-personal-classic",
-  "base_source_commit": "f1c24573bdc0326cbf8800ba5feab544838e60d7",
-  "github_base_commit": "581a5e38fa72b85900f8a6a1ad0a4b39720b6f70",
-  "upstream_hideck_commit": "3fd3d6aaf55924c338c2cf3f092e1af1f588d152",
-  "classic_ui_upstream_vohive_commit": "f240894e763cf7f0cf74c88562bb9b55f0d573b1",
-  "reference_vocat_commits": [
-    "3cbb6c1aa0e9bd77a1da98f6c4d60cd866b4e4c1",
-    "a1273f0281cf74b288bab329d734c83c5afc3f48"
-  ],
-  "running_binary_sha256": "0088dc43e25a5247893dd2eb21cb49212ded9319a7b69e062760f8175392fab6",
-  "source_correspondence": "Fresh byte comparison of 2616 candidate tracked files; controlled deployment receipt matches production binary.",
-  "secret_scan": "Current private values scanned separately before publication; values never included here.",
-  "file_count": 2662,
-  "total_bytes": 21086596,
+  "date": "2026-12-11",
+  "version": "0.1.25-personal-classic",
+  "source_commit": "c5a588b326b9b3193c5d84d92e3b40733b093dfd",
+  "github_base_commit": "e2ccc8b4713e5be7af0f255e688a5a59bf589094",
+  "running_binary_sha256": "d49673cf3a9129169462f4a606361fdda864d15e4800b4bcf6dfccd14b691aad",
+  "file_count": 2996,
+  "source_correspondence": "Published application files match the complete tested source snapshot byte for byte.",
   "files": [
     {
       "path": "source/VoCat-SMS-NOTICE.md",
@@ -32,8 +24,8 @@
     },
     {
       "path": "source/deployment/Personal.Dockerfile",
-      "size": 1211,
-      "sha256": "7a2950703b34dda35a6be219b1abdac530ae215b3fec81c5020408b1ae5fc90f"
+      "size": 1225,
+      "sha256": "528d168c6dba9e546758a76d4a7ec91b954f2196243f78e53c90d8ec9f6edce2"
     },
     {
       "path": "source/deployment/vohive-plus-run",
@@ -341,6 +333,11 @@
       "sha256": "1adc2532e03ac80d62c92051e4a88d007ab67bc2523700034a7b997b4fb47d72"
     },
     {
+      "path": "source/vohive-plus/PERSONAL-0.1.21.md",
+      "size": 3523,
+      "sha256": "57897bf6dbca2ef4f4b587aac86d7ed3330eb571f7b3df8c7d03e501864fa99f"
+    },
+    {
       "path": "source/vohive-plus/PERSONAL-NOTICE.md",
       "size": 8466,
       "sha256": "99df02596eb9aa87a56798ae88e9ded9d31ad16e7c486d01684af8bba13651d7"
@@ -378,7 +375,7 @@
     {
       "path": "source/vohive-plus/build-personal.sh",
       "size": 744,
-      "sha256": "a4b83f0ddf3c00f17c798e0f069cf2f1ac0158d6bfba561d4e17df21baff673e"
+      "sha256": "a6819411a9ed5ab52a9eb1fe375d0ab46417446f2fcf533ad3461998d28c23b7"
     },
     {
       "path": "source/vohive-plus/caddy-dns/alidns.caddy",
@@ -702,8 +699,8 @@
     },
     {
       "path": "source/vohive-plus/internal/api/device_mgmt.go",
-      "size": 109050,
-      "sha256": "67c816e73218b4177a3d9b638ef55ebbc3a08abc67565a3466f1a3a5da088c76"
+      "size": 110743,
+      "sha256": "3beea0144dac2974d285d8f703957c9c7890a0d93f9dd15b284bb82111cae09d"
     },
     {
       "path": "source/vohive-plus/internal/api/device_mgmt_add_imei_test.go",
@@ -739,6 +736,11 @@
       "path": "source/vohive-plus/internal/api/device_mgmt_esim_disable_test.go",
       "size": 7841,
       "sha256": "ca2a35f3e15ea2b1319414c37de0bc411eca4bc9d6301f24e2889b8af23e2c12"
+    },
+    {
+      "path": "source/vohive-plus/internal/api/device_mgmt_esim_vowifi_test.go",
+      "size": 688,
+      "sha256": "b1480ac0bf4fc10fef7410fc6930feb089d1d871a56e51ff756608abff3408fc"
     },
     {
       "path": "source/vohive-plus/internal/api/device_mgmt_flightmode_test.go",
@@ -784,6 +786,11 @@
       "path": "source/vohive-plus/internal/api/device_mgmt_qmi_proxy_test.go",
       "size": 3578,
       "sha256": "a40e5e7e6cfc8dff82b03145f1e3697b2d1e14a60892e9f0a33c3added9fa7d2"
+    },
+    {
+      "path": "source/vohive-plus/internal/api/device_mgmt_reboot_vowifi_test.go",
+      "size": 5932,
+      "sha256": "8ef7e201ac0548acb57f90ab5a51dc875daf1c184c95454a8c6adc51095d9bca"
     },
     {
       "path": "source/vohive-plus/internal/api/device_mgmt_restart.go",
@@ -1022,8 +1029,8 @@
     },
     {
       "path": "source/vohive-plus/internal/api/server.go",
-      "size": 67831,
-      "sha256": "f9a767b923507caa7c9e9ecc5bff2be5eed7f84d53f8c070d0ea5edd3c46f844"
+      "size": 68093,
+      "sha256": "6c05674ec8d5feeb17b86d5d7a7dbd220cb25a3deab32516741a8fe228eff4f6"
     },
     {
       "path": "source/vohive-plus/internal/api/server_tls.go",
@@ -1289,6 +1296,16 @@
       "path": "source/vohive-plus/internal/api/websheet_test.go",
       "size": 3916,
       "sha256": "59f273dd9a1ed3488c584b0648c200ffd7bb4f0c4e78479338c1e0daff5adf19"
+    },
+    {
+      "path": "source/vohive-plus/internal/api/workflows.go",
+      "size": 5414,
+      "sha256": "a91e706bfb6c58f8806c9a0174f4c7cc87f50cb77d8bd86dc2a940ddd618c78d"
+    },
+    {
+      "path": "source/vohive-plus/internal/api/workflows_test.go",
+      "size": 2913,
+      "sha256": "f72206c8fd0263c70c31e71206227b9494ad5c0a9282e6d87bc5305d5ded426f"
     },
     {
       "path": "source/vohive-plus/internal/audiotranscode/amr_packet.go",
@@ -2322,8 +2339,8 @@
     },
     {
       "path": "source/vohive-plus/internal/device/pcsc_backend.go",
-      "size": 8461,
-      "sha256": "5ef9ef18450befb0ad332afdededd6c0c9aa2ce1420501b1970705753fcc8b65"
+      "size": 8653,
+      "sha256": "cef45f01d90ed94ac867677f0f25921297d3ba67f6e1ce658124a43a319c7b84"
     },
     {
       "path": "source/vohive-plus/internal/device/pcsc_backend_test.go",
@@ -2339,6 +2356,21 @@
       "path": "source/vohive-plus/internal/device/pcsc_operations.go",
       "size": 2346,
       "sha256": "9250821a7d80e3e2c1a1c288fe489761eab86dde8b1222b5022199ef91da5d5d"
+    },
+    {
+      "path": "source/vohive-plus/internal/device/pcsc_reader_binding.go",
+      "size": 1940,
+      "sha256": "2247b08ea17b6928a37f1e38eb56376adeee98167717582aa8ab5db4212877f3"
+    },
+    {
+      "path": "source/vohive-plus/internal/device/pcsc_reader_binding_test.go",
+      "size": 4983,
+      "sha256": "94ddc22e07958b716e83fb76409f59f0a90f38c2e54b85b56eea2dc2f43b50bf"
+    },
+    {
+      "path": "source/vohive-plus/internal/device/personal_runner_handover_test.go",
+      "size": 1215,
+      "sha256": "032bc31bb4c4bc7915eeda94da3ef970cda7131364d37cad211b9584825cd212"
     },
     {
       "path": "source/vohive-plus/internal/device/phone_mode.go",
@@ -2377,8 +2409,8 @@
     },
     {
       "path": "source/vohive-plus/internal/device/pool.go",
-      "size": 85494,
-      "sha256": "aa78158bb4c4365e571a86108defbac472869c1b59e444ffefcd8cfb5553525f"
+      "size": 87526,
+      "sha256": "bfe31a467eaad00a99c497b8c580f8e9c0e6ac406b7001c56084ceee31814202"
     },
     {
       "path": "source/vohive-plus/internal/device/pool_apdu_cleanup.go",
@@ -2442,13 +2474,23 @@
     },
     {
       "path": "source/vohive-plus/internal/device/pool_esim_switch.go",
-      "size": 41218,
-      "sha256": "e481b92445d8c9d48999a7aa09ef2df3c825ca333f9cc58f65f2abc4131e8558"
+      "size": 45194,
+      "sha256": "7e171264b953fdaa0f6e9ab93b462f38aeb9870cd8e07587354639989ec2b809"
+    },
+    {
+      "path": "source/vohive-plus/internal/device/pool_esim_switch_lebara_radio_test.go",
+      "size": 9297,
+      "sha256": "f76dd818af31afdc4121206a0db679368dce0aa896cdc1c505bb1c6e6710cec4"
     },
     {
       "path": "source/vohive-plus/internal/device/pool_esim_switch_restore_test.go",
       "size": 59987,
       "sha256": "79c75a4a0ae5ae33e7a1a4d8d2cc54622ed67dc9ddd04bae3a1a6db1a8cdcb09"
+    },
+    {
+      "path": "source/vohive-plus/internal/device/pool_esim_switch_vowifi_stop_test.go",
+      "size": 1902,
+      "sha256": "975b61884a1343ad60ebd742cc49487586e9dfc78166543435776cc0071a4526"
     },
     {
       "path": "source/vohive-plus/internal/device/pool_health_ip.go",
@@ -2492,8 +2534,8 @@
     },
     {
       "path": "source/vohive-plus/internal/device/pool_pcsc.go",
-      "size": 7418,
-      "sha256": "4d4a8a3be562ddbc84578856a07007d8f3b427510cea28eb5946ac9fa6546467"
+      "size": 7658,
+      "sha256": "8e16e07bd37b777ccf362f0b92a22c89e4980bcbae81cbc9a8ef62866eb65f09"
     },
     {
       "path": "source/vohive-plus/internal/device/pool_pcsc_test.go",
@@ -2537,8 +2579,8 @@
     },
     {
       "path": "source/vohive-plus/internal/device/pool_reboot_recovery.go",
-      "size": 22816,
-      "sha256": "bc70329f65fa040583c862d4ec44ec5af7a49dbe513b08c8e704e4dbb6b648b7"
+      "size": 24113,
+      "sha256": "d89465b4e0db3e4cb0f062dc846fd7f7e309636ce53df20aa766e3a4aa1c666e"
     },
     {
       "path": "source/vohive-plus/internal/device/pool_reboot_recovery_test.go",
@@ -2642,8 +2684,8 @@
     },
     {
       "path": "source/vohive-plus/internal/device/pool_vowifi_wiring.go",
-      "size": 6524,
-      "sha256": "d654a3ecef31fc7b96c570ee838de10b7d9569ce738adc261746cbf8a648edce"
+      "size": 6494,
+      "sha256": "2e5733ec1e93cc8f313eccb36b1d8a0c1ad2a73a6a226f4aed0af071d36af982"
     },
     {
       "path": "source/vohive-plus/internal/device/pool_worker_labels.go",
@@ -2852,8 +2894,8 @@
     },
     {
       "path": "source/vohive-plus/internal/device/volte.go",
-      "size": 10532,
-      "sha256": "0e89eed0194fed76ab57921fd0d314f5ff5915bbea3da84e50c1991820df0243"
+      "size": 10496,
+      "sha256": "26fb29e736cea9876551f37dc8a361e61796c57f4c356673abfd73d356521a9b"
     },
     {
       "path": "source/vohive-plus/internal/device/volte_retry_test.go",
@@ -2961,9 +3003,14 @@
       "sha256": "a90a10b66a0883dca5c76984b00a50cfd915c3825eeb823193e06424f0b2bd2d"
     },
     {
+      "path": "source/vohive-plus/internal/device/vowifi_stop_wait_test.go",
+      "size": 3751,
+      "sha256": "d257d9940cc599b92b96d52b08f7779e1d9a678678688a0826e8ddfd86638f6f"
+    },
+    {
       "path": "source/vohive-plus/internal/device/vowifi_teardown.go",
-      "size": 5798,
-      "sha256": "cd7d0e20f3aac5e0f3e444c2c072bd8cd062595f547a31547e1e0ba88051043a"
+      "size": 7336,
+      "sha256": "719bb9e8d2c55dddcfd60d901da007d708263f7ad933eb6a5e983fe254587ec4"
     },
     {
       "path": "source/vohive-plus/internal/device/vowifi_voice_lifecycle_boundary_test.go",
@@ -3072,13 +3119,18 @@
     },
     {
       "path": "source/vohive-plus/internal/esim/manager.go",
-      "size": 128331,
-      "sha256": "fdd240c5b25af3964392df269d6c76e2cc8f8e63b46c1fa6aee64c6230a21c8b"
+      "size": 129093,
+      "sha256": "634ffd8f01e5e023f17ba0b6c475b975538b699c36eed43fc647333c725ffade"
+    },
+    {
+      "path": "source/vohive-plus/internal/esim/manager_switch_prepare_test.go",
+      "size": 1980,
+      "sha256": "8f33cbc30023f1949b875d7af9609d13daaab519c3a0569746a9419163d755dd"
     },
     {
       "path": "source/vohive-plus/internal/esim/manager_test.go",
-      "size": 115937,
-      "sha256": "4969ee928604cde32b53bcf1a43a595124797af38eef6214e542f7d0cbcc3673"
+      "size": 115965,
+      "sha256": "801d4a7180fd63074500c4c892d67e8cd6088e55b9598c9ba18e7a8439f3a0a6"
     },
     {
       "path": "source/vohive-plus/internal/esim/mbim_apdu_transport.go",
@@ -3851,9 +3903,19 @@
       "sha256": "2b58bbffd0d76056b5bf9279698dd7667125de7bdafaf62aa624a105419fd600"
     },
     {
+      "path": "source/vohive-plus/internal/pcsc/selector.go",
+      "size": 2128,
+      "sha256": "86d6dc098ee82dcd43946e6cd39a6279d1b055a756d3819deab8cf28396cc376"
+    },
+    {
+      "path": "source/vohive-plus/internal/pcsc/selector_test.go",
+      "size": 1422,
+      "sha256": "0ab436a3116888366ef4777f978271f5566b555a7b9668222238dc586421b3c6"
+    },
+    {
       "path": "source/vohive-plus/internal/pcsc/service.go",
-      "size": 8144,
-      "sha256": "4a1e4f6cfa426cd54bcbd9d930b3eb67cefe338a2f919fbc3bec4a5d671671de"
+      "size": 7740,
+      "sha256": "e2b96f3969cc6ae4fcd50e5b1bdffc468913e8b2ccab3280596df44019fe329d"
     },
     {
       "path": "source/vohive-plus/internal/pcsc/service_test.go",
@@ -4577,13 +4639,18 @@
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/controller.go",
-      "size": 7538,
-      "sha256": "7dadaded9227f53453b3ac4f247603c7f872fd5e26a7bd0d43be848f848ea006"
+      "size": 9276,
+      "sha256": "09f78f193977de200b763c71ecc9703e314a29cfcc42946f3e253b920bc72a24"
+    },
+    {
+      "path": "source/vohive-plus/internal/vowifihost/controller_invalidation.go",
+      "size": 2017,
+      "sha256": "25f231a46c0e5076f0b8ad2b9241f56dd4b7b802f9aa46a1b706258591e7fc8f"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/controller_test.go",
-      "size": 4060,
-      "sha256": "72f33fd1744f67fea67ccff3a114498ec90cd9f0ed3aebab635118ec94f63ce2"
+      "size": 3916,
+      "sha256": "e62fdc1646f9dcab2817b68e54d0ca81932c3e4a6a7cbd0edaec9cc6d6068abf"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/health.go",
@@ -4597,23 +4664,28 @@
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/lifecycle_api.go",
-      "size": 1971,
-      "sha256": "7355e35cbf41bcb185ecfe85351639ef8e806425279cdd04af6044d13f783d93"
+      "size": 3454,
+      "sha256": "d108e1df2fde42962b3f8c7ead1a785e673300b8f85b02bc960ce46e31ad4faa"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/lifecycle_run.go",
-      "size": 9836,
-      "sha256": "aacf469b69d6c641e939cad57ef6caa18180fb894d2f13da5eaaed1defe42ed7"
+      "size": 11427,
+      "sha256": "e1899d355aa2e71e1b54ec83c408cc7463784241fab821518df0a0ff418d94ee"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/manager.go",
-      "size": 5284,
-      "sha256": "ac6e6cc6d5f8112e8aa4fd07c6921aae1d7811b7e826e3c192dfddc430922c7c"
+      "size": 5641,
+      "sha256": "0b9e10aafa8d74b51a30be43fb60365c9cc74723a2500befebed95dfa1722d04"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/manager_lifecycle_test.go",
       "size": 4667,
       "sha256": "b5d10e8b28004a0c744d36fa3d706fc479b14bccf7ab375f9f9d44229cfa5ecc"
+    },
+    {
+      "path": "source/vohive-plus/internal/vowifihost/personal_late_event_test.go",
+      "size": 848,
+      "sha256": "3f9907f5afca640e03e3c72c7a7033c8a5a21e96bcb383db68928b1f15663ea5"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/reconcile.go",
@@ -4636,9 +4708,14 @@
       "sha256": "7490da2fcee06ed37e4dcb81545be4403953225be65c1abdfed3b081162315b0"
     },
     {
+      "path": "source/vohive-plus/internal/vowifihost/runner_exit_test.go",
+      "size": 9676,
+      "sha256": "3928d84da0d023614b32d80857eb2dd1ea6d25fce0132a029322a109c6815b1e"
+    },
+    {
       "path": "source/vohive-plus/internal/vowifihost/runtime_access.go",
-      "size": 1245,
-      "sha256": "f95a44ab74e9fc055d18c3186975583e3c97f15d1e5ce9318847ee41c852b273"
+      "size": 1568,
+      "sha256": "4afdbda53d234a3e6e3efac32fb15a7240f8d8ef4a4b51633d719cecbdf3c6c9"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/runtime_access_test.go",
@@ -4647,8 +4724,8 @@
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/runtime_failure.go",
-      "size": 1623,
-      "sha256": "9a21173f04d4609c5797915a4935b5749cfc838a10aa3237ceff9f96e2a9a1bf"
+      "size": 2834,
+      "sha256": "f39f18e9ec0d1de748fcd5a4b291739a1a38794fd765feee20e7e0dbdb26e593"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/runtime_failure_test.go",
@@ -4672,23 +4749,28 @@
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/runtime_start.go",
-      "size": 4268,
-      "sha256": "a4377e6b451bbc282501bdfa8800c789dc402cf38f2958ff375cf055f992b798"
+      "size": 5261,
+      "sha256": "374aff6f59fe3a69b7f991ad98b4326120f637bd0772545704dfac40e5d565c7"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/runtime_start_test.go",
-      "size": 8164,
-      "sha256": "caf9f06684e61103407e067b3b539b0435d81adca5f29c83d7cdd166740e1d0b"
+      "size": 8165,
+      "sha256": "8e5753747493fbb19971334100ac2b64792c597e7bdd154ce95f225db56933a2"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/start.go",
-      "size": 1734,
-      "sha256": "4e1d60ad4c1193f7bd6a78c3b01604d35b91120b6898bc722e7fd85af42a995f"
+      "size": 2049,
+      "sha256": "44aa137830495bcf93b2662d383ec3c4c6b910c7e9c52d20e561dbd2b9359c69"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/start_test.go",
       "size": 2024,
       "sha256": "51094bff95ef66fcd7d4d053380558591f937b329775e348c2b9a569ec35131a"
+    },
+    {
+      "path": "source/vohive-plus/internal/vowifihost/state_lock.go",
+      "size": 641,
+      "sha256": "62b89edf5c1528d9c9d20630553fa63ed8efde48710c1c2afe751b449307ce58"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/state_pubsub.go",
@@ -4707,13 +4789,768 @@
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/teardown.go",
-      "size": 2827,
-      "sha256": "a245fd8b87c25497ffbe9cd9d51e029f5f96c754ca27de22b76d52d1de9e7558"
+      "size": 7357,
+      "sha256": "eeb5c97fa4ed3c8afa37be7d071de319c8f2f447c23aaf114817dc74a60999cb"
     },
     {
       "path": "source/vohive-plus/internal/vowifihost/teardown_test.go",
       "size": 2015,
       "sha256": "0d4ac3ef0268f32dff6856dc82662b73c519adb4d04b587aeb72aa8eff646f00"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/AuthenticatedShell-BE0I-7ro.css",
+      "size": 5119,
+      "sha256": "d0ea88d3caaaa77e518ac2fbe23d56eeeed97fb15cf0ff75eeb68f5d01cf5976"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/AuthenticatedShell-CwQGAYPB.js",
+      "size": 11398,
+      "sha256": "4e4e3114f294a90086c2e6eedb3d984dc81f6fe43cfe2a155b6b6d3264fc96ed"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/AuthenticatedShell-K--JEQw4.js",
+      "size": 11398,
+      "sha256": "40ec75fd2eb546d7c01d58415e873301528be0705ffe4f94dd053b1b7f153cf1"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/AuthenticatedShell-O16dGdiA.js",
+      "size": 11398,
+      "sha256": "38ba231a486505c9443506b8d90bfa7c779c74c1f4f8619e464aebeb11466472"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/AuthenticatedShell-U78H2aJL.js",
+      "size": 11398,
+      "sha256": "ee928c847cc5233c4095768778ea856ac5fc65be0056f7c21be99ce42bd935fe"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/AuthenticatedShell-Z6AiDA4X.js",
+      "size": 11398,
+      "sha256": "10440536fa6650132ea2a8e230eb6329feea81a790ff17fe221dafa054774b74"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Dashboard-C7tgUsv6.js",
+      "size": 8888,
+      "sha256": "29b5c3fb8a9d03bc8f4863309d46b14a902580322739d485ead388e94ff76512"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Dashboard-u4Uk20bZ.js",
+      "size": 8888,
+      "sha256": "426c652665ed01081f81b3e50f729604d9d855f80ef25a6776480b7673956a27"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/DebugPanel-Dw3K_uCu.js",
+      "size": 5436,
+      "sha256": "a9a860eabd678f664db9d3727ff07f88675314ae24ef3cab76ad688e2f31f2f7"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/DebugPanel-JfL92NO5.js",
+      "size": 5436,
+      "sha256": "dff8d23ba1f58f3c90d6ec18c254bf8ae62e417e318c28b29e9af9ff71c417bb"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/FiraCode-Regular-CRwVj4V2.woff2",
+      "size": 114456,
+      "sha256": "f13d1ece56b3bfe52bed9a0c3776f4f57caa8d8fb16b270ec40c2ded06869a09"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/FiraSans-Medium-CN8sEqBH.woff2",
+      "size": 132780,
+      "sha256": "e1aa3f0abca6fd9f7b868c56ab3ec0e0db21222ef50e84fabbf21963c10dd704"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/FiraSans-Regular-CGes_AjB.woff2",
+      "size": 129188,
+      "sha256": "0fe48aded097c2a11942a70bfef48510abf875a8e800f43d4007dce8d2a3aebe"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-BCJvPRhm.js",
+      "size": 8768,
+      "sha256": "d9ab102a5503d1a2c890d64bbe40afefdb85c7151f40f53a5080f3362503fbf0"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-C9G4DByK.css",
+      "size": 219,
+      "sha256": "551de29c457535532312205e74379e971a23045da2f8ced245b0d5e813a0970f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-CyvuvrGu.js",
+      "size": 8790,
+      "sha256": "4a8b2b3536c9e574a8d66261daf7104edd64b1e216739329bf6b7fc3765df465"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-D4AL4to-.css",
+      "size": 219,
+      "sha256": "7d9ec204066baebf920dc4ed18a6ae793c8e69d87b44c4450a81bc7916395261"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-DhoCgGK3.js",
+      "size": 8768,
+      "sha256": "9998baeb4983006ecd8c60d0b4aa436248f795abc674cacdcfab08554c1a6be8"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-Xt6PFq1v.js",
+      "size": 8790,
+      "sha256": "271a2a33f854602d538a746c9171554290fdd860a9eb0145f7ca51252488d982"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Login-oL_CIX2B.js",
+      "size": 8768,
+      "sha256": "f9c794b3de90a41f43383f456fb99fc11ad42fb42f2d50f20ea71801b03c32fd"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Phone-Cqfs0EkC.js",
+      "size": 26070,
+      "sha256": "30e5cf8841c8a968ecff50e924c32966681ab37619d862466a6ffb320221bb26"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Phone-O2tOklSt.js",
+      "size": 26070,
+      "sha256": "f56cacaec43ee4b5fcef15ea52acbf86534efbda0b8c437e4de777aba5ac4fdf"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Phone-jWwfjQTp.css",
+      "size": 17127,
+      "sha256": "47b1143e0bff6ef0e0ab1b9785f8438abe9284715bd49ee14c04b5be52f6bdcd"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/PhoneDialPad-9nzWC4EU.js",
+      "size": 16549,
+      "sha256": "67b34ef32245f5052d137fd416d21acca97f0167f32c5de37b474830769f86eb"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/PhoneDialPad-CLlwBmBo.js",
+      "size": 16549,
+      "sha256": "93166898916bdd7e3400f8b58d3eaf17d59286a55b16728a744689c4e0474ad3"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/PhoneDialPad-eSBX_afV.css",
+      "size": 1034,
+      "sha256": "9d9564bccdc0e8cfeff479e026d9fed2e5e965d25983b0d22ed94c48208e1547"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Settings-Bygsv-wV.js",
+      "size": 35709,
+      "sha256": "2f3cfb7cff33a909ee7b56d4ea0bb51913bb25e3d398a53793abd23328fbd6ec"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Settings-C652sNs9.js",
+      "size": 35709,
+      "sha256": "35e672ed7511cf81c09d67da719d20cf1426ee6099b9b68ec9ae982e711c4036"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Settings-C_0wpTNC.js",
+      "size": 35709,
+      "sha256": "c9ee6ac1d25328bc1bddca251b26f9d0c8c4fd0ffc0f9e3b48adee86faf4e512"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Settings-CmRJwolT.css",
+      "size": 3656,
+      "sha256": "9b96882791cfe3fc33a5d517bcf2790b33710c0fc39eae6ec57aaabf5e1ae367"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Settings-Pz-puJbg.js",
+      "size": 35709,
+      "sha256": "873a585c220a656eaf3a3473def6fde86d2091a6b5876c856bb67cbe2297c119"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Settings-zwaxqMiM.js",
+      "size": 35709,
+      "sha256": "7623ea28b8073e49e0d3fb8948f7cb19c6a5c39166b768629b2c3bd524980ea0"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/SwitchDark-Bgvdpamp.js",
+      "size": 669,
+      "sha256": "6000f1197ce4451c62a1a8e4f69007356be3b35f64b00ed14bc0468dd439c9ff"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/SwitchDark-D5SDzEQX.js",
+      "size": 588,
+      "sha256": "5376b34126d9aa0ce8f4fc18f216ce9cb396778334a47e615b7955a8e68b8464"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/UnauthenticatedShell-5Rttuxma.js",
+      "size": 797,
+      "sha256": "927cd8707d7f18692d94555da54436bae8b7d83e9aee5150fec1935c999aeab8"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/UnauthenticatedShell-BGRYuU5I.js",
+      "size": 785,
+      "sha256": "edac72f74b5660e9422e88849ff44e38cc6a9e97a0546d43f6ae8a965131a566"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/UnauthenticatedShell-Cw9ruaT0.js",
+      "size": 797,
+      "sha256": "aa12ee7605678634b711950c0d2b01a6b21b0bcc88dd36812048d62e5949e80b"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/UnauthenticatedShell-DGzIfesF.js",
+      "size": 785,
+      "sha256": "6f08620dd60977af22513ce296073e81c8dfdf49a30f1f2bf5b6abe7c9300497"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/UnauthenticatedShell-QKqEmnlz.js",
+      "size": 785,
+      "sha256": "3b13b7a14130854eb199f5f57a3987700484f84225498925a95ef34475157184"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Workflows-C4CGmHim.js",
+      "size": 41301,
+      "sha256": "4a04263b3a5230c761d4ba3f4398bd5fb7be6c509a53d7e79053ce7da0d45c1b"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Workflows-Cyb0zvpP.js",
+      "size": 41301,
+      "sha256": "787f8b7a42d5763bc5239173fc3739ba63c844d608f5de2b0d437192dbd30e80"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/Workflows-D5_JgrZp.css",
+      "size": 21209,
+      "sha256": "2d6cbf905cf6f4e758792b416b4cac073f68811fab0d4eb8172be10bedd26aef"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ad-B18i8NGa.svg",
+      "size": 30510,
+      "sha256": "1914f0d751b810056fdde2fa27d5c255082b4eeaa5942f8ac27e48dca3a377ed"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/af-C77Rf6cE.svg",
+      "size": 19192,
+      "sha256": "313a7dd89f3d4bdceae673908ede1bca4a2f1aa0ea3562d8e96fe430d3b4c690"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/arab-C4CYPgyC.svg",
+      "size": 24429,
+      "sha256": "ad315ef12a58e48545f16561e7b8d1327e9d6d1e72dccac69b0f280d23b7037f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/as-Dekqy8Of.svg",
+      "size": 30449,
+      "sha256": "6f356d18cc09efabdae58579373f5dc89b25695b42cb4e92d7ebc9e94477b81f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/aw-W0PWLK5p.svg",
+      "size": 9003,
+      "sha256": "6cabd9394138d55a421da65a8a5b7aebd612c5df48d97fd23790ebfbd59bd1ac"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/bm-BeYgB2z9.svg",
+      "size": 22464,
+      "sha256": "65e4636aa41be4ff0613f19d2c56af41a2b43cd44522f83cf3e6d89fbd16aba0"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/bn-B6T3O78g.svg",
+      "size": 13340,
+      "sha256": "4fc01eb8e4b3d4776d179cd06dfca4f21ee7ca833751eb564e7943d3203b6851"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/bo-CcUiMqkJ.svg",
+      "size": 102880,
+      "sha256": "ee1075ebb655dd8252ec317827baa0a75cf0a5e4f0b0b35d6e9766b30686d183"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/br-Cu5YU29T.svg",
+      "size": 7140,
+      "sha256": "b0a912826c3ffd7287435ebed66e18fe058e992309c00dc10b430dd41a29ba91"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/bt-BTo4qm10.svg",
+      "size": 24784,
+      "sha256": "05ff0d4d7258357823180eec1e53baa11846505234f51061a47c2f95641d1f43"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/bz-BCKHR4_q.svg",
+      "size": 42505,
+      "sha256": "9aef8f4ef9d86bf989fbdd714d64c5440dceaa2bc1a23e493942129022e6b677"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/cy-bZuP8hmf.svg",
+      "size": 5466,
+      "sha256": "d2ddf86c24e9d4dc4e2f5cd298b189b9d04a08c0f6497c35249f07d6f1969e33"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/dayjs-BfGGR6AD.js",
+      "size": 16291,
+      "sha256": "105a21e0337d014a62451b07c2d693921c4bad9922c62659bd6433bce5ddf26c"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/dg-CJPJrjiZ.svg",
+      "size": 23024,
+      "sha256": "5001a14a3dac15f3c4ac3bdd5d66aa009ae05642e244be83b23f4be3308e32d6"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/dm-Cbhezfe1.svg",
+      "size": 15787,
+      "sha256": "0a4bf1a27390308c62675099f3fb7c86ac3098fce4e8c5e95046c7a15c54226d"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/do-B86d445t.svg",
+      "size": 40346,
+      "sha256": "02e5f5efbc60a73716f754ecb3f112dcccfeab1da925cb7b8a1764736a3a3ebd"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/eac-CwGQsyAM.svg",
+      "size": 13631,
+      "sha256": "7b4cf0a10918a17f6146a837b7f9428b0d2dff9de137606b5ef050e979e0b59f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ec-CaVOFQ3t.svg",
+      "size": 28777,
+      "sha256": "4472b0618e2f5e31d31d16c0d7d811310c33b07d5a101b54f60fcb7ec84d1d4d"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/echarts-B3FcAtAs.js",
+      "size": 1163434,
+      "sha256": "0210af208f94ea6bdbb44bb79a7e280f9ccea631d0e925c65c0f2c4d6d8de15b"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/eg-YC70hswZ.svg",
+      "size": 8726,
+      "sha256": "3f85d1d2bdb03692ad68f84efff36be2f5b1b5b7438b7b7be50def3837bf532f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/element-plus-Cup7NXj3.css",
+      "size": 345859,
+      "sha256": "886887fffef00b7408c90196e3b2811a903206fcbb9c4a4ffd3951eb634bce5b"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/element-plus-DxaAjzAd.js",
+      "size": 877881,
+      "sha256": "9c613c9779492ae1c7d268f578c7c4fa469e8c8a333ba1f0f2a18698bb573e08"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/es-d5m8M5h8.svg",
+      "size": 80958,
+      "sha256": "f9cfaff858e95f830733ade9591037b5322dfb5827a53b70956a3d190bb49b9a"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/es-ga-D9xG2hYr.svg",
+      "size": 28211,
+      "sha256": "4e2fb46264a7998aa7e769327209344be630f75e514c5fc22e957590ae5e8cc1"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/fj-DEAVMg38.svg",
+      "size": 24100,
+      "sha256": "b23cbee897c889ce2d057aaca7c221b74a386ea58efb29da1982418564b58343"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/fk-nuUF_Ak3.svg",
+      "size": 28737,
+      "sha256": "34676edea491307813e055ea141cc6886f266e958ea35825a0bc6adbccb5ae63"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/gb-nir-D4gikpNq.svg",
+      "size": 22278,
+      "sha256": "98f52ce85d1c3d94fb75fd7605c2c8e404b62fb09e97bdd1399d125a6eef8836"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/gb-wls-Bxz9hxvX.svg",
+      "size": 9096,
+      "sha256": "61ad944644250599da53b344e16bb40529677a7f35b84aaf6bc81fd18eb09e24"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/gq-Cag8QTk2.svg",
+      "size": 4941,
+      "sha256": "61ddf0a98d1d4bf93c6ec53eec080662efceabc37d1361eda4e7d291e10976d8"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/gs-DiiNa0F5.svg",
+      "size": 31502,
+      "sha256": "71b1be86c54f5066be18bd92b32bc45df56780ce8c38e7aa3a1b81b4b2d1f58e"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/gt-CJo5DI-7.svg",
+      "size": 31352,
+      "sha256": "a20814d011af90ab2e80ea88eae9928cfce824cb9b50edf7b74ce2a98a159059"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/gu-Di1JYREk.svg",
+      "size": 4327,
+      "sha256": "f49a02cc01b2c97d43e89260ed852e9bf7c5006fbbc384a2c786819ba6a6695f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/hr-fzLfaANM.svg",
+      "size": 30732,
+      "sha256": "3c98eae5ee93f0d75e10170beb96e26908830e2e6f7f7af2a4b281a097aeb946"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ht-DIMg4gti.svg",
+      "size": 13301,
+      "sha256": "d45f0285b56379b6816ab02ac0fcef2dc47b3f9a926a661e51a5c546b259e5d6"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/im--VPIqfkF.svg",
+      "size": 9130,
+      "sha256": "6edaeb06a7ad667f801dec7deda2aa6aa9632df904c3cb7fc558f0c5061516e4"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-BOqx3oYD.css",
+      "size": 268258,
+      "sha256": "e29ab03e8ca0c85976ca8ed4e060cc6d0a1ec30b01171408e2904e8421d4dfcd"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-BsxncFzJ.css",
+      "size": 263145,
+      "sha256": "6c6283a1495ad2d86fad27af8daecd9c7f3b7c3521d3d1ceaabd44e97f8dd60f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-BxDK0V9f.css",
+      "size": 269407,
+      "sha256": "2d545f48415018b9c722a6176425ca401c8878231e023898039bad7773194592"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-CFXtrJJZ.js",
+      "size": 16619,
+      "sha256": "302f36629fa0c218d25543fc8766f6cef4dc8209055fb572bc32ee6bbbf7f925"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-COefjY1y.css",
+      "size": 267906,
+      "sha256": "ce7ae1fd5032c0cf591ef797802aad9875ae67f256c100f498ff39310f242f7c"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-CdtTK5qV.js",
+      "size": 16619,
+      "sha256": "1af72520b89379352446c0fa0477219b452a6893182bf1c275a73d9ee4690869"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-CxMjxCpt.css",
+      "size": 262865,
+      "sha256": "71345d0a303aff7ea5ce38ac441e4d52609c8db7f1160085fe421e36f1a9e6c7"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-D7Ac1Z1g.js",
+      "size": 16619,
+      "sha256": "bf8ecc6a2e6124d603500f52ba19e05fea2c163ccd888593258f845f5534f7cd"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-DLpSB48s.js",
+      "size": 16619,
+      "sha256": "73027f345d6a24df60dd631c28590d91503ca5fe5ca8aeb8de144f8363ec4180"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/index-DkNaAYYw.js",
+      "size": 16619,
+      "sha256": "3d76f70143a4d0aa3cc461b1531a5b49f2660e3eefe4e0388233c1242ccbb582"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/io-13HOfeJD.svg",
+      "size": 23024,
+      "sha256": "3b82705371d04eb663b1e477d24f91e55063f2a9ed4ffb542449abe90f2e12a2"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ir-cCIgaNf6.svg",
+      "size": 15397,
+      "sha256": "cb363e09bafbff6de7c2fba6a002ca33f0563dc83a2328d34adb492cf80ca629"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/je-DyWbhIiC.svg",
+      "size": 34192,
+      "sha256": "200badc2286f389d5f36d63e8bfbb9adf1f16b7b996d0e40d2a19833b8fbc7cb"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/kg-B0FsxZiL.svg",
+      "size": 4743,
+      "sha256": "b0cf3e6806af23d8712a7007a27e8669403c00aef75faa2d7a15d183fc3d0587"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/kh-BeWfuE30.svg",
+      "size": 7122,
+      "sha256": "21a9681682a2158cab294bd1826a2dda2e3edf17aff891d692c6c976c3d9c874"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ki-p_fAQGbS.svg",
+      "size": 5627,
+      "sha256": "01206661587925daf1e57d8b6a6eb85f07a8ccf2230b89ed9b6e3a39b83f0ce0"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ky-Dpsu1myA.svg",
+      "size": 23386,
+      "sha256": "a15e10f11df6e945230ea2870d578330065e56b7e0624e40c9cba6ab28b64272"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/kz-CwKXYZ8s.svg",
+      "size": 7094,
+      "sha256": "381b22e4c287b13e191c208bccfc2cfb9156cd657de248f033b920a0c713a1f3"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/li-CHdhvNcr.svg",
+      "size": 7318,
+      "sha256": "77a33513c5288a0f2044f918efd2f82ba789d599f2e934b2af39b60fba8d9458"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/lk-DUkgV9Tq.svg",
+      "size": 10724,
+      "sha256": "ed3eee24d19872d6adcecd589513c057c6ecfe4997af36e8d25ef9ed58660d23"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/md-DRlxvNwm.svg",
+      "size": 11126,
+      "sha256": "987ca12a752ec2b3594c115923d50160343a7d30af8ea5e316ae04fb12b8e9dd"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/me-Cv4Gwqah.svg",
+      "size": 56372,
+      "sha256": "d284332e23ef88ae4f1b957ce1c6d9b9f691f94e4726f15d1a4219840008387b"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/mp-CrOApEqW.svg",
+      "size": 22568,
+      "sha256": "fffb725bb0e0cdcdfb548bcd43f3eb9e10201d48a050d1249ebd35419d5cabbe"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ms-DxciGbUu.svg",
+      "size": 5832,
+      "sha256": "c5d14004b158c9e4d8693b3cb50f4331b72516877a6af805316c0b54da6ae1fc"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/mt-YqzKx9xl.svg",
+      "size": 13925,
+      "sha256": "a2ad157eeb5f1bb92dc9706ad90faa111dd39ec019586bc5d12e67c5a6aa6cd5"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/mx-Cc8Ccfe8.svg",
+      "size": 84753,
+      "sha256": "9dbc8ad8b35e52ce7cb686d5cd93bd95e4c0dd8505c184186a740148ffd34901"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/nf-Dl00mlk2.svg",
+      "size": 5563,
+      "sha256": "c42c0423a879ba6131dc1342d42139a2fa5a714fa3c7c2cbb265ae1d85bb281c"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/ni-CcFCSQxm.svg",
+      "size": 17249,
+      "sha256": "b9dfe1fc2aded19b2796ad7b9b681b64457250ca6043f2865b4160e9230d097f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/om-DcqxRdQL.svg",
+      "size": 22223,
+      "sha256": "3204f5aa802cf3b2b782ba0ddfd798b42c0ba7c3125606245ac34bbb1cf26cc1"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/pn-DgxdtieE.svg",
+      "size": 13471,
+      "sha256": "b647b2f7d9c6961b120f05a8ce196d6a79ec2082163e2b33f831947849aa7da4"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/pt-DZ2ADgIR.svg",
+      "size": 8001,
+      "sha256": "a7a2cf0b44aaaaf4f3bdc0ee0fa308ec7085bdfedd3f72da1473d43fd2a569fb"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/py-mNzh0mZC.svg",
+      "size": 16184,
+      "sha256": "fe0968470b7910543b23f7621b00cdeeebde8d90cffbd4fbcbfa97783a01cc04"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/rolldown-runtime-QTnfLwEv.js",
+      "size": 694,
+      "sha256": "5db5ba82eef00d1dee7e86e663098c9427d01183a88d357437daff295aec3e75"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-commands-Csyd51gX.js",
+      "size": 170113,
+      "sha256": "065196b7831c1470061d2197e8fe6582c82a97583c97fa378ffffb662c2c1703"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-commands-bd7MJYix.css",
+      "size": 36063,
+      "sha256": "de2a1e66d9ae138d8a96b2439bcce6094bfd0756984a7e5eeb1c7da20cc6170f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-commands-j4vTacc0.js",
+      "size": 170016,
+      "sha256": "e47e7071f0a9dfe8771eb2ce6c50e21ec3f09d853f2f9eb4a3106f3d1cd09c9e"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-devices-CWul8RDL.js",
+      "size": 189959,
+      "sha256": "111dba4e0ad653583ec80d24035301408dc11bc7fbd5e245baefbce875484590"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-devices-D-2sctZv.css",
+      "size": 29598,
+      "sha256": "afb93e1d1200b323fa04b6c20f816550d467c6d292767f03fd4611b4e2fc2580"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-devices-bmv0hEXT.css",
+      "size": 28672,
+      "sha256": "106341bc9d0a19557c50532215fa0ffa36b72f882d9636a6209f1394a44bcb31"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-devices-qMSdlUVE.js",
+      "size": 190707,
+      "sha256": "6b72c846c4916f614d12c6588635d3f9f783d9a9e3841bea2ef34ddb80be3f9f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-logs-B8Ta9uiG.js",
+      "size": 6010,
+      "sha256": "85b41f190c9fd693b6b82367245e3bb96f912a569028f299b075f1a9f764aeeb"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-logs-Btrsbicx.js",
+      "size": 5978,
+      "sha256": "2c4298cdd13adb6cf2b5dba215bbc12b20fa29005b83b7947f56654103ceaac5"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-proxy-ANGgLzFL.js",
+      "size": 27467,
+      "sha256": "de7752bc0c7ecf559a8548b724cefa14c283573eb26acd6afb26a903eeb1254e"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-proxy-B6GVVgE6.css",
+      "size": 128,
+      "sha256": "9568a8df82a74a2d8eb77218f26f43ba5eb7692789f09019244c7063feda9754"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-proxy-BmDHfeZQ.css",
+      "size": 128,
+      "sha256": "97075381961a9fb99c8818d9a425dd078e38617e2f8035f4a54f554da4543920"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-proxy-ChX1_1Ms.js",
+      "size": 27467,
+      "sha256": "5d38632d437fb2ef27448abbc87b52399ccb620623cf73e1914114b91c85eb71"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-proxy-MSelZS-h.js",
+      "size": 27555,
+      "sha256": "99149a196371b647af864d578ef6114f541a6467fe31762d33d56eab58b46cf0"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-sms-B3eMa2Hg.js",
+      "size": 81885,
+      "sha256": "e799e6053cb4c17098c18ceaf737b00a83269148ca6920a714c02f2b635ef7d7"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-sms-BJoW2i8e.css",
+      "size": 14079,
+      "sha256": "b522f91af3398dc5e0d0b8b754cef1eadc3db01c49291b858fae0a27108927fb"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/route-sms-ChOA7Ki6.js",
+      "size": 81885,
+      "sha256": "d9705582918c8a572ec1daefcbd236b27b3b3a828f7566f731b3fa689a25d298"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/rs-BfwKwXtn.svg",
+      "size": 181634,
+      "sha256": "b6e08e2eca1ec4c287e5d5d7c36d7d4ad9503ad030133b04cf315f95ab49961c"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sa-Dh79zbT9.svg",
+      "size": 9968,
+      "sha256": "5738c8cfca5fea63587cbcf69237996c8ce6283f8016853150686f37311b620e"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sh-ac-FjwY7RYr.svg",
+      "size": 143373,
+      "sha256": "6255a020309099387d437a4663c4775741d57718b025ffaad57ae6c0315ca029"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sh-hl-CqtQPzWZ.svg",
+      "size": 35427,
+      "sha256": "043640d8408a18d3856b8a52f29b2c5f6e2fab8b3e8d620f72de5fbabf9a4130"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sh-ta-CPJublpi.svg",
+      "size": 28775,
+      "sha256": "6dec9556409088047ba423cc9d9d33948fca699adbe35107925e66398eb42d1a"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sm-DGBIRFB_.svg",
+      "size": 15683,
+      "sha256": "fc3388637c187533a086e1a25253cd96ce657bd7d105886624d21addb380af16"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sv-CJIHhYwF.svg",
+      "size": 77273,
+      "sha256": "4c2b4e2b8bbb85d6cb97a5a35399f6fa9f269dc4b4c17591350441b61137041d"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sx-nDhIaDNb.svg",
+      "size": 12214,
+      "sha256": "3088bb73f80188d67a504d8b34921a719720ab8e5839c6bdb56397670bb224f6"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/sz-qxMwa2gs.svg",
+      "size": 4663,
+      "sha256": "5d6399c149d143306981f386048047b984586b2f85b0cf11fd7aeaa5757a81e9"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/tc-dtelpZmc.svg",
+      "size": 7117,
+      "sha256": "b8d8c6898f888af85d64bb33aeaf1c507f28489215fae298d8a152f1d0156961"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/tm-C_WSgUcv.svg",
+      "size": 38349,
+      "sha256": "378178e3d5c91c62dafd0416b3f2b789f9505d26db0aef93dab8f5979ad60841"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/un-Bqg4Cbbh.svg",
+      "size": 18702,
+      "sha256": "c7632022c033930994c65e495eeb49c34e28f4716e34563eacc36ccbc4da20ae"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/va-B9-hqIE-.svg",
+      "size": 28720,
+      "sha256": "e0c5f2ab3c7cc99a89c8a0b02253229b5eb7239ed2969103d5f2e49c0de91fc8"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/vendor-DRb2kqrZ.css",
+      "size": 285,
+      "sha256": "4ea6f0321527e63052336c186e3e7d6b43d9299e77c60d03538df8eddfa03626"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/vendor-Dyb5_c9n.js",
+      "size": 17065,
+      "sha256": "8aeb5b14feba244174951fcfceb9423bff8a96a24e20cab55745f685772bd9b2"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/vg-C7xY6pic.svg",
+      "size": 10018,
+      "sha256": "986913ded6a6365a65906d9185ead0c4411c5d71710fc2dfa4f47c16e4f708ab"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/vi-BC_zcciE.svg",
+      "size": 8518,
+      "sha256": "69e264ecc5c61b1750863f7863d74860a8f3ef152167c0537deb633eadced21f"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/vicons-DdrC8R8B.js",
+      "size": 31471,
+      "sha256": "d5ad15a37c6f7517f487d52ac3df5e75b47091458af62683fe00edd88ee166a3"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/xk-Bj15g7cp.svg",
+      "size": 8267,
+      "sha256": "290d7f74bc73f362f9679a0bb09b7de0f679ab9aeaedf3952e40d79e0e3d25af"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/zm-BmsW91ne.svg",
+      "size": 5421,
+      "sha256": "2753554062cd3761e53a180c3c8f8e245af622fb6ecf1c02020c79db0ff2d644"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/assets/zw-U0m7oJ5e.svg",
+      "size": 6186,
+      "sha256": "e27fcdcc882d7175cc4c07542779911043dc56262fe43b42f39bdaca09b762d5"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/favicon.svg",
+      "size": 479,
+      "sha256": "abf39f77b6d40e882eb2cfe55a58c2c4f4b5c2f67f67eadfdce442a87a587a9e"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/index.html",
+      "size": 1919,
+      "sha256": "f9c81dfb68c0cd236ca804b182daad598bec45029358be3500374f38d3f817cc"
+    },
+    {
+      "path": "source/vohive-plus/internal/web/dist/vite.svg",
+      "size": 1497,
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
     },
     {
       "path": "source/vohive-plus/internal/web/fs.go",
@@ -4732,8 +5569,18 @@
     },
     {
       "path": "source/vohive-plus/internal/websheet/websheet_test.go",
-      "size": 7939,
-      "sha256": "d4c9465048ea972129d7252a4b718efde998dd794a190c9b596582d55729cbf3"
+      "size": 8030,
+      "sha256": "240e50435dc6d5c30ed2f5b6b792e352eca8a5ddf68f2dcbd2a1565fc507be9c"
+    },
+    {
+      "path": "source/vohive-plus/internal/workflow/service.go",
+      "size": 12196,
+      "sha256": "db528febcfdb1d134d132046e8e55767a53edd09d5af6cd60587c7ff71c61c43"
+    },
+    {
+      "path": "source/vohive-plus/internal/workflow/service_test.go",
+      "size": 5271,
+      "sha256": "0334c2c08363ee375b6d0b03f32f4a1a1035f4b04b71b38d092c2aa1e36b73e8"
     },
     {
       "path": "source/vohive-plus/issues/web-command-balance/carrier-query-evidence.md",
@@ -6262,8 +7109,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/quectel-qmi-go/pkg/manager/manager.go",
-      "size": 135708,
-      "sha256": "db2b188536ba5246263169ec5727c32684042b6843a6343126af733bb70e213c"
+      "size": 136302,
+      "sha256": "81a060e80230f79f3d16e061157270090455a940d1ee2825154c4994c2052619"
     },
     {
       "path": "source/vohive-plus/third_party/quectel-qmi-go/pkg/manager/nas_indication_test.go",
@@ -6284,6 +7131,16 @@
       "path": "source/vohive-plus/third_party/quectel-qmi-go/pkg/manager/raw_sms_event_test.go",
       "size": 2512,
       "sha256": "1d714cc43a3533075be0d01c84ac0c828feda5f76d76862b1d431c4fc68c9789"
+    },
+    {
+      "path": "source/vohive-plus/third_party/quectel-qmi-go/pkg/manager/raw_sms_plausibility_test.go",
+      "size": 1719,
+      "sha256": "2b0d843df6c679919c08521eacdc0c596abe3b260c56b906cee8a801d3f85a47"
+    },
+    {
+      "path": "source/vohive-plus/third_party/quectel-qmi-go/pkg/manager/raw_sms_regression_test.go",
+      "size": 3918,
+      "sha256": "0c8d5cc657cc5cb90ccbaec91a0ed26376e39ca28de6aeca2e1d9b12f30be367"
     },
     {
       "path": "source/vohive-plus/third_party/quectel-qmi-go/pkg/manager/recovery_exhausted_test.go",
@@ -7447,13 +8304,18 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/engine/swu/manager.go",
-      "size": 6173,
-      "sha256": "47c765ccf6e7b957769dd9b58a98fb8eeef9eb071a52d11b7316a2db01480a85"
+      "size": 8415,
+      "sha256": "893f0a21248cb1b8df3ada1e0c362afd1f1a000a89219fac7d0b9abdc2a719fc"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/engine/swu/manager_restoration_test.go",
       "size": 3401,
       "sha256": "527ea54abe5c707cbeb69d64ff728861bfae510f3564aa088df2cfbd86314564"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/engine/swu/manager_stop_wait_test.go",
+      "size": 2279,
+      "sha256": "610fdf017fac27ca3fb49f2d8a74b6b71e0425fa241f56bde8b62af698e6d9de"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/engine/swu/mobike.go",
@@ -7572,8 +8434,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/engine/swu/session.go",
-      "size": 38368,
-      "sha256": "72f613a52bf1d6b84a487d38ab06fab81783ca3a307920acf1d9d6e4ae7ed844"
+      "size": 38926,
+      "sha256": "584657e28db52ec3af11d1278f347ef960fcab71c036acbd0e9c17cab00920d1"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/engine/swu/session_activity.go",
@@ -8037,8 +8899,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/epdg/manager.go",
-      "size": 3434,
-      "sha256": "274ec408174a8e432dd4932ccc4e72998e3c4e16cef549d9e44f5e82bb6cc452"
+      "size": 3675,
+      "sha256": "109634542d0ec4bd5fd2421bee6a10af3569e25b0ce299f7e822122758385a7a"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/epdg/manager_test.go",
@@ -8209,6 +9071,16 @@
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/fragment_store.go",
       "size": 9201,
       "sha256": "6f44bc6b0810f01f6e2f9ab0fb1ff5c9129732be9aafff09da8369c3fdf6b242"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/giffgaff_port_s_recovery.go",
+      "size": 4727,
+      "sha256": "b76a68f50a77631eaa3a9569b2f6e3bf89e9ebaa74050d48ab3a3ab513d63401"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/giffgaff_port_s_recovery_test.go",
+      "size": 7335,
+      "sha256": "d09c27b35c2f402e15e1cea138bdec8bbf5e53a6db8e3306c7b3de9021c8c103"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/helpers.go",
@@ -8392,8 +9264,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/pcscf_recovery.go",
-      "size": 6329,
-      "sha256": "a84a4effa06f6f84e3c6fe66fbfad47f676cc57e66b81fb35e6dc595f85c636f"
+      "size": 7294,
+      "sha256": "747dd09cc240b25fc2db3053f63f65b783b708579333158c3a09d2dac16e3f55"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/pcscf_recovery_handoff.go",
@@ -8404,6 +9276,11 @@
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/pcscf_recovery_handoff_test.go",
       "size": 1696,
       "sha256": "9892756e4a18d3aa2be4ace3fd418dbc2b629a921c252cb0bf9325b55ec6abba"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/pcscf_recovery_stop_test.go",
+      "size": 2472,
+      "sha256": "3a082b93968125dc75e58b3d3078b272d4ce84c31358b7ef1a5c9a5e502726f8"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/pcscf_recovery_test.go",
@@ -8427,8 +9304,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/port_s_failover.go",
-      "size": 6324,
-      "sha256": "c4f877003105401d530c8cca71cfb077a131bb6ef35a1064689e55c2f8d6c36a"
+      "size": 6371,
+      "sha256": "426b9b9e5e64beb34443386ffa10860a7389ca4bfd974d7bc296e7a2e046bd76"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/port_s_finalization_test.go",
@@ -8447,8 +9324,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/port_s_pcscf_recovery.go",
-      "size": 3786,
-      "sha256": "242a693776525015952bb27a3e027bb79d1c1b939939c26df81cdde2b0b9915d"
+      "size": 3881,
+      "sha256": "edb11f66e7b95ea876bfd8e00a8a3c0ad8edb608d8a0cd6a2c2ebee075475959"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/port_s_recovery.go",
@@ -8502,8 +9379,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/register.go",
-      "size": 48838,
-      "sha256": "c3e7bdcaa2d27a96f3c10382baf20220783220a5691fe57aa659a772865f81b0"
+      "size": 49129,
+      "sha256": "d5bbacd83d7a605dcd4d5756a385602adfe27b2d91f8360b528a4be63bd0636f"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/register_binding_cleanup.go",
@@ -8597,8 +9474,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/register_transport.go",
-      "size": 21654,
-      "sha256": "63eca782706214fbbbbfefbdf9c466e672e4babd422de798f972dc30f4484f61"
+      "size": 21709,
+      "sha256": "f98adff1228821a87f9377ea7e0ecb79df49a51666b3d08090eae5b15b4e79e6"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/register_transport_test.go",
@@ -8607,8 +9484,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registrar_downlink_round.go",
-      "size": 6282,
-      "sha256": "906d1706fcc120fd84cb0027a2dde5dacdcf3c55719d7628db64fb3a4bef996d"
+      "size": 6276,
+      "sha256": "9c82b2346a155d20fd6f668d9927fdbd3cf25715fcdf06c0001354abfab91a91"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registrar_downlink_round_state_test.go",
@@ -8627,8 +9504,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registrar_downlink_watch.go",
-      "size": 6350,
-      "sha256": "e0ba3b94aa890525b1bffddcc8f30dcaca0617bd6100d62ddcc7268c90aa10e1"
+      "size": 6344,
+      "sha256": "e3c29e36931f38037324f864f2a431aee2d67aa8ab2cb68f24155f45587ac3ea"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registrar_downlink_watch_test.go",
@@ -8667,8 +9544,18 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registrar_start_recovery.go",
-      "size": 1951,
-      "sha256": "ffb83c5bb3b484495598c9d0732389076d4bd70b381d6f22dc7506b87ed79679"
+      "size": 1945,
+      "sha256": "3c9e1dbdcb1305f1e536e484cbbe75ba1558b8e6b575f7d443cde87ea8cd6595"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registration_maintenance_stop.go",
+      "size": 769,
+      "sha256": "9e67a1b63a220dce448d15f2a95d212134995cbe6cd117b5b69fc4c79451a9ad"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registration_maintenance_stop_test.go",
+      "size": 1045,
+      "sha256": "b0c12c5d81a11aac7e21157df7aca2c29d8472540eaf6bff029a1951168e219e"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/registration_state.go",
@@ -8747,8 +9634,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/service.go",
-      "size": 15216,
-      "sha256": "10bbbc71715fe819f1b720c1f134fdd39a354bf5d632288dfdc0ed68367987e9"
+      "size": 15307,
+      "sha256": "10242f66d82e5942023d844da1ea29e47268d3b149ea025a3bfb532725c69a2f"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/service_compatibility.go",
@@ -8852,8 +9739,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_parser.go",
-      "size": 10405,
-      "sha256": "f0299222f054dc4ba416b790a6ea40236d18e06114faa58f584af7e9b31dfd38"
+      "size": 10619,
+      "sha256": "b866ce5c26a95f88cd5bed0ddaf366d8f29bf5805b0b008cbdd19f78d3f345e9"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_parser_test.go",
@@ -8877,8 +9764,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_server_transaction.go",
-      "size": 7628,
-      "sha256": "913bdcd46b064eda533c1f69be2919aa0cf7821d85fce03dada07e30601a6a0d"
+      "size": 7695,
+      "sha256": "bb2a22f703d68feacc900f78fc576e79706576a0d2d99421b71d18130bbbf9b1"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_server_transaction_restore_test.go",
@@ -8894,6 +9781,16 @@
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_transaction_test.go",
       "size": 4941,
       "sha256": "389d497d5b8482a9d615c0058bf7dc6bba18a3dece8d1f839ee68689a8143d77"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_via_quoted.go",
+      "size": 1125,
+      "sha256": "1084420bec87a94bdf082677ee1e1ce7ee3377dce95c9d81490fc54dcc230754"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sip_via_quoted_test.go",
+      "size": 1465,
+      "sha256": "daf93a1e5559b43064f5aa4c95dde263a0244bdcd372da4199f537ab419a4b40"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sms.go",
@@ -8977,8 +9874,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sms_pcscf_recovery.go",
-      "size": 3162,
-      "sha256": "80e89a750a13933006fafb501ae10a7cf79824ecd1d12fd35e39e338c842352e"
+      "size": 3257,
+      "sha256": "ced137e67bf2f238ea35aa29706e5f5aeba5e605c5d28569392f6609acdf1d83"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/sms_pcscf_recovery_test.go",
@@ -9201,6 +10098,11 @@
       "sha256": "cda5bf2ff82a40bf85863e475d10f5fbb71b116d36091fcd33a908931e863c49"
     },
     {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/system_tcp_test.go",
+      "size": 1963,
+      "sha256": "8a78c8b8135763671fdced6eecfcbc9fef74ce36d7b4faef49c90ac6ee30f2ce"
+    },
+    {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/tcp_mss.go",
       "size": 1064,
       "sha256": "95bc216b9a7e975ac18c7111c394b4f036a771c4df172b3632410712776cbce6"
@@ -9227,13 +10129,13 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/tcp_mss_unix_test.go",
-      "size": 1511,
-      "sha256": "778d15de7a5bd83dea7737d57c754e5578df2f69f2cffc519d01fd9a9051dcbc"
+      "size": 1754,
+      "sha256": "f4f421fab275b0165d53866bd6073a95d341d4b702f2ed86773f181521119471"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/transport_runtime.go",
-      "size": 8219,
-      "sha256": "39ec4e20ecdded24829320451c5e3e3879f47b5792e0278b9a1df2604e2d6158"
+      "size": 8261,
+      "sha256": "808f4a26cda525bf9564ba5140d913a154d6d28c500340267e2a509501421156"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/transport_runtime_test.go",
@@ -9242,8 +10144,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/types.go",
-      "size": 15438,
-      "sha256": "59fa7052fc715cc0e21faff41fdca728db91c50fed86960511ccd068b2893c01"
+      "size": 15981,
+      "sha256": "2d2b1b21d039058795fd2148eb17e4ead8257ad5cdfc350f20cceece2954a537"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/ussi_runtime.go",
@@ -9274,6 +10176,11 @@
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/via_sentby_test.go",
       "size": 1353,
       "sha256": "fe8e8f58d2aa08c1d0ff9cd44f9480cddbfdd4ca87bfd3a8ca6658be73dae828"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/voice_protocol_trace.go",
+      "size": 1108,
+      "sha256": "81588ca0f5b2d48362edfba31154cf288d5753e417ffbf19cb6a13b1e9408f30"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/imscore/voice_runtime.go",
@@ -9947,8 +10854,13 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/epdg_session.go",
-      "size": 2476,
-      "sha256": "a83a2cc9728640eddb94edbf83f55668b538de66fda60727fa0d19ffdb18e88d"
+      "size": 3321,
+      "sha256": "0180090af3a48e7ac1825ed42241601c595192b0a51875110e870bbe1cb208aa"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/epdg_session_stop_wait_test.go",
+      "size": 1707,
+      "sha256": "c1ca024bd4d547f717c407fe2b253ef03d0d0d1f56ac530856688a2154b73851"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/epdg_session_test.go",
@@ -9982,8 +10894,13 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/loop.go",
-      "size": 2468,
-      "sha256": "04ed3b435b911101e6bf628cecc34ec56fcf018555120fd61a8b7ec7774d87b6"
+      "size": 2623,
+      "sha256": "0a7c625eafd89933f909dd957a8908cc41072d95ed336535eb3e8cddfdf0fcd7"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/loop_cleanup_test.go",
+      "size": 674,
+      "sha256": "7fa802015095d6ac9cbc556c8adcd26d2ff726277241f097200899dc4c1176c5"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/network_diagnostics.go",
@@ -10032,8 +10949,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/runtime_interrupt.go",
-      "size": 6119,
-      "sha256": "61c77fda939713e9d70ee48c85b1867168b7ed56456a6f7685f22a4e7d9c22f6"
+      "size": 6436,
+      "sha256": "8372c03d8351c121700459af20714f525b0da180fa9a56bec944cce14a0d3e0b"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/runtime_reauth.go",
@@ -10052,8 +10969,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/session.go",
-      "size": 3177,
-      "sha256": "149d642352a7cf7d8bb4e5e7d7e124c63f5d3b47d4216ea045992258d2be695c"
+      "size": 3209,
+      "sha256": "8a83918902a715ae8d3ac5ee893a8355a50ced1b041befc618b1589c4166ad92"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/session_adapters.go",
@@ -10062,8 +10979,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/session_cleanup.go",
-      "size": 1694,
-      "sha256": "d4301a670e43e1038499020ea071b0ce84da8f324d4bdcdf591b6541d3764ab8"
+      "size": 2264,
+      "sha256": "0fe4e29f16752a89099d12435fcc90ed5099694f3d10ee75c96af831194aadb1"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/sim_reader.go",
@@ -10077,8 +10994,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/types.go",
-      "size": 5860,
-      "sha256": "e112e9a976ac01e880e356f97c861574657cbdd4d19d4f549a7909d71c879adb"
+      "size": 5947,
+      "sha256": "ad8ff4d384c40f453c555bbc0dd6198264db868bb48697b212840748c89c0ec2"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/runtimecore/userspace_network.go",
@@ -10327,8 +11244,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/voice/call_waiting_test.go",
-      "size": 4535,
-      "sha256": "44166977fc86a18ebfaa382b6de953c92a24e9555dab737b7ea2a7a298e86bef"
+      "size": 4720,
+      "sha256": "ad84a26c89a584ff574e03e17c5ed1b1a0062e61ff9ed9abbf696bbcc7112692"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/voice/callstate/actor.go",
@@ -10672,8 +11589,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/voice/media/restoration_test.go",
-      "size": 19976,
-      "sha256": "6a00a15fc5ca6da7aca76c952e83088a78a40d1fe470f120d7bb9fb431245ae2"
+      "size": 20386,
+      "sha256": "6e7bf08850a20e6f3bf42422ba572d563b47936d06ad7c53cca7b47063d792cc"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/internal/vowifi/voice/media/rtcp.go",
@@ -11102,8 +12019,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/instance.go",
-      "size": 13586,
-      "sha256": "dfe6f7e4fcc05be4bece71454b3a219143f081cea80188dacaa2d28804ed3448"
+      "size": 16543,
+      "sha256": "577d957c6a777853ad892b29186a75316634f987551dae6d6ef2ebbf7edad308"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/instance_test.go",
@@ -11141,6 +12058,16 @@
       "sha256": "226af4115761b9fac15cc67ba025063e4a8341787903a4473730d8ae3c4bbadc"
     },
     {
+      "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/runner_exit_test.go",
+      "size": 4761,
+      "sha256": "3d7172a7bbf7006caf7d0ff24aa043bdbb812348071b7b5103b633caf62942d1"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/runner_test_hook.go",
+      "size": 638,
+      "sha256": "932bbd54b03efd50d464a6d6773583528e946993578016483e984c5e632a3e90"
+    },
+    {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/runtime_restoration_test.go",
       "size": 18173,
       "sha256": "39a6e0ed08993e47a8cc60fd344548f29cab81450071496bde3599b09b845eea"
@@ -11162,8 +12089,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/runtimecore_start.go",
-      "size": 5940,
-      "sha256": "d096f7e6db92c2b853ce86b2f608bc0ebf01dd5e4db8967a56160da9de0fbde7"
+      "size": 6229,
+      "sha256": "f4b069400026aea5089a43abec4cf43c50e23eccee470efc5722166f87376024"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/start.go",
@@ -11177,8 +12104,13 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/swu_tunnel_adapter.go",
-      "size": 3906,
-      "sha256": "179433072a2a5675acef32fca6e990c74d9ca908ddd1d38d23b2bd5866f1c612"
+      "size": 6476,
+      "sha256": "4f9498f327bd362e401e19b30bbae96a29718793881cbd5a2c20411341ea4c25"
+    },
+    {
+      "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/swu_tunnel_adapter_stop_test.go",
+      "size": 2211,
+      "sha256": "cb207a6e219a19bb065924e2f4d2a23c67679a730622ea3e3bbe42ddaaff0a8b"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/swu_tunnel_adapter_test.go",
@@ -11187,8 +12119,8 @@
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/types.go",
-      "size": 6064,
-      "sha256": "a643adc719ac1edf4cb51868ffdb8e689dbbfe89a047d7f84d46a9fbcc57fa80"
+      "size": 6393,
+      "sha256": "e6fbb1882047be77cbc30733bc9bebe8228f4e9e268499640754910937da6303"
     },
     {
       "path": "source/vohive-plus/third_party/vowifi-go/runtimehost/ut.go",
@@ -11906,6 +12838,726 @@
       "sha256": "e43b740f07af1514c89572f8f89de89c574fc60e6c1bab064c7941a5fc576982"
     },
     {
+      "path": "source/vohive-plus/web/dist/assets/AuthenticatedShell-BE0I-7ro.css",
+      "size": 5119,
+      "sha256": "d0ea88d3caaaa77e518ac2fbe23d56eeeed97fb15cf0ff75eeb68f5d01cf5976"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/AuthenticatedShell-CwQGAYPB.js",
+      "size": 11398,
+      "sha256": "4e4e3114f294a90086c2e6eedb3d984dc81f6fe43cfe2a155b6b6d3264fc96ed"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/AuthenticatedShell-K--JEQw4.js",
+      "size": 11398,
+      "sha256": "40ec75fd2eb546d7c01d58415e873301528be0705ffe4f94dd053b1b7f153cf1"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/AuthenticatedShell-U78H2aJL.js",
+      "size": 11398,
+      "sha256": "ee928c847cc5233c4095768778ea856ac5fc65be0056f7c21be99ce42bd935fe"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/AuthenticatedShell-Z6AiDA4X.js",
+      "size": 11398,
+      "sha256": "10440536fa6650132ea2a8e230eb6329feea81a790ff17fe221dafa054774b74"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Dashboard-C7tgUsv6.js",
+      "size": 8888,
+      "sha256": "29b5c3fb8a9d03bc8f4863309d46b14a902580322739d485ead388e94ff76512"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Dashboard-u4Uk20bZ.js",
+      "size": 8888,
+      "sha256": "426c652665ed01081f81b3e50f729604d9d855f80ef25a6776480b7673956a27"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/DebugPanel-Dw3K_uCu.js",
+      "size": 5436,
+      "sha256": "a9a860eabd678f664db9d3727ff07f88675314ae24ef3cab76ad688e2f31f2f7"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/DebugPanel-JfL92NO5.js",
+      "size": 5436,
+      "sha256": "dff8d23ba1f58f3c90d6ec18c254bf8ae62e417e318c28b29e9af9ff71c417bb"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/FiraCode-Regular-CRwVj4V2.woff2",
+      "size": 114456,
+      "sha256": "f13d1ece56b3bfe52bed9a0c3776f4f57caa8d8fb16b270ec40c2ded06869a09"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/FiraSans-Medium-CN8sEqBH.woff2",
+      "size": 132780,
+      "sha256": "e1aa3f0abca6fd9f7b868c56ab3ec0e0db21222ef50e84fabbf21963c10dd704"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/FiraSans-Regular-CGes_AjB.woff2",
+      "size": 129188,
+      "sha256": "0fe48aded097c2a11942a70bfef48510abf875a8e800f43d4007dce8d2a3aebe"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Login-BCJvPRhm.js",
+      "size": 8768,
+      "sha256": "d9ab102a5503d1a2c890d64bbe40afefdb85c7151f40f53a5080f3362503fbf0"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Login-C9G4DByK.css",
+      "size": 219,
+      "sha256": "551de29c457535532312205e74379e971a23045da2f8ced245b0d5e813a0970f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Login-CyvuvrGu.js",
+      "size": 8790,
+      "sha256": "4a8b2b3536c9e574a8d66261daf7104edd64b1e216739329bf6b7fc3765df465"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Login-D4AL4to-.css",
+      "size": 219,
+      "sha256": "7d9ec204066baebf920dc4ed18a6ae793c8e69d87b44c4450a81bc7916395261"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Login-DhoCgGK3.js",
+      "size": 8768,
+      "sha256": "9998baeb4983006ecd8c60d0b4aa436248f795abc674cacdcfab08554c1a6be8"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Login-Xt6PFq1v.js",
+      "size": 8790,
+      "sha256": "271a2a33f854602d538a746c9171554290fdd860a9eb0145f7ca51252488d982"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Phone-Cqfs0EkC.js",
+      "size": 26070,
+      "sha256": "30e5cf8841c8a968ecff50e924c32966681ab37619d862466a6ffb320221bb26"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Phone-O2tOklSt.js",
+      "size": 26070,
+      "sha256": "f56cacaec43ee4b5fcef15ea52acbf86534efbda0b8c437e4de777aba5ac4fdf"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Phone-jWwfjQTp.css",
+      "size": 17127,
+      "sha256": "47b1143e0bff6ef0e0ab1b9785f8438abe9284715bd49ee14c04b5be52f6bdcd"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/PhoneDialPad-9nzWC4EU.js",
+      "size": 16549,
+      "sha256": "67b34ef32245f5052d137fd416d21acca97f0167f32c5de37b474830769f86eb"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/PhoneDialPad-CLlwBmBo.js",
+      "size": 16549,
+      "sha256": "93166898916bdd7e3400f8b58d3eaf17d59286a55b16728a744689c4e0474ad3"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/PhoneDialPad-eSBX_afV.css",
+      "size": 1034,
+      "sha256": "9d9564bccdc0e8cfeff479e026d9fed2e5e965d25983b0d22ed94c48208e1547"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Settings-Bygsv-wV.js",
+      "size": 35709,
+      "sha256": "2f3cfb7cff33a909ee7b56d4ea0bb51913bb25e3d398a53793abd23328fbd6ec"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Settings-C652sNs9.js",
+      "size": 35709,
+      "sha256": "35e672ed7511cf81c09d67da719d20cf1426ee6099b9b68ec9ae982e711c4036"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Settings-CmRJwolT.css",
+      "size": 3656,
+      "sha256": "9b96882791cfe3fc33a5d517bcf2790b33710c0fc39eae6ec57aaabf5e1ae367"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Settings-Pz-puJbg.js",
+      "size": 35709,
+      "sha256": "873a585c220a656eaf3a3473def6fde86d2091a6b5876c856bb67cbe2297c119"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Settings-zwaxqMiM.js",
+      "size": 35709,
+      "sha256": "7623ea28b8073e49e0d3fb8948f7cb19c6a5c39166b768629b2c3bd524980ea0"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/SwitchDark-Bgvdpamp.js",
+      "size": 669,
+      "sha256": "6000f1197ce4451c62a1a8e4f69007356be3b35f64b00ed14bc0468dd439c9ff"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/UnauthenticatedShell-5Rttuxma.js",
+      "size": 797,
+      "sha256": "927cd8707d7f18692d94555da54436bae8b7d83e9aee5150fec1935c999aeab8"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/UnauthenticatedShell-BGRYuU5I.js",
+      "size": 785,
+      "sha256": "edac72f74b5660e9422e88849ff44e38cc6a9e97a0546d43f6ae8a965131a566"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/UnauthenticatedShell-Cw9ruaT0.js",
+      "size": 797,
+      "sha256": "aa12ee7605678634b711950c0d2b01a6b21b0bcc88dd36812048d62e5949e80b"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/UnauthenticatedShell-DGzIfesF.js",
+      "size": 785,
+      "sha256": "6f08620dd60977af22513ce296073e81c8dfdf49a30f1f2bf5b6abe7c9300497"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Workflows-C4CGmHim.js",
+      "size": 41301,
+      "sha256": "4a04263b3a5230c761d4ba3f4398bd5fb7be6c509a53d7e79053ce7da0d45c1b"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Workflows-Cyb0zvpP.js",
+      "size": 41301,
+      "sha256": "787f8b7a42d5763bc5239173fc3739ba63c844d608f5de2b0d437192dbd30e80"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/Workflows-D5_JgrZp.css",
+      "size": 21209,
+      "sha256": "2d6cbf905cf6f4e758792b416b4cac073f68811fab0d4eb8172be10bedd26aef"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ad-B18i8NGa.svg",
+      "size": 30510,
+      "sha256": "1914f0d751b810056fdde2fa27d5c255082b4eeaa5942f8ac27e48dca3a377ed"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/af-C77Rf6cE.svg",
+      "size": 19192,
+      "sha256": "313a7dd89f3d4bdceae673908ede1bca4a2f1aa0ea3562d8e96fe430d3b4c690"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/arab-C4CYPgyC.svg",
+      "size": 24429,
+      "sha256": "ad315ef12a58e48545f16561e7b8d1327e9d6d1e72dccac69b0f280d23b7037f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/as-Dekqy8Of.svg",
+      "size": 30449,
+      "sha256": "6f356d18cc09efabdae58579373f5dc89b25695b42cb4e92d7ebc9e94477b81f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/aw-W0PWLK5p.svg",
+      "size": 9003,
+      "sha256": "6cabd9394138d55a421da65a8a5b7aebd612c5df48d97fd23790ebfbd59bd1ac"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/bm-BeYgB2z9.svg",
+      "size": 22464,
+      "sha256": "65e4636aa41be4ff0613f19d2c56af41a2b43cd44522f83cf3e6d89fbd16aba0"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/bn-B6T3O78g.svg",
+      "size": 13340,
+      "sha256": "4fc01eb8e4b3d4776d179cd06dfca4f21ee7ca833751eb564e7943d3203b6851"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/bo-CcUiMqkJ.svg",
+      "size": 102880,
+      "sha256": "ee1075ebb655dd8252ec317827baa0a75cf0a5e4f0b0b35d6e9766b30686d183"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/br-Cu5YU29T.svg",
+      "size": 7140,
+      "sha256": "b0a912826c3ffd7287435ebed66e18fe058e992309c00dc10b430dd41a29ba91"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/bt-BTo4qm10.svg",
+      "size": 24784,
+      "sha256": "05ff0d4d7258357823180eec1e53baa11846505234f51061a47c2f95641d1f43"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/bz-BCKHR4_q.svg",
+      "size": 42505,
+      "sha256": "9aef8f4ef9d86bf989fbdd714d64c5440dceaa2bc1a23e493942129022e6b677"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/cy-bZuP8hmf.svg",
+      "size": 5466,
+      "sha256": "d2ddf86c24e9d4dc4e2f5cd298b189b9d04a08c0f6497c35249f07d6f1969e33"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/dayjs-BfGGR6AD.js",
+      "size": 16291,
+      "sha256": "105a21e0337d014a62451b07c2d693921c4bad9922c62659bd6433bce5ddf26c"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/dg-CJPJrjiZ.svg",
+      "size": 23024,
+      "sha256": "5001a14a3dac15f3c4ac3bdd5d66aa009ae05642e244be83b23f4be3308e32d6"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/dm-Cbhezfe1.svg",
+      "size": 15787,
+      "sha256": "0a4bf1a27390308c62675099f3fb7c86ac3098fce4e8c5e95046c7a15c54226d"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/do-B86d445t.svg",
+      "size": 40346,
+      "sha256": "02e5f5efbc60a73716f754ecb3f112dcccfeab1da925cb7b8a1764736a3a3ebd"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/eac-CwGQsyAM.svg",
+      "size": 13631,
+      "sha256": "7b4cf0a10918a17f6146a837b7f9428b0d2dff9de137606b5ef050e979e0b59f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ec-CaVOFQ3t.svg",
+      "size": 28777,
+      "sha256": "4472b0618e2f5e31d31d16c0d7d811310c33b07d5a101b54f60fcb7ec84d1d4d"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/echarts-B3FcAtAs.js",
+      "size": 1163434,
+      "sha256": "0210af208f94ea6bdbb44bb79a7e280f9ccea631d0e925c65c0f2c4d6d8de15b"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/eg-YC70hswZ.svg",
+      "size": 8726,
+      "sha256": "3f85d1d2bdb03692ad68f84efff36be2f5b1b5b7438b7b7be50def3837bf532f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/element-plus-Cup7NXj3.css",
+      "size": 345859,
+      "sha256": "886887fffef00b7408c90196e3b2811a903206fcbb9c4a4ffd3951eb634bce5b"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/element-plus-DxaAjzAd.js",
+      "size": 877881,
+      "sha256": "9c613c9779492ae1c7d268f578c7c4fa469e8c8a333ba1f0f2a18698bb573e08"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/es-d5m8M5h8.svg",
+      "size": 80958,
+      "sha256": "f9cfaff858e95f830733ade9591037b5322dfb5827a53b70956a3d190bb49b9a"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/es-ga-D9xG2hYr.svg",
+      "size": 28211,
+      "sha256": "4e2fb46264a7998aa7e769327209344be630f75e514c5fc22e957590ae5e8cc1"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/fj-DEAVMg38.svg",
+      "size": 24100,
+      "sha256": "b23cbee897c889ce2d057aaca7c221b74a386ea58efb29da1982418564b58343"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/fk-nuUF_Ak3.svg",
+      "size": 28737,
+      "sha256": "34676edea491307813e055ea141cc6886f266e958ea35825a0bc6adbccb5ae63"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/gb-nir-D4gikpNq.svg",
+      "size": 22278,
+      "sha256": "98f52ce85d1c3d94fb75fd7605c2c8e404b62fb09e97bdd1399d125a6eef8836"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/gb-wls-Bxz9hxvX.svg",
+      "size": 9096,
+      "sha256": "61ad944644250599da53b344e16bb40529677a7f35b84aaf6bc81fd18eb09e24"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/gq-Cag8QTk2.svg",
+      "size": 4941,
+      "sha256": "61ddf0a98d1d4bf93c6ec53eec080662efceabc37d1361eda4e7d291e10976d8"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/gs-DiiNa0F5.svg",
+      "size": 31502,
+      "sha256": "71b1be86c54f5066be18bd92b32bc45df56780ce8c38e7aa3a1b81b4b2d1f58e"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/gt-CJo5DI-7.svg",
+      "size": 31352,
+      "sha256": "a20814d011af90ab2e80ea88eae9928cfce824cb9b50edf7b74ce2a98a159059"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/gu-Di1JYREk.svg",
+      "size": 4327,
+      "sha256": "f49a02cc01b2c97d43e89260ed852e9bf7c5006fbbc384a2c786819ba6a6695f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/hr-fzLfaANM.svg",
+      "size": 30732,
+      "sha256": "3c98eae5ee93f0d75e10170beb96e26908830e2e6f7f7af2a4b281a097aeb946"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ht-DIMg4gti.svg",
+      "size": 13301,
+      "sha256": "d45f0285b56379b6816ab02ac0fcef2dc47b3f9a926a661e51a5c546b259e5d6"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/im--VPIqfkF.svg",
+      "size": 9130,
+      "sha256": "6edaeb06a7ad667f801dec7deda2aa6aa9632df904c3cb7fc558f0c5061516e4"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-BOqx3oYD.css",
+      "size": 268258,
+      "sha256": "e29ab03e8ca0c85976ca8ed4e060cc6d0a1ec30b01171408e2904e8421d4dfcd"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-BsxncFzJ.css",
+      "size": 263145,
+      "sha256": "6c6283a1495ad2d86fad27af8daecd9c7f3b7c3521d3d1ceaabd44e97f8dd60f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-BxDK0V9f.css",
+      "size": 269407,
+      "sha256": "2d545f48415018b9c722a6176425ca401c8878231e023898039bad7773194592"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-CFXtrJJZ.js",
+      "size": 16619,
+      "sha256": "302f36629fa0c218d25543fc8766f6cef4dc8209055fb572bc32ee6bbbf7f925"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-COefjY1y.css",
+      "size": 267906,
+      "sha256": "ce7ae1fd5032c0cf591ef797802aad9875ae67f256c100f498ff39310f242f7c"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-CdtTK5qV.js",
+      "size": 16619,
+      "sha256": "1af72520b89379352446c0fa0477219b452a6893182bf1c275a73d9ee4690869"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-D7Ac1Z1g.js",
+      "size": 16619,
+      "sha256": "bf8ecc6a2e6124d603500f52ba19e05fea2c163ccd888593258f845f5534f7cd"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/index-DLpSB48s.js",
+      "size": 16619,
+      "sha256": "73027f345d6a24df60dd631c28590d91503ca5fe5ca8aeb8de144f8363ec4180"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/io-13HOfeJD.svg",
+      "size": 23024,
+      "sha256": "3b82705371d04eb663b1e477d24f91e55063f2a9ed4ffb542449abe90f2e12a2"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ir-cCIgaNf6.svg",
+      "size": 15397,
+      "sha256": "cb363e09bafbff6de7c2fba6a002ca33f0563dc83a2328d34adb492cf80ca629"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/je-DyWbhIiC.svg",
+      "size": 34192,
+      "sha256": "200badc2286f389d5f36d63e8bfbb9adf1f16b7b996d0e40d2a19833b8fbc7cb"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/kg-B0FsxZiL.svg",
+      "size": 4743,
+      "sha256": "b0cf3e6806af23d8712a7007a27e8669403c00aef75faa2d7a15d183fc3d0587"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/kh-BeWfuE30.svg",
+      "size": 7122,
+      "sha256": "21a9681682a2158cab294bd1826a2dda2e3edf17aff891d692c6c976c3d9c874"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ki-p_fAQGbS.svg",
+      "size": 5627,
+      "sha256": "01206661587925daf1e57d8b6a6eb85f07a8ccf2230b89ed9b6e3a39b83f0ce0"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ky-Dpsu1myA.svg",
+      "size": 23386,
+      "sha256": "a15e10f11df6e945230ea2870d578330065e56b7e0624e40c9cba6ab28b64272"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/kz-CwKXYZ8s.svg",
+      "size": 7094,
+      "sha256": "381b22e4c287b13e191c208bccfc2cfb9156cd657de248f033b920a0c713a1f3"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/li-CHdhvNcr.svg",
+      "size": 7318,
+      "sha256": "77a33513c5288a0f2044f918efd2f82ba789d599f2e934b2af39b60fba8d9458"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/lk-DUkgV9Tq.svg",
+      "size": 10724,
+      "sha256": "ed3eee24d19872d6adcecd589513c057c6ecfe4997af36e8d25ef9ed58660d23"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/md-DRlxvNwm.svg",
+      "size": 11126,
+      "sha256": "987ca12a752ec2b3594c115923d50160343a7d30af8ea5e316ae04fb12b8e9dd"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/me-Cv4Gwqah.svg",
+      "size": 56372,
+      "sha256": "d284332e23ef88ae4f1b957ce1c6d9b9f691f94e4726f15d1a4219840008387b"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/mp-CrOApEqW.svg",
+      "size": 22568,
+      "sha256": "fffb725bb0e0cdcdfb548bcd43f3eb9e10201d48a050d1249ebd35419d5cabbe"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ms-DxciGbUu.svg",
+      "size": 5832,
+      "sha256": "c5d14004b158c9e4d8693b3cb50f4331b72516877a6af805316c0b54da6ae1fc"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/mt-YqzKx9xl.svg",
+      "size": 13925,
+      "sha256": "a2ad157eeb5f1bb92dc9706ad90faa111dd39ec019586bc5d12e67c5a6aa6cd5"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/mx-Cc8Ccfe8.svg",
+      "size": 84753,
+      "sha256": "9dbc8ad8b35e52ce7cb686d5cd93bd95e4c0dd8505c184186a740148ffd34901"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/nf-Dl00mlk2.svg",
+      "size": 5563,
+      "sha256": "c42c0423a879ba6131dc1342d42139a2fa5a714fa3c7c2cbb265ae1d85bb281c"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/ni-CcFCSQxm.svg",
+      "size": 17249,
+      "sha256": "b9dfe1fc2aded19b2796ad7b9b681b64457250ca6043f2865b4160e9230d097f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/om-DcqxRdQL.svg",
+      "size": 22223,
+      "sha256": "3204f5aa802cf3b2b782ba0ddfd798b42c0ba7c3125606245ac34bbb1cf26cc1"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/pn-DgxdtieE.svg",
+      "size": 13471,
+      "sha256": "b647b2f7d9c6961b120f05a8ce196d6a79ec2082163e2b33f831947849aa7da4"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/pt-DZ2ADgIR.svg",
+      "size": 8001,
+      "sha256": "a7a2cf0b44aaaaf4f3bdc0ee0fa308ec7085bdfedd3f72da1473d43fd2a569fb"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/py-mNzh0mZC.svg",
+      "size": 16184,
+      "sha256": "fe0968470b7910543b23f7621b00cdeeebde8d90cffbd4fbcbfa97783a01cc04"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/rolldown-runtime-QTnfLwEv.js",
+      "size": 694,
+      "sha256": "5db5ba82eef00d1dee7e86e663098c9427d01183a88d357437daff295aec3e75"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-commands-Csyd51gX.js",
+      "size": 170113,
+      "sha256": "065196b7831c1470061d2197e8fe6582c82a97583c97fa378ffffb662c2c1703"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-commands-bd7MJYix.css",
+      "size": 36063,
+      "sha256": "de2a1e66d9ae138d8a96b2439bcce6094bfd0756984a7e5eeb1c7da20cc6170f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-commands-j4vTacc0.js",
+      "size": 170016,
+      "sha256": "e47e7071f0a9dfe8771eb2ce6c50e21ec3f09d853f2f9eb4a3106f3d1cd09c9e"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-devices-CWul8RDL.js",
+      "size": 189959,
+      "sha256": "111dba4e0ad653583ec80d24035301408dc11bc7fbd5e245baefbce875484590"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-devices-D-2sctZv.css",
+      "size": 29598,
+      "sha256": "afb93e1d1200b323fa04b6c20f816550d467c6d292767f03fd4611b4e2fc2580"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-devices-bmv0hEXT.css",
+      "size": 28672,
+      "sha256": "106341bc9d0a19557c50532215fa0ffa36b72f882d9636a6209f1394a44bcb31"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-devices-qMSdlUVE.js",
+      "size": 190707,
+      "sha256": "6b72c846c4916f614d12c6588635d3f9f783d9a9e3841bea2ef34ddb80be3f9f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-logs-B8Ta9uiG.js",
+      "size": 6010,
+      "sha256": "85b41f190c9fd693b6b82367245e3bb96f912a569028f299b075f1a9f764aeeb"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-logs-Btrsbicx.js",
+      "size": 5978,
+      "sha256": "2c4298cdd13adb6cf2b5dba215bbc12b20fa29005b83b7947f56654103ceaac5"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-proxy-ANGgLzFL.js",
+      "size": 27467,
+      "sha256": "de7752bc0c7ecf559a8548b724cefa14c283573eb26acd6afb26a903eeb1254e"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-proxy-B6GVVgE6.css",
+      "size": 128,
+      "sha256": "9568a8df82a74a2d8eb77218f26f43ba5eb7692789f09019244c7063feda9754"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-proxy-BmDHfeZQ.css",
+      "size": 128,
+      "sha256": "97075381961a9fb99c8818d9a425dd078e38617e2f8035f4a54f554da4543920"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-proxy-ChX1_1Ms.js",
+      "size": 27467,
+      "sha256": "5d38632d437fb2ef27448abbc87b52399ccb620623cf73e1914114b91c85eb71"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-proxy-MSelZS-h.js",
+      "size": 27555,
+      "sha256": "99149a196371b647af864d578ef6114f541a6467fe31762d33d56eab58b46cf0"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-sms-B3eMa2Hg.js",
+      "size": 81885,
+      "sha256": "e799e6053cb4c17098c18ceaf737b00a83269148ca6920a714c02f2b635ef7d7"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-sms-BJoW2i8e.css",
+      "size": 14079,
+      "sha256": "b522f91af3398dc5e0d0b8b754cef1eadc3db01c49291b858fae0a27108927fb"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/route-sms-ChOA7Ki6.js",
+      "size": 81885,
+      "sha256": "d9705582918c8a572ec1daefcbd236b27b3b3a828f7566f731b3fa689a25d298"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/rs-BfwKwXtn.svg",
+      "size": 181634,
+      "sha256": "b6e08e2eca1ec4c287e5d5d7c36d7d4ad9503ad030133b04cf315f95ab49961c"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sa-Dh79zbT9.svg",
+      "size": 9968,
+      "sha256": "5738c8cfca5fea63587cbcf69237996c8ce6283f8016853150686f37311b620e"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sh-ac-FjwY7RYr.svg",
+      "size": 143373,
+      "sha256": "6255a020309099387d437a4663c4775741d57718b025ffaad57ae6c0315ca029"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sh-hl-CqtQPzWZ.svg",
+      "size": 35427,
+      "sha256": "043640d8408a18d3856b8a52f29b2c5f6e2fab8b3e8d620f72de5fbabf9a4130"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sh-ta-CPJublpi.svg",
+      "size": 28775,
+      "sha256": "6dec9556409088047ba423cc9d9d33948fca699adbe35107925e66398eb42d1a"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sm-DGBIRFB_.svg",
+      "size": 15683,
+      "sha256": "fc3388637c187533a086e1a25253cd96ce657bd7d105886624d21addb380af16"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sv-CJIHhYwF.svg",
+      "size": 77273,
+      "sha256": "4c2b4e2b8bbb85d6cb97a5a35399f6fa9f269dc4b4c17591350441b61137041d"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sx-nDhIaDNb.svg",
+      "size": 12214,
+      "sha256": "3088bb73f80188d67a504d8b34921a719720ab8e5839c6bdb56397670bb224f6"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/sz-qxMwa2gs.svg",
+      "size": 4663,
+      "sha256": "5d6399c149d143306981f386048047b984586b2f85b0cf11fd7aeaa5757a81e9"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/tc-dtelpZmc.svg",
+      "size": 7117,
+      "sha256": "b8d8c6898f888af85d64bb33aeaf1c507f28489215fae298d8a152f1d0156961"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/tm-C_WSgUcv.svg",
+      "size": 38349,
+      "sha256": "378178e3d5c91c62dafd0416b3f2b789f9505d26db0aef93dab8f5979ad60841"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/un-Bqg4Cbbh.svg",
+      "size": 18702,
+      "sha256": "c7632022c033930994c65e495eeb49c34e28f4716e34563eacc36ccbc4da20ae"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/va-B9-hqIE-.svg",
+      "size": 28720,
+      "sha256": "e0c5f2ab3c7cc99a89c8a0b02253229b5eb7239ed2969103d5f2e49c0de91fc8"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/vendor-DRb2kqrZ.css",
+      "size": 285,
+      "sha256": "4ea6f0321527e63052336c186e3e7d6b43d9299e77c60d03538df8eddfa03626"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/vendor-Dyb5_c9n.js",
+      "size": 17065,
+      "sha256": "8aeb5b14feba244174951fcfceb9423bff8a96a24e20cab55745f685772bd9b2"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/vg-C7xY6pic.svg",
+      "size": 10018,
+      "sha256": "986913ded6a6365a65906d9185ead0c4411c5d71710fc2dfa4f47c16e4f708ab"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/vi-BC_zcciE.svg",
+      "size": 8518,
+      "sha256": "69e264ecc5c61b1750863f7863d74860a8f3ef152167c0537deb633eadced21f"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/vicons-DdrC8R8B.js",
+      "size": 31471,
+      "sha256": "d5ad15a37c6f7517f487d52ac3df5e75b47091458af62683fe00edd88ee166a3"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/xk-Bj15g7cp.svg",
+      "size": 8267,
+      "sha256": "290d7f74bc73f362f9679a0bb09b7de0f679ab9aeaedf3952e40d79e0e3d25af"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/zm-BmsW91ne.svg",
+      "size": 5421,
+      "sha256": "2753554062cd3761e53a180c3c8f8e245af622fb6ecf1c02020c79db0ff2d644"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/assets/zw-U0m7oJ5e.svg",
+      "size": 6186,
+      "sha256": "e27fcdcc882d7175cc4c07542779911043dc56262fe43b42f39bdaca09b762d5"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/favicon.svg",
+      "size": 479,
+      "sha256": "abf39f77b6d40e882eb2cfe55a58c2c4f4b5c2f67f67eadfdce442a87a587a9e"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/index.html",
+      "size": 1919,
+      "sha256": "f9c81dfb68c0cd236ca804b182daad598bec45029358be3500374f38d3f817cc"
+    },
+    {
+      "path": "source/vohive-plus/web/dist/vite.svg",
+      "size": 1497,
+      "sha256": "4a748afd443918bb16591c834c401dae33e87861ab5dbad0811c3a3b4a9214fb"
+    },
+    {
       "path": "source/vohive-plus/web/eslint.config.js",
       "size": 1673,
       "sha256": "5a85fa90a090278a4d5e44cc480fb16dae921e699d9ae9b52eb93ecf2dfa29f6"
@@ -11917,8 +13569,8 @@
     },
     {
       "path": "source/vohive-plus/web/index.html",
-      "size": 1216,
-      "sha256": "2b0ae2e5d97f3c54685070f2197bc2e02a263c232a2b224b3aa0f0323dc422c2"
+      "size": 953,
+      "sha256": "951ab06deb6b3498c077273bd080c0a1eb8c65949b425e1e185c3e0c7db74fb3"
     },
     {
       "path": "source/vohive-plus/web/package-lock.json",
@@ -12017,8 +13669,8 @@
     },
     {
       "path": "source/vohive-plus/web/src/components/DeviceDetailHeader.vue",
-      "size": 2731,
-      "sha256": "58ed7ebb9f4edc229ca4b80c2d5e83a01de849a01d5a8689890862d8e6e0d984"
+      "size": 2774,
+      "sha256": "984327e953d897a376439df9797f3956ab068e1a3efdbc2188e8f6bd2ff86ec3"
     },
     {
       "path": "source/vohive-plus/web/src/components/DeviceDetailLoading.vue",
@@ -12102,8 +13754,8 @@
     },
     {
       "path": "source/vohive-plus/web/src/components/PageHeader.vue",
-      "size": 518,
-      "sha256": "96bd0351e519132e87b4512d6ac4e7a7211b7220e39372b2540ef6afa2e96ca4"
+      "size": 591,
+      "sha256": "dcd74f10d00731a722b4a92348b0104297b17a96eb41d8054ba4549992cf6308"
     },
     {
       "path": "source/vohive-plus/web/src/components/PhoneCallBar.vue",
@@ -12142,8 +13794,8 @@
     },
     {
       "path": "source/vohive-plus/web/src/components/SwitchDark.vue",
-      "size": 527,
-      "sha256": "cd49e4e0f910585c68152a7a86a68bb8e98de670a7aab7db28a1668d3625bfe1"
+      "size": 594,
+      "sha256": "004682598535ae481a9d923d5585ce9af4f7ee7c11a3f06a46a49b3a79ec5f01"
     },
     {
       "path": "source/vohive-plus/web/src/components/SwitchLocale.vue",
@@ -12362,8 +14014,8 @@
     },
     {
       "path": "source/vohive-plus/web/src/components.d.ts",
-      "size": 9155,
-      "sha256": "4a1c7d94415b98708194b211bf5bd7f128a6f38472968d82717f78848b8a28be"
+      "size": 8732,
+      "sha256": "11f9deaa0afe899a39b5252fb8aa355889459d2cf29d728c1712adb16466537c"
     },
     {
       "path": "source/vohive-plus/web/src/composables/useCardPolicyFields.ts",
@@ -12472,23 +14124,23 @@
     },
     {
       "path": "source/vohive-plus/web/src/layouts/AuthenticatedShell.vue",
-      "size": 13997,
-      "sha256": "dac20ee00536e522a8f6102de9e90eab430ba2041445f6de05b4f4b8428c606d"
+      "size": 5334,
+      "sha256": "931b0939ca5b5cd0aefe2650542d54e5d5857bfe1a87ae2ca32d2f52919a2923"
     },
     {
       "path": "source/vohive-plus/web/src/layouts/UnauthenticatedShell.vue",
-      "size": 813,
-      "sha256": "e42840e3e7fb155df4f5b7affb032d430815e54002c8ca2f4805e44f3be90f95"
+      "size": 825,
+      "sha256": "857d629c1f304db4592d556b1d43ef28ea302b476804cc42604dedb5a2b1bd23"
     },
     {
       "path": "source/vohive-plus/web/src/main.ts",
-      "size": 5209,
-      "sha256": "ec500782981d47d78f0faf8185476f1b95bc137748b4d388fe95fd69e17d4221"
+      "size": 5244,
+      "sha256": "ba2e075c842511de714722e87d80dbb819929a37f6c9201f5a233da3a4c743ac"
     },
     {
       "path": "source/vohive-plus/web/src/router/index.ts",
-      "size": 2054,
-      "sha256": "dd3e4a0a4060ab176d87e864db04109a7caea4a3944e69fc4fb6056dd0094c78"
+      "size": 2049,
+      "sha256": "4443150f3a699f2366e559e15130f793bf14e6c7ace46cd3cfa4db4d20ca0784"
     },
     {
       "path": "source/vohive-plus/web/src/services/automation.ts",
@@ -12659,6 +14311,11 @@
       "path": "source/vohive-plus/web/src/styles/flag-icons.scss",
       "size": 135,
       "sha256": "3d68836a95d60f492d73808405f4c296968d91858ba6698a329e4c69b049927f"
+    },
+    {
+      "path": "source/vohive-plus/web/src/styles/next-console.css",
+      "size": 12898,
+      "sha256": "140ee74b5f7ad3015d076ccd15c84bc6d292526742d9cc4444d0b7e0b401e677"
     },
     {
       "path": "source/vohive-plus/web/src/styles/phone.css",
@@ -12917,18 +14574,18 @@
     },
     {
       "path": "source/vohive-plus/web/src/views/Devices.vue",
-      "size": 50889,
-      "sha256": "21b83398ba61290eecb1972d9b63c8c68b8a592f613888600673103de5ad4f6d"
+      "size": 52617,
+      "sha256": "5864f20ae914401e81d2d6a97d91f605a1f465921adbe620cae43317bf70cb7b"
     },
     {
       "path": "source/vohive-plus/web/src/views/Login.vue",
-      "size": 10355,
-      "sha256": "888871cac2f6c2b5850b5d4a2c4396fb2814f917a898ff34fff865ff62245ee1"
+      "size": 10377,
+      "sha256": "d67551520a8c196dfe88402cb95fe89579a833552b48b79f1b234d9c06624bad"
     },
     {
       "path": "source/vohive-plus/web/src/views/Logs.vue",
-      "size": 7842,
-      "sha256": "035ec86e12142e5ca722a9f2d006a25381c5dddfca96d670da9da65a16865b96"
+      "size": 7874,
+      "sha256": "607559833292c899eeea3010c1b329a3b3724d78ed88ba6be2f2a410a133053e"
     },
     {
       "path": "source/vohive-plus/web/src/views/Phone.vue",
@@ -12937,8 +14594,8 @@
     },
     {
       "path": "source/vohive-plus/web/src/views/Proxy.vue",
-      "size": 39621,
-      "sha256": "e0cf09ddc66babe2f98ba0514599732ed2d98fa8847ad51eb0df6dfbd0b810c3"
+      "size": 34326,
+      "sha256": "60e9a1fa9d88d5eb1dceaf1043157a79665f416cecb7ff3819af3a3768b964ce"
     },
     {
       "path": "source/vohive-plus/web/src/views/Settings.vue",
@@ -12954,6 +14611,11 @@
       "path": "source/vohive-plus/web/src/views/UtServices.vue",
       "size": 15846,
       "sha256": "f4819dcab12d1f9bf24ed2d0f7e6fee4d3d5370359f860862198b9e44378159c"
+    },
+    {
+      "path": "source/vohive-plus/web/src/views/Workflows.vue",
+      "size": 11377,
+      "sha256": "962a89c38d7379f6f2768d57dd5008dfeab9f283ef4498b7d3a31e64fc600374"
     },
     {
       "path": "source/vohive-plus/web/tailwind.config.cjs",
@@ -12992,13 +14654,13 @@
     },
     {
       "path": "source/vohive-plus/web/tests/brandAsset.test.ts",
-      "size": 531,
-      "sha256": "97bc00e0aa8ce5a77114f40c36199c7bcea2d1e924c0dffe67e4ddfec1098a11"
+      "size": 620,
+      "sha256": "a7ef36d0221a639270be3413b1363b8c688257eba7701eeb34f758fd4cb97621"
     },
     {
       "path": "source/vohive-plus/web/tests/brandSource.test.ts",
-      "size": 1847,
-      "sha256": "b1e226709fcb37a45f834ec5eee63a01465f20ddbc435307e658e98ee381d080"
+      "size": 1833,
+      "sha256": "90d5229fb224661d6ba01ec8a03d72160da0f6289eda54846a826f275253cc4c"
     },
     {
       "path": "source/vohive-plus/web/tests/cardPolicyFields.test.ts",
@@ -13187,8 +14849,8 @@
     },
     {
       "path": "source/vohive-plus/web/tests/phonePresentation.test.ts",
-      "size": 12469,
-      "sha256": "380fce43291698ce469b7bf91df74685ed406193e210261c0de0ba2ffc9a39d1"
+      "size": 12473,
+      "sha256": "caad0c7d37dd9c0f04ab095bcbb60e0210bcc79cd36d5d08b3845c4d5228a642"
     },
     {
       "path": "source/vohive-plus/web/tests/phoneSession.test.ts",
@@ -13272,8 +14934,8 @@
     },
     {
       "path": "source/vohive-plus/web/tests/themeSource.test.ts",
-      "size": 647,
-      "sha256": "a15881ba9c13e7f8a4ce15ce00e962ed042815006a28723460fb59369e1bd6fd"
+      "size": 725,
+      "sha256": "7168f746b52eb9900d9db5c759645e814241f4fa3ca0248bd4e8e5e67e5376d0"
     },
     {
       "path": "source/vohive-plus/web/tests/timelineFollow.test.ts",
@@ -13282,8 +14944,8 @@
     },
     {
       "path": "source/vohive-plus/web/tests/typographyReadabilitySource.test.ts",
-      "size": 703,
-      "sha256": "1008e709ca0e4f4b5fa216b7db6fb99ace8aaeb1470887aebad524e6eb802b3c"
+      "size": 707,
+      "sha256": "856ce2af8c6603a6d486effdfd6c8b3c7161e9cbff9d43253aeb61f4064372ae"
     },
     {
       "path": "source/vohive-plus/web/tests/updateCheckSource.test.ts",
@@ -13325,376 +14987,5 @@
       "size": 3249,
       "sha256": "55568d9ccf0ac4e54dfd7336ff993cb16d23bdd17c915333ff7a1e30394d22b1"
     }
-  ],
-  "router_network_updated_at": "2026-10-04",
-  "router_ui_updated_at": "2026-10-05",
-  "base_personal_source_commit": "e7b3508230ea66c62ce1ca08035b211c20bbc224",
-  "selected_hideck_commits": [
-    {
-      "sha": "b9fbdbebac0fe925198da31da980faefe43966f8",
-      "subject": "fix(vowifi): complete AIS EAP-AKA challenge response"
-    },
-    {
-      "sha": "334f68be25bfcdbf90017c586841a5d1082d1289",
-      "subject": "fix(swu): use RFC 7296 SPI directions for CHILD_SA rekey and delete"
-    },
-    {
-      "sha": "27be05ea4fb6c4116393f783eca8a7d22236a70b",
-      "subject": "fix(runtimecore): stop replaying the fast reauth identity on reconnect"
-    },
-    {
-      "sha": "f19e0d365ec62e0918d4870629c65201f104cd0b",
-      "subject": "feat(swu): log session failure causes and rekey completions"
-    },
-    {
-      "sha": "27841996371ac552cd2614b15e5676333726385e",
-      "subject": "feat(policy): rekey the Lebara UK IKE SA every 9000 seconds"
-    },
-    {
-      "sha": "aa20775ab835221114d29a0930cdfcd2301b3055",
-      "subject": "fix(policy): withhold DEVICE_IDENTITY from the first IKE_AUTH on Spark NZ"
-    },
-    {
-      "sha": "eae1fd9eb026c03ea8dbeb8f3f84558a6fbd3ad2",
-      "subject": "fix(policy): keep the Spark NZ CHILD_SA when its rekey is declined"
-    },
-    {
-      "sha": "d95b8b162a777b15eaf8e8b4349c540992430571",
-      "subject": "fix(swu): respond to device identity requests and honor carrier overrides"
-    },
-    {
-      "sha": "3aa92ab05b7cae27e983f5a296e4a69857e64072",
-      "subject": "fix: resolve SMS identity by current physical modem"
-    },
-    {
-      "sha": "b9434fc11fec2682455027af5f6dddf728f607e3",
-      "subject": "fix: map QMI active band enums to LTE band numbers"
-    },
-    {
-      "sha": "58ec51a1ec000bfb50c7bb168daed2351ced6a25",
-      "subject": "feat(swu): log every failed rekey attempt and undecryptable IKE responses"
-    },
-    {
-      "sha": "96888e67e180e783c0a51f004cc1a6c7a2e1dbbc",
-      "subject": "fix(swu): drop a stale old IKE SA instead of failing the next IKE rekey"
-    },
-    {
-      "sha": "c4498014e20de59f3ecb54cc3b83ff75f64d0a6f",
-      "subject": "fix(ipsec): treat every unmarked datagram from port 4500 as ESP"
-    },
-    {
-      "sha": "e8514511cbcc1c81a04e03e1bf3f5a9d3a4d04d4",
-      "subject": "fix(swu): drop invalid IKE packets instead of ending the session"
-    },
-    {
-      "sha": "0d129551506cbf92cefa5e1b95f32307ec521c43",
-      "subject": "fix(swu): drop unauthenticated IKE messages and count only authenticated liveness"
-    },
-    {
-      "sha": "464bb809fea0c4273fe10c4e0d11b2b4d431fc4e",
-      "subject": "fix(swu): keep authenticated syntax and local key errors fatal"
-    },
-    {
-      "sha": "5a80ee777f07b991f8876972596494542a790d95",
-      "subject": "fix(swu): validate IKE responses before completing transactions and retain NAT-T mode"
-    },
-    {
-      "sha": "232f3bdf8299015ce62756820da213474af1176f",
-      "subject": "fix(swu): request the inner IPv6 address without a value"
-    },
-    {
-      "sha": "ea2db5a5375c9444261d7c6032b14c88454e945d",
-      "subject": "fix(swu): answer DEVICE_IDENTITY requests after a verified fast reauthentication"
-    },
-    {
-      "sha": "eeae2c22a866c63df4ab022a5040ab9873b4826a",
-      "subject": "fix(ims): use current Contact expiration for registration refresh"
-    },
-    {
-      "sha": "901ebb99b76bf13aafb06d7a564b793f0fbd153f",
-      "subject": "fix(ims): fail REGISTER when the 200 omits our Contact"
-    },
-    {
-      "sha": "6fe210de0c719b49470fb522951b8c07815cf691",
-      "subject": "fix(imscore): match REGISTER Contact hosts as IPv6 addresses"
-    },
-    {
-      "sha": "7d299f447e73dfb63a6a432fd2cc0c22339f0c68",
-      "subject": "fix(imscore): retry SMS RP reports over the registered flow"
-    },
-    {
-      "sha": "67a8570d2a7159ea5d144009bf6d28300f2daed9",
-      "subject": "fix: isolate device lifecycle recovery ownership"
-    },
-    {
-      "sha": "88735c01f9ac72b613bf3823a59cbff536959695",
-      "subject": "fix: bind asynchronous recovery to worker ownership"
-    },
-    {
-      "sha": "5c8671a095251220fed5092d28505408677ad9c1",
-      "subject": "feat(policy): use weconnect.globe.com.ph as the Globe PH ePDG"
-    },
-    {
-      "sha": "d02e3aa3c5d08a437d06a33b2f69634f86583415",
-      "subject": "fix(imscore): send an auto-transport REGISTER over the RFC 3261 UDP limit by TCP",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "10b217f72a6e85f845ac666ee74cae591d9bfdf5",
-      "subject": "fix(imscore): bound the oversized-REGISTER TCP dial so UDP keeps half the budget",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "1e04f9f0d14c46918857c2baae6f19f19fb7eb71",
-      "subject": "fix(imscore): retry an oversized REGISTER over UDP when its TCP attempt fails",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "860aba9551071fb6133122eb9fffacf87257f64e",
-      "subject": "fix(imscore): preserve SIP failures after TCP size switch",
-      "author": "yibaiba <946100224@qq.com>"
-    },
-    {
-      "sha": "b1027220d9214370eef97113cced6078af855d33",
-      "subject": "fix(imscore): recover Globe PH refreshes rejected for an IP and port conflict",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "4806dc607ac72c04593eeca959d3747669e588e9",
-      "subject": "fix(sms): read DITO zero-zone SMSC timestamps as Philippine time",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "88a339bfbb3d3593cf2592c9769aaec7bdc9528d",
-      "subject": "[webdav-archive-cleanup-SMS-01] fix: keep SMS persistence failures message-scoped",
-      "author": "yibaiba <946100224@qq.com>"
-    },
-    {
-      "sha": "d85a5f2d546e04126b082b0e1dcd32e68696a25c",
-      "subject": "fix(phone): keep playing IMS audio when early media mixes in another SSRC",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "5a855d8e11f7129f92abd40a494c5dd6868bdbcf",
-      "subject": "fix(volte): emit CallFinalized for recording lifecycle",
-      "author": "miaoguoqiang <646208823@qq.com>"
-    },
-    {
-      "sha": "55c46b7690b6b094dbed8ad62697ef3e83cc2fa7",
-      "subject": "fix(logger): write SWu engine logs to the log file",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "f61966015fd6ce1f1f24466637cf4c5eb060eeeb",
-      "subject": "fix(swu): name received payloads when IKE rekey response is rejected",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "8845a93045f71c858feab7d5bb066056115a3509",
-      "subject": "fix(api): lock out repeated failed logins",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "087afaf0107c047cf46c45a697b6c3f6ba649edb",
-      "subject": "test(api): cover concurrent login lockout reservations",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-    },
-    {
-      "sha": "02227007f9c7ae4b3bf29502db1fef364f49524b",
-      "scope": "Final integrated per-media-session WebRTC public-host DNS refresh, personal three-argument Create adaptation; no cached-address fallback.",
-      "authors": [
-        "yibaiba <946100224@qq.com>",
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "e707733d412deca224a5bed1302e06bbc58edb79",
-      "scope": "Final integrated per-media-session WebRTC public-host DNS refresh, personal three-argument Create adaptation; no cached-address fallback.",
-      "authors": [
-        "yibaiba <946100224@qq.com>",
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "71dd3804747efc94d0446fc0559d763d232f31ac",
-      "scope": "Final integrated per-media-session WebRTC public-host DNS refresh, personal three-argument Create adaptation; no cached-address fallback.",
-      "authors": [
-        "yibaiba <946100224@qq.com>",
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "cbb71f33cbde478ded78a0e130f656de08a9a19e",
-      "scope": "Final integrated per-media-session WebRTC public-host DNS refresh, personal three-argument Create adaptation; no cached-address fallback.",
-      "authors": [
-        "yibaiba <946100224@qq.com>",
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "58626e48856dc0fcbb148ebb578b5135f2b6c687",
-      "scope": "Selective QMI diagnostics/cooldown, handover pointer deep copy and IMS subscription failure backoff; no RF fallback, carrier preset or per-SIM MWI policy changes.",
-      "authors": [
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "be94e4ae313345883b9e1234869f04dc3be17948",
-      "scope": "Selective QMI diagnostics/cooldown, handover pointer deep copy and IMS subscription failure backoff; no RF fallback, carrier preset or per-SIM MWI policy changes.",
-      "authors": [
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "92125e041c1c72828993738b33d5e0e14266519e",
-      "scope": "Selective QMI diagnostics/cooldown, handover pointer deep copy and IMS subscription failure backoff; no RF fallback, carrier preset or per-SIM MWI policy changes.",
-      "authors": [
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "fcf91b6c75d64fb2d94bc04b09de9fc860d9bb0f",
-      "scope": "Selective QMI diagnostics/cooldown, handover pointer deep copy and IMS subscription failure backoff; no RF fallback, carrier preset or per-SIM MWI policy changes.",
-      "authors": [
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>"
-      ]
-    },
-    {
-      "sha": "1598da47796321792b6698c5bb30b42686f36e2b",
-      "scope": "Preserve newer shared SUBSCRIBE failure revisions and existing MWI stop states; personal combined store retained.",
-      "authors": [
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>",
-        "yibaiba <946100224@qq.com>"
-      ]
-    },
-    {
-      "sha": "9f2cdefb292eca3200082e4208868f59c15f27dc",
-      "scope": "Preserve newer shared SUBSCRIBE failure revisions and existing MWI stop states; personal combined store retained.",
-      "authors": [
-        "BFNOC <15773134+BFNOC@users.noreply.github.com>",
-        "yibaiba <946100224@qq.com>"
-      ]
-    },
-    {
-      "sha": "aa5b7ce334cfc0fd48cea37d716805a0011f0599",
-      "scope": "Snapshot peer addresses at dial/accept; keep them after reset for IPv4/IPv6; no SA, carrier, RF, configuration or frontend changes.",
-      "authors": [
-        {
-          "name": "BFNOC",
-          "email": "15773134+BFNOC@users.noreply.github.com",
-          "date": "2026-11-09T14:20:52Z"
-        }
-      ]
-    },
-    {
-      "sha": "267496fc8dbd1c659e3925c1bfab33e20b22f507",
-      "scope": [
-        "Remove SMSC from multipart identity; retain recipient/reference and existing DeviceID/IMSI scope; no ICCID schema migration and legacy groups.",
-        "Invalidate IMEI cache if serial node identity or modification time changes; retain personal cancellable probe."
-      ],
-      "authors": [
-        {
-          "name": "杨伟杰",
-          "email": "weijie.yang443@gmail.com",
-          "date": "2026-11-17T01:26:51Z"
-        },
-        {
-          "name": "杨伟杰",
-          "email": "weijie.yang443@gmail.com",
-          "date": "2026-11-17T01:32:27Z"
-        },
-        {
-          "name": "yibaiba",
-          "email": "946100224@qq.com",
-          "date": "2026-11-17T08:11:31Z"
-        }
-      ]
-    },
-    {
-      "sha": "157e75885d62e1938699cde42e59a3c17d95c5e8",
-      "scope": [
-        "Remove SMSC from multipart identity; retain recipient/reference and existing DeviceID/IMSI scope; no ICCID schema migration and legacy groups.",
-        "Invalidate IMEI cache if serial node identity or modification time changes; retain personal cancellable probe."
-      ],
-      "authors": [
-        {
-          "name": "杨伟杰",
-          "email": "weijie.yang443@gmail.com",
-          "date": "2026-11-17T01:26:51Z"
-        },
-        {
-          "name": "杨伟杰",
-          "email": "weijie.yang443@gmail.com",
-          "date": "2026-11-17T01:32:27Z"
-        },
-        {
-          "name": "yibaiba",
-          "email": "946100224@qq.com",
-          "date": "2026-11-17T08:11:31Z"
-        }
-      ]
-    },
-    {
-      "sha": "7b1c7413a77834c4bedc03d63dedd05920037b2e",
-      "scope": [
-        "Classify recognized SI/SL/MMS content before shared port 2948 OMA fallback; explicit known content type overrides conflicting body heuristics. Preserve raw bytes and other classification.",
-        "Apply the identical upstream classifier diff to the personal embedded VoWiFi decoder; both old decoders reproduce failure, both final full codec suites get three race runs."
-      ],
-      "authors": [
-        {
-          "name": "Jiahui Zhu",
-          "email": "zjhjack123@gmail.com",
-          "date": "2026-11-19T05:52:25Z"
-        }
-      ]
-    }
-  ],
-  "reference_hideck_release": "v2.1.44",
-  "reference_hideck_main": "8a1c29d85fa7f5df2e801aa9627ef46dab92a31a",
-  "reference_vocat_main": "3db888b7ad381274b816c4b77b48c6a434a99992",
-  "personal_roaming_feature": "source/vohive-plus/ROAMING-OPERATORS.md",
-  "local_candidate_commit": "d1161487dd2adc7f91cc161b8fb01a1069a72fbd",
-  "github_previous_commit": "3dcd20fa73613b046e1da7642061323901a25626",
-  "partial_diagnostic_dependencies": [
-    {
-      "sha": "6e4f7b1627a072c61b225eea7fe0068948bd8eb9",
-      "author": "BFNOC <15773134+BFNOC@users.noreply.github.com>",
-      "scope": "Only create_child_sa_offer.go formatter, no negotiation/SA lifecycle changes"
-    }
-  ],
-  "reference_vocat_release": "v0.4.3",
-  "selected_vocat_commits": [
-    {
-      "sha": "d1968d1c3fb88258d86a6e2e69f9c3304d160711",
-      "subject": "fix(ike): sanitize SOCKS5 relay lookup failures",
-      "author": "MengMengCode <227010654+MengMengCode@users.noreply.github.com>",
-      "adaptation": "Existing personal SOCKS5 reply and UDP datagram error paths, without VoCat IKE lifecycle changes."
-    },
-    {
-      "sha": "3db888b7ad381274b816c4b77b48c6a434a99992",
-      "scope": [
-        "Add whitespace-pre-wrap and break-words to the active inline classic Vue SMS bubble; keep received/sent message text, blank lines and consecutive spaces while wrapping long words. No backend runtime changes."
-      ],
-      "authors": [
-        {
-          "name": "Tardisyuan",
-          "email": "66050966+Tardisyuan@users.noreply.github.com",
-          "date": "2026-11-27T13:41:42Z"
-        }
-      ]
-    }
-  ],
-  "vocat_adaptation_license": "source/third-party-licenses/VoCat-Research-Evaluation-License.md",
-  "vocat_adaptation_notice": "source/VoCat-SOCKS5-NOTICE.md",
-  "partial_hideck_commits": [
-    {
-      "sha": "5e30475b3ee44ceb5b73621db1a02f4cee4115fa",
-      "files": [
-        "internal/modem/imei_probe.go",
-        "internal/modem/imei_cache_test.go"
-      ]
-    }
-  ],
-  "vocat_sms_adaptation_notice": "source/VoCat-SMS-NOTICE.md",
-  "publication_code_commit": "4b2e4870667204e54452870a236f5f72d4b8166b"
+  ]
 }

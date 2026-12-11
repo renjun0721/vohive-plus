@@ -150,7 +150,9 @@ func (transaction *serverSIPTransaction) write(wire string, reply func(string) e
 	if reply == nil {
 		return errors.New("imscore: inbound SIP reply path is unavailable")
 	}
-	if err := reply(wire); err != nil {
+	err := reply(wire)
+	transaction.service.traceVoiceProtocol("发送响应", wire, err)
+	if err != nil {
 		if transaction.service.transport != nil {
 			transaction.service.transport.reportFatal(err)
 		}

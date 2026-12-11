@@ -19,9 +19,9 @@ const zhCN = await readFile(new URL('../src/i18n/zh-CN.ts', import.meta.url), 'u
 test('phone route and navigation remain available outside the phone page', () => {
   assert.match(router, /path: '\/phone'/)
   assert.match(shell, /<PhoneCallBar\s*\/>/)
-  assert.match(shell, /index: '\/phone', label: '通话中心'/)
+  assert.match(shell, /path: '\/phone', label: '通话'/)
   assert.match(zhCN, /phone:\s*'电话'/)
-  assert.match(shell, /v-for="item in menuItems"/)
+  assert.match(shell, /v-for="item in primary"/)
 })
 
 test('dial pad is an explicit fixed 3 by 4 control with accessible buttons', () => {
@@ -105,7 +105,7 @@ test('phone layout has responsive single-column and 44px touch targets', () => {
   assert.match(phoneCSS, /min-height: 48px/)
   assert.match(phoneCSS, /\.call-mode-actions \{[\s\S]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/)
   assert.match(callBar, /width: 44px; height: 44px/)
-  assert.match(shell, /<el-drawer/); assert.match(shell, /max-width: 767px/)
+  assert.match(shell, /class="next-dock"/); assert.match(shell, /aria-label="主导航"/)
 })
 
 test('phone identities stay scoped to the device region and invalidate every cached alias', () => {

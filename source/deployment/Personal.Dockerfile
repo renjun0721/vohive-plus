@@ -2,14 +2,14 @@ FROM debian:bookworm-slim
 WORKDIR /app
 RUN sed -i 's|http://deb.debian.org/debian|http://mirrors.tuna.tsinghua.edu.cn/debian|g' /etc/apt/sources.list.d/debian.sources \
  && apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates libmp3lame0 libopencore-amrnb0 libopencore-amrwb0 libqmi-utils libpcsclite1 libvo-amrwbenc0 psmisc tzdata wget iproute2 \
+ && apt-get install -y --no-install-recommends ca-certificates libmp3lame0 libopencore-amrnb0 libopencore-amrwb0 libqmi-utils libpcsclite1 pcscd libccid libvo-amrwbenc0 psmisc tzdata wget iproute2 \
  && rm -rf /var/lib/apt/lists/* \
  && test -x /usr/libexec/qmi-proxy \
  && mkdir -p config data logs
 COPY vohive-plus_linux_amd64 /usr/local/bin/vohive-plus
 RUN chmod 0755 /usr/local/bin/vohive-plus
 LABEL org.opencontainers.image.title="VoHive Plus Personal" \
-      org.opencontainers.image.version="0.1.20-personal-classic" \
+      org.opencontainers.image.version="0.1.25-personal-classic" \
       org.opencontainers.image.source="https://github.com/renjun0721/vohive-plus" \
       org.opencontainers.image.revision="d1161487dd2adc7f91cc161b8fb01a1069a72fbd"
 ENV TZ=Asia/Shanghai

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>VoHive Plus</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('theme')
+      if (theme === 'dark' || theme === 'navy-night' || theme === 'classic') {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    } catch { }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      background: #f9fafb;
+    }
+
+    html.dark body {
+      background: #101014;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-DLpSB48s.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-QTnfLwEv.js">
+  <link rel="modulepreload" crossorigin href="/assets/echarts-B3FcAtAs.js">
+  <link rel="modulepreload" crossorigin href="/assets/dayjs-BfGGR6AD.js">
+  <link rel="modulepreload" crossorigin href="/assets/element-plus-DxaAjzAd.js">
+  <link rel="modulepreload" crossorigin href="/assets/route-commands-Csyd51gX.js">
+  <link rel="modulepreload" crossorigin href="/assets/route-devices-qMSdlUVE.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-Dyb5_c9n.js">
+  <link rel="stylesheet" crossorigin href="/assets/element-plus-Cup7NXj3.css">
+  <link rel="stylesheet" crossorigin href="/assets/route-commands-bd7MJYix.css">
+  <link rel="stylesheet" crossorigin href="/assets/route-devices-D-2sctZv.css">
+  <link rel="stylesheet" crossorigin href="/assets/vendor-DRb2kqrZ.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-BxDK0V9f.css">
+</head>
+
+<body>
+  <div id="app"></div>
+</body>
+
+</html>

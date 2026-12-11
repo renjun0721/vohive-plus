@@ -35,7 +35,7 @@ import { createLatestRequestGate } from '../utils/latestRequestGate'
 import { upstreamProxyAddressWarning } from '../utils/upstreamProxyAddress'
 
 // ── Tab 控制 ──
-const activeTab = ref<'outbound' | 'upstream'>('upstream')
+const activeTab = ref<'outbound' | 'upstream'>('outbound')
 
 // ══════════════════════════════════════════════════════
 // 出站代理（原有逻辑，不动）
@@ -542,212 +542,32 @@ function formatCountryLabel(country: UpstreamProxyCountry) { return `${country.c
 
 <template>
   <div class="max-w-7xl mx-auto">
-    <PageHeader title="代理管理" subtitle="管理本地出站代理和 VoWiFi 漫游前置代理" />
-
-    <!-- Tab 切换 -->
-    <el-tabs v-model="activeTab" class="proxy-tabs mb-4">
-      <el-tab-pane name="upstream">
-        <template #label>
-          <div class="flex items-center gap-1.5">
-            <el-icon size="16"><Earth24Regular /></el-icon>
-            <span class="font-medium">漫游前置代理</span>
-            <span v-if="upstreamStore.proxies.length > 0" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-blue-500 rounded-full shadow-sm ml-0.5">
-              {{ upstreamStore.proxies.length }}
-            </span>
-          </div>
-        </template>
-      </el-tab-pane>
-      <el-tab-pane name="outbound">
-        <template #label>
-          <div class="flex items-center gap-1.5">
-            <el-icon size="16"><Router24Regular /></el-icon>
-            <span class="font-medium">本地出站代理</span>
-            <span v-if="instances.length > 0" class="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-blue-500 rounded-full shadow-sm ml-0.5">
-              {{ instances.length }}
-            </span>
-          </div>
-        </template>
-      </el-tab-pane>
-    </el-tabs>
-
-    <!-- ═══════════ 前置代理 Tab ═══════════ -->
-    <div v-show="activeTab === 'upstream'">
-      <ErrorState
-        v-if="upstreamError"
-        class="mb-6"
-        title="加载前置代理失败"
-        :message="upstreamError.message"
-        :status-code="upstreamError.status"
-        retry-text="重试"
-        @retry="fetchUpstream"
-      />
-
-      <div class="ui-card p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white flex items-center justify-center shadow-lg shadow-violet-500/25">
-              <el-icon size="20"><Earth24Regular /></el-icon>
-            </div>
-            <div>
-              <div class="text-lg font-bold text-gray-900 dark:text-white">VoWiFi 漫游前置代理</div>
-              <div class="text-xs text-gray-500">VoWiFi 通过 Socks5 代理穿透连接海外运营商。注意 Socks5 端必须支持 UDP Associate</div>
-            </div>
-          </div>
-          <el-button type="primary" @click="openUpstreamDrawer()" class="!border-0">
-            <el-icon class="mr-1.5"><Add24Regular /></el-icon>
-            <span>新增代理</span>
-          </el-button>
-        </div>
-
-        <ListSkeleton v-if="upstreamLoading && upstreamStore.proxies.length === 0" :rows="2" />
-
-        <EmptyState
-          v-else-if="upstreamStore.proxies.length === 0"
-          title="暂无前置代理"
-          subtitle="点击「新增代理」创建 Socks5 前置代理，再按国家配置 VoWiFi 分流规则；未配置国家默认直连"
-        />
-
-        <div v-else class="space-y-3">
-          <div
-            v-for="proxy in upstreamProxiesWithRuleCount"
-            :key="proxy.id"
-            class="ui-panel-muted p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" :class="proxy.enabled ? 'bg-green-500' : 'bg-gray-300'" />
-              <div class="min-w-0">
-                <div class="font-bold text-gray-900 dark:text-white truncate">{{ proxy.name || proxy.id }}</div>
-                <div class="text-xs text-gray-500 mt-0.5 truncate">
-                  Socks5 · <span class="font-mono">{{ proxy.addr }}</span>
-                  <span v-if="proxy.username"> · 鉴权: {{ proxy.username }}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0 flex-wrap">
-              <el-tag size="small" :type="proxy.enabled ? 'success' : 'info'">
-                {{ proxy.enabled ? '已启用' : '已禁用' }}
-              </el-tag>
-
-              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-50 text-blue-600 border border-blue-200/60 dark:bg-blue-900/20 dark:text-blue-400 dark:border-blue-800/40">
-                <el-icon size="14"><Link24Regular /></el-icon>
-                <span>{{ proxy.ruleCount }} 个国家规则</span>
-              </div>
-
-              <div class="w-px h-3.5 bg-gray-200 dark:bg-gray-700 mx-0.5 hidden sm:block"></div>
-
-              <el-button size="small" @click="openCountryRuleDrawer(proxy)">
-                <div class="flex items-center gap-1 -my-0.5">
-                  <el-icon size="14"><Link24Regular /></el-icon>
-                  <span>国家规则</span>
-                </div>
-              </el-button>
-
-              <el-button-group>
-                <el-button size="small" @click="openUpstreamDrawer(proxy)">
-                  <el-icon><Edit24Regular /></el-icon>
-                </el-button>
-                <el-button size="small" type="danger" @click="deleteUpstream(proxy)">
-                  <el-icon><Delete24Regular /></el-icon>
-                </el-button>
-              </el-button-group>
-            </div>
-          </div>
-        </div>
-      </div>
+    <PageHeader title="代理管理" subtitle="管理蜂窝流量出口和 Wi-Fi Calling 的漫游连接" />
+    <div class="next-proxy-toolbar">
+      <nav class="next-segments" aria-label="代理类型">
+        <button :class="{active:activeTab==='outbound'}" :aria-current="activeTab==='outbound'?'page':undefined" @click="activeTab='outbound'">本地出站代理</button>
+        <button :class="{active:activeTab==='upstream'}" :aria-current="activeTab==='upstream'?'page':undefined" @click="activeTab='upstream'">漫游前置代理</button>
+      </nav>
+      <div class="flex gap-2"><el-button @click="activeTab==='upstream'?fetchUpstream():fetchOverview()" :loading="refreshing||upstreamRefreshing">刷新</el-button><el-button type="primary" @click="activeTab==='upstream'?openUpstreamDrawer():openDrawer()">新增代理</el-button></div>
     </div>
-
-    <!-- ═══════════ 出站代理 Tab ═══════════ -->
-    <div v-show="activeTab === 'outbound'">
-      <ErrorState
-        v-if="loadError"
-        class="mb-6"
-        title="加载代理配置失败"
-        :message="loadError.message"
-        :status-code="loadError.status"
-        retry-text="重试"
-        @retry="fetchOverview"
-      />
-
-      <div class="ui-card p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25">
-              <el-icon size="20"><Router24Regular /></el-icon>
-            </div>
-            <div>
-              <div class="text-lg font-bold text-gray-900 dark:text-white">本地出站实例</div>
-              <div class="text-xs text-gray-500">每个实例必须绑定一个物理网络接口提供出口通道，通常用于特定分流和IP池场景</div>
-            </div>
-          </div>
-          <el-button type="primary" @click="openDrawer()" class="!border-0">
-            <el-icon class="mr-1.5"><Add24Regular /></el-icon>
-            <span>新增实例</span>
-          </el-button>
-        </div>
-
-        <ListSkeleton v-if="initialLoading && instances.length === 0" :rows="3" />
-
-        <EmptyState v-else-if="instances.length === 0" title="暂无代理实例" subtitle="点击「新增实例」创建第一个实例" />
-
-        <div v-else class="space-y-3">
-          <div
-            v-for="inst in instancesWithStatus"
-            :key="inst.id"
-            class="ui-panel-muted p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-2.5 h-2.5 rounded-full shrink-0" :class="inst.status.running ? 'bg-green-500' : 'bg-gray-300'" />
-              <div class="min-w-0">
-                <div class="font-bold text-gray-900 dark:text-white truncate">{{ inst.name || inst.id }}</div>
-                <div class="text-xs text-gray-500 mt-0.5 truncate">
-                  {{ formatModeLabel(inst.mode) }} · {{ inst.listen_addr }}:{{ inst.listen_port }} · 绑定: {{ devices.find(d => d.id === inst.device_id)?.name || inst.device_id }}
-                </div>
-                <div v-if="inst.status.last_error" class="text-xs text-red-500 mt-1 truncate">
-                  {{ inst.status.last_error }}
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2 shrink-0">
-              <el-tag size="small" :type="inst.enabled ? 'success' : 'info'">
-                {{ inst.enabled ? '启用' : '禁用' }}
-              </el-tag>
-              <el-tag size="small" :type="inst.status.running ? 'success' : 'danger'">
-                {{ inst.status.running ? '运行中' : '已停止' }}
-              </el-tag>
-              <el-tag size="small" type="info">
-                {{ formatModeLabel(inst.mode) }}
-              </el-tag>
-              <el-tag size="small" :type="inst.auth_enabled ? 'warning' : 'info'">
-                {{ inst.auth_enabled ? '账号认证' : '免认证' }}
-              </el-tag>
-
-              <el-button-group class="ml-2">
-                <el-button v-if="!inst.status.running" size="small" :disabled="!inst.enabled" @click="startInstance(inst.id)">
-                  <el-icon><Play24Regular /></el-icon>
-                </el-button>
-                <el-button v-if="inst.status.running" size="small" @click="stopInstance(inst.id)">
-                  <el-icon><Stop24Regular /></el-icon>
-                </el-button>
-                <el-button size="small" @click="restartInstance(inst.id)" :disabled="!inst.enabled">
-                  <el-icon><ArrowSync24Regular /></el-icon>
-                </el-button>
-              </el-button-group>
-
-              <el-button size="small" @click="openDrawer(inst)">
-                <el-icon><Edit24Regular /></el-icon>
-              </el-button>
-              <el-button size="small" type="danger" @click="deleteInstance(inst.id)">
-                <el-icon><Delete24Regular /></el-icon>
-              </el-button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ═══════════ 出站代理编辑 Drawer ═══════════ -->
+    <p class="next-proxy-description">{{activeTab==='upstream'?'让 SIM 的 Wi-Fi Calling 通过指定节点连接运营商。按 SIM 归属国家匹配，未配置国家规则时直连。':'让其他应用通过模组的蜂窝网络上网。每个实例需要绑定一台设备，不用于导入海外 VPS 节点。'}}</p>
+    <section v-if="activeTab==='upstream'" aria-label="漫游前置代理">
+      <ErrorState v-if="upstreamError" title="加载前置代理失败" :message="upstreamError.message" @retry="fetchUpstream()" />
+      <ListSkeleton v-else-if="upstreamLoading&&upstreamRows.length===0" :rows="2" />
+      <EmptyState v-else-if="upstreamRows.length===0" title="暂无漫游前置代理" subtitle="新增支持 SOCKS5 UDP 的节点，然后配置 SIM 归属国家规则" />
+      <article v-for="proxy in upstreamRows" :key="proxy.id" class="next-proxy-card">
+        <header><h2>{{proxy.name}}<el-tag :type="proxy.enabled?'success':'info'">{{proxy.enabledLabel}}</el-tag><el-tag type="info">SOCKS5</el-tag></h2><div class="flex gap-2"><el-button size="small" @click="editUpstreamProxy(proxy.id)">编辑</el-button><el-button size="small" type="danger" plain @click="removeUpstreamProxy(proxy.id)">删除</el-button></div></header>
+        <p>代理地址 <code>{{proxy.address}}</code> · {{proxy.authenticationLabel}}</p>
+        <p :title="proxy.healthDetail">公共 DNS UDP 检测：{{proxy.healthLabel}}。实际 VoWiFi 连接以 ePDG / IMS 状态为准。</p>
+        <section class="next-rule-summary"><header><strong>国家规则</strong><span class="text-sm text-gray-500">按 SIM 归属 MCC 匹配</span></header><div class="next-rule-list"><div><p v-if="proxy.ruleCount===0"><strong>暂无国家规则</strong><br>添加国家后，该国 SIM 才会匹配此代理。</p><div v-else class="flex gap-2 flex-wrap"><el-tag v-for="rule in upstreamStore.getRulesForProxy(proxy.id)" :key="rule.country_code" :type="rule.enabled?'success':'info'">{{rule.country_code}}{{rule.enabled?'':' · 停用'}}</el-tag></div></div><el-button @click="manageUpstreamRules(proxy.id)">管理国家规则</el-button></div></section>
+      </article>
+    </section>
+    <section v-else aria-label="本地出站代理">
+      <ErrorState v-if="loadError" title="加载本地代理失败" :message="loadError.message" @retry="fetchOverview()" />
+      <ListSkeleton v-else-if="initialLoading&&outboundRows.length===0" :rows="2" />
+      <EmptyState v-else-if="outboundRows.length===0" title="暂无本地出站代理" subtitle="创建一个实例并绑定有蜂窝网络的模组，获得 SOCKS5 或 HTTP 出口" />
+      <article v-for="proxy in outboundRows" :key="proxy.id" class="next-proxy-card"><header><h2>{{proxy.name}}<el-tag :type="proxy.running?'success':'info'">{{proxy.runningLabel}}</el-tag><el-tag type="info">{{proxy.modeLabel}}</el-tag></h2><div class="flex gap-2 flex-wrap"><el-button size="small" @click="proxy.running?stopInstance(proxy.id):startInstance(proxy.id)">{{proxy.running?'停止':'启动'}}</el-button><el-button size="small" @click="restartInstance(proxy.id)">重启</el-button><el-button size="small" @click="openDrawer(instances.find(item=>item.id===proxy.id))">编辑</el-button><el-button size="small" type="danger" plain @click="deleteInstance(proxy.id)">删除</el-button></div></header><p>监听地址 <code>{{proxy.endpoint}}</code> · {{proxy.authenticationLabel}} · {{proxy.enabledLabel}}</p><div class="next-rule-list"><strong>出口设备：{{proxy.deviceLabel}}</strong><p v-if="proxy.lastError" role="alert">{{proxy.lastError}}</p></div></article>
+    </section>
     <el-drawer v-model="drawerOpen" :title="editingInstance ? '编辑代理实例' : '新增代理实例'" size="560px">
       <div class="space-y-6 pb-6">
         <div class="space-y-4">
@@ -907,7 +727,7 @@ function formatCountryLabel(country: UpstreamProxyCountry) { return `${country.c
     </el-drawer>
 
     <!-- ═══════════ 国家规则 Drawer ═══════════ -->
-    <el-drawer v-model="countryRuleDrawerOpen" :title="`国家规则 — ${countryRuleTargetProxy?.name || countryRuleTargetProxy?.id || ''}`" size="560px">
+    <el-drawer v-model="countryRuleDrawerOpen" :title="`国家规则 — ${countryRuleTargetProxy?.name || countryRuleTargetProxy?.id || ''}`" size="min(560px, 100vw)" class="country-rule-drawer" append-to-body>
       <div class="space-y-6 pb-6">
         <!-- 已配置国家规则 -->
         <div class="space-y-4">
@@ -951,15 +771,15 @@ function formatCountryLabel(country: UpstreamProxyCountry) { return `${country.c
             <h3 class="text-sm font-bold text-gray-900 dark:text-gray-100">添加国家规则</h3>
           </div>
 
-          <div class="flex items-center gap-2">
-            <el-select v-model="selectedCountryCode" placeholder="选择国家" class="flex-1" filterable>
+          <div class="country-rule-composer">
+            <el-select v-model="selectedCountryCode" placeholder="选择国家" class="country-rule-select" popper-class="country-rule-options" filterable>
               <el-option
                 v-for="country in availableCountries"
                 :key="country.country_code"
                 :label="formatCountryLabel(country)"
                 :value="country.country_code"
               >
-                <div class="flex items-center justify-between w-full">
+                <div class="country-rule-option">
                   <span>{{ country.country_code }} · {{ country.country_name || country.country_code }}</span>
                   <el-tag
                     v-if="upstreamStore.getRuleForCountry(country.country_code)?.upstream_proxy_id === countryRuleTargetProxy?.id"

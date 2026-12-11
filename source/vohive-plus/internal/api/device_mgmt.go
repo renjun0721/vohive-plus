@@ -1974,6 +1974,9 @@ func isEsimBusyError(err error) bool {
 }
 
 func esimDisableHTTPStatus(err error) int {
+	if errors.Is(err, device.ErrSwitchVoWiFiNotStopped) {
+		return http.StatusConflict
+	}
 	switch esim.ClassifyDisableProfileError(err) {
 	case esim.DisableProfileErrorInvalidICCID, esim.DisableProfileErrorInvalidAIDHex:
 		return http.StatusBadRequest
@@ -1989,6 +1992,9 @@ func esimDisableHTTPStatus(err error) int {
 }
 
 func esimSwitchHTTPStatus(err error) int {
+	if errors.Is(err, device.ErrSwitchVoWiFiNotStopped) {
+		return http.StatusConflict
+	}
 	switch esim.ClassifySwitchProfileError(err) {
 	case esim.SwitchProfileErrorInvalidICCID, esim.SwitchProfileErrorInvalidAIDHex:
 		return http.StatusBadRequest
@@ -2784,6 +2790,8 @@ func shouldUseATFirstReboot(backendMode string) bool {
 	return backendMode != backend.BackendQMI
 }
 
+var manualRebootVoWiFiStopTimeout = 20 * time.Second
+
 // handleDeviceMgmtReboot 执行模组重启 (QMI 模式走 QMI ModeReset，AT 模式走 AT+CFUN=1,1)
 func (s *Server) handleDeviceMgmtReboot(c *gin.Context) {
 	id := deviceIDParam(c)
@@ -2799,7 +2807,29 @@ func (s *Server) handleDeviceMgmtReboot(c *gin.Context) {
 		return
 	}
 
+	// Cancel the old VoWiFi start or session and wait for its runner to exit
+	// before resetting the modem; without that exit the reset is not sent.
+	stopCtx, cancelStop := context.WithTimeout(c.Request.Context(), manualRebootVoWiFiStopTimeout)
+	hadVoWiFi, err := s.pool.StopVoWiFiBeforeReboot(stopCtx, id)
+	cancelStop()
+	if err != nil {
+		logger.Warn("手动重启前停止 VoWiFi 失败，未发送重启指令", "device", id, "had_vowifi", hadVoWiFi, "err", err)
+		c.JSON(http.StatusConflict, gin.H{"status": "error", "message": "已请求停止 VoWiFi，但旧任务尚未确认退出，未发送重启指令，本次操作不会重新开启 VoWiFi: " + err.Error()})
+		return
+	}
+	// The wait may take seconds; reset only the Worker the VoWiFi stop was for.
+	if s.pool.GetWorker(id) != worker {
+		c.JSON(http.StatusConflict, gin.H{"status": "error", "message": "设备实例已更换，未发送重启指令；VoWiFi 已停止，本次操作不会重新开启"})
+		return
+	}
+
+	// VoWiFi stopped for the reboot is not restarted when sending fails: a
+	// written reset whose reply was lost (QMI) may still reset the modem.
 	rebootSent := false
+	vowifiNote := ""
+	if hadVoWiFi {
+		vowifiNote = "；VoWiFi 已停止，本次操作不会重新开启"
+	}
 
 	useATFirst := worker.Backend == nil || shouldUseATFirstReboot(worker.Backend.Mode())
 
@@ -2820,19 +2850,24 @@ func (s *Server) handleDeviceMgmtReboot(c *gin.Context) {
 	// QMI 模式设备的主路径；AT 模式设备在 AT 端口不可用/发送失败时的降级路径
 	if !rebootSent && worker.Backend != nil {
 		if err := worker.Backend.Reboot(c.Request.Context()); err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "重启指令失败: " + err.Error()})
+			c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "重启指令失败: " + err.Error() + vowifiNote})
 			return
 		}
 		rebootSent = true
 	}
 
 	if !rebootSent {
-		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "无法发送重启指令，无可用通道"})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": "error", "message": "无法发送重启指令，无可用通道" + vowifiNote})
 		return
 	}
 
+	if !s.pool.ScheduleModemRebootRecoveryAfterVoWiFiStop(worker, "manual_reboot", hadVoWiFi) {
+		c.JSON(http.StatusConflict, gin.H{
+			"status": "error", "message": "重启指令已发送，但设备实例已更换，未启动旧设备恢复任务",
+		})
+		return
+	}
 	s.pool.MarkLifecycleRecovery(id, device.LifecyclePhaseRebooting, "manual_reboot", 3*time.Minute)
-	s.pool.ScheduleModemRebootRecovery(id, "manual_reboot")
 
 	// 因为重启后设备会脱网并暂时下线，前端仅需知道命令已送达
 	c.JSON(http.StatusOK, gin.H{"status": "ok", "response": "重启指令已发送"})

@@ -3,8 +3,8 @@ package vowifihost
 import (
 	"strings"
 
-	"github.com/yibaiba/hideck/pkg/logger"
 	"github.com/iniwex5/vowifi-go/runtimehost"
+	"github.com/yibaiba/hideck/pkg/logger"
 )
 
 func (m *Manager) BeginStart(deviceID string) StartClaim {
@@ -15,6 +15,9 @@ func (m *Manager) BeginStart(deviceID string) StartClaim {
 	if deviceID == "" {
 		return StartClaim{}
 	}
+	stateMu := m.stateLock(deviceID)
+	stateMu.Lock()
+	defer stateMu.Unlock()
 	return m.RuntimeStore().BeginStart(deviceID)
 }
 
@@ -26,6 +29,13 @@ func (m *Manager) FailStart(deviceID string, epoch uint64, state runtimehost.Sta
 	if deviceID == "" {
 		return
 	}
+	stateMu := m.stateLock(deviceID)
+	stateMu.Lock()
+	defer stateMu.Unlock()
+	if !m.ShouldRun(deviceID, epoch) {
+		return
+	}
+	m.FailWiFiCallingHealthStart(deviceID, err)
 	m.RuntimeStore().FailStart(deviceID, epoch, state, err)
 	m.BroadcastState(deviceID)
 }
@@ -53,6 +63,9 @@ func (m *Manager) ClaimStarted(deviceID string, epoch uint64, inst *runtimehost.
 	if deviceID == "" {
 		return false
 	}
+	stateMu := m.stateLock(deviceID)
+	stateMu.Lock()
+	defer stateMu.Unlock()
 	current := m.CurrentEpoch(deviceID)
 	if current != epoch {
 		logger.Info("丢弃过期 VoWiFi 启动结果",

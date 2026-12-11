@@ -156,7 +156,7 @@ func (round *registrarDownlinkRound) beginNextIfDue(due bool) {
 }
 
 func (s *Service) planDownlinkRound(candidates []string, current string) downlinkRoundPlan {
-	if !usesVodafoneUKPortSResetRecovery(s.cfg) {
+	if !usesPortSRegistrarRecovery(s.cfg) {
 		return downlinkRoundPlan{}
 	}
 	now := time.Now()

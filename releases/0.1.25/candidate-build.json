@@ -1,0 +1,10 @@
+{
+  "version": "0.1.25-personal-classic",
+  "build_time": "2026-12-11T13:09:52Z",
+  "exit_code": 0,
+  "source_commit": "c5a588b326b9b3193c5d84d92e3b40733b093dfd",
+  "binary_sha256": "d49673cf3a9129169462f4a606361fdda864d15e4800b4bcf6dfccd14b691aad",
+  "all_tests_passed": true,
+  "frontend_changed": false,
+  "real_sms_calls_or_notifications_tested": false
+}

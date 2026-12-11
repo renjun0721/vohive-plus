@@ -210,10 +210,9 @@ func (p *Pool) StopSoftwareIMS(deviceID string) error {
 	if p == nil {
 		return nil
 	}
-	if !p.IsVoWiFiActive(deviceID) && p.GetVoWiFiAppForDevice(deviceID) == nil {
-		return nil
-	}
-	return p.voWiFiHost().Disable(p.Context(), deviceID, "native_volte", true)
+	stopCtx, cancel := p.voWiFiStopContext()
+	defer cancel()
+	return p.voWiFiHost().StopOrDrain(stopCtx, deviceID, "native_volte", true)
 }
 
 func (p *Pool) SetNativeIMS(ctx context.Context, deviceID string, enabled bool) error {

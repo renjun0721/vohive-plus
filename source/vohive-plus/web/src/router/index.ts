@@ -65,7 +65,7 @@ const router = createRouter({
     {
       path: '/automatic-tasks',
       name: 'AutomaticTasks',
-      component: () => import('../views/AutomaticTasks.vue'),
+      component: () => import('../views/Workflows.vue'),
       meta: { requiresAuth: true }
     }
   ]

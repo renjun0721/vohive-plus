@@ -34,60 +34,55 @@ func TestLifecycleControllerEnableKeepsRunContextAliveAfterSubmitReturns(t *test
 
 func TestLifecycleControllerSwitchBeginPreemptsInFlightEnable(t *testing.T) {
 	c := NewLifecycleController()
-
-	enableRelease := make(chan struct{})
 	started := make(chan LifecycleCommand, 2)
+	canceled := make(chan struct{})
+	release := make(chan struct{})
+	defer close(release)
 	done := make(chan error, 2)
-
 	c.TestRun = func(ctx context.Context, cmd LifecycleCommand) error {
 		started <- cmd
 		if cmd.Kind == LifecycleCommandEnable {
-			<-enableRelease
+			<-ctx.Done()
+			close(canceled)
+			<-release
 		}
 		return nil
 	}
-
 	go func() {
 		done <- c.Submit(context.Background(), LifecycleCommand{DeviceID: "dev-1", Kind: LifecycleCommandEnable})
 	}()
-
-	var enableCmd LifecycleCommand
-	select {
-	case enableCmd = <-started:
-		if enableCmd.Kind != LifecycleCommandEnable {
-			t.Fatalf("first command = %s, want enable", enableCmd.Kind.String())
-		}
-	case <-time.After(time.Second):
-		t.Fatal("enable command did not start")
-	}
-
+	enableCmd := <-started
 	go func() {
 		done <- c.Submit(context.Background(), LifecycleCommand{DeviceID: "dev-1", Kind: LifecycleCommandSwitchBegin})
 	}()
-
-	var switchCmd LifecycleCommand
 	select {
-	case switchCmd = <-started:
-		if switchCmd.Kind != LifecycleCommandSwitchBegin {
-			t.Fatalf("preempting command = %s, want switch_begin", switchCmd.Kind.String())
+	case <-canceled:
+	case <-time.After(time.Second):
+		t.Fatal("switch did not cancel old enable")
+	}
+	select {
+	case cmd := <-started:
+		t.Fatalf("hardware handed over before old task exited: %v", cmd)
+	case <-time.After(30 * time.Millisecond):
+	}
+	// Let the old command finish; only then may the new switch run.
+	release <- struct{}{}
+	select {
+	case cmd := <-started:
+		if cmd.Kind != LifecycleCommandSwitchBegin || cmd.Generation <= enableCmd.Generation {
+			t.Fatalf("bad switch ownership: %+v", cmd)
 		}
-	case <-time.After(150 * time.Millisecond):
-		t.Fatal("switch_begin did not preempt in-flight enable")
+	case <-time.After(time.Second):
+		t.Fatal("switch never acquired ownership")
 	}
-
-	if switchCmd.Generation <= enableCmd.Generation {
-		t.Fatalf("switch_begin generation = %d, want > in-flight enable generation %d", switchCmd.Generation, enableCmd.Generation)
-	}
-
-	close(enableRelease)
 	for i := 0; i < 2; i++ {
 		select {
 		case err := <-done:
 			if err != nil {
-				t.Fatalf("submit returned error: %v", err)
+				t.Fatal(err)
 			}
 		case <-time.After(time.Second):
-			t.Fatal("timed out waiting for submit to finish")
+			t.Fatal("command did not return")
 		}
 	}
 }

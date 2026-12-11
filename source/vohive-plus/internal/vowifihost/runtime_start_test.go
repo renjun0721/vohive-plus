@@ -200,8 +200,8 @@ func TestManagerStartRuntimeStopsStaleStartedInstance(t *testing.T) {
 	manager := NewManager()
 	deviceID := "dev-stale"
 	claim := manager.BeginStart(deviceID)
-	manager.InvalidateRuntime(deviceID, "test")
 	manager.SetRuntimeStartForTest(func(ctx context.Context, req runtimehost.StartRequest) (*runtimehost.Instance, error) {
+		manager.InvalidateRuntime(deviceID, "test")
 		if req.ShouldRun() {
 			t.Fatal("StartRequest.ShouldRun() = true after invalidation, want false")
 		}

@@ -67,6 +67,16 @@ func TestRTPRelayForwardsRTCPBothDirections(t *testing.T) {
 	if got := readUDP(t, imsPeerRTCP); string(got) != string(packet) {
 		t.Fatalf("LAN RTCP forwarded packet = %x", got)
 	}
+	// Receiving the UDP datagram can precede the sender goroutine's counters.
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		_, _, up, down := relay.Stats()
+		if up == uint64(len(packet)) && down == uint64(len(packet)) &&
+			atomic.LoadUint32(&relay.imsRTCPFirstPacket) == 1 && atomic.LoadUint32(&relay.lanRTCPFirstPacket) == 1 {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
 	_, _, imsRTCPBytes, lanRTCPBytes := relay.Stats()
 	if imsRTCPBytes != uint64(len(packet)) || lanRTCPBytes != uint64(len(packet)) {
 		t.Fatalf("RTCP stats = %d/%d", imsRTCPBytes, lanRTCPBytes)
