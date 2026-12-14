@@ -249,7 +249,8 @@ func main() {
 		IsNative: pool.IsNativeVoLTE,
 	}
 	phoneService, err := phone.NewService(phone.ServiceOptions{
-		Gateway: phoneGateway, Store: db.NewVoiceCallStore(db.DB), Transcoder: audioTranscoder,
+		TranslationConfigPath: filepath.Join(filepath.Dir(configPath), "call-translation.json"),
+		Gateway:               phoneGateway, Store: db.NewVoiceCallStore(db.DB), Transcoder: audioTranscoder,
 		Notifier: callResultNotifier, RecordingDir: voiceRecordingDirectory,
 		WebRTCUDPAddress: cfg.Server.WebRTCUDPAddress, WebRTCPublicHost: cfg.Server.WebRTCPublicHost,
 		ICEServers:     cfg.Server.ICEServers,

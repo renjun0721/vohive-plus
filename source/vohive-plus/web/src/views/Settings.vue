@@ -8,6 +8,7 @@ import type { PasswordCredentialStatus } from '../types/credentials'
 import PageHeader from '../components/PageHeader.vue'
 import FieldRow from '../components/FieldRow.vue'
 import PersonalHealth from '../components/settings/PersonalHealth.vue'
+import CallTranslationPanel from '../components/CallTranslationPanel.vue'
 import QQNotificationTab from '../components/settings/QQNotificationTab.vue'
 import TelegramNotificationTab from '../components/settings/TelegramNotificationTab.vue'
 import WeComBotNotificationTab from '../components/settings/WeComBotNotificationTab.vue'
@@ -572,6 +573,7 @@ onMounted(() => {
          </div>
       </div>
     </div>
+    <CallTranslationPanel detailed />
     <PersonalHealth class="mt-6" />
   </div>
 </template>

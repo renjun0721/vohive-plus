@@ -2943,6 +2943,52 @@ paths:
         '503':
           $ref: '#/components/responses/PhoneError'
 
+  /phone/translation:
+    get:
+      tags: [phone]
+      summary: 读取全局 AI 通话翻译设置与连接状态
+      description: 需要登录；适用于网页电话与 Groundwire。仅返回密钥是否配置，绝不返回密钥和翻译文本。
+      responses:
+        '200':
+          description: 翻译设置
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallTranslationSettings'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [phone]
+      summary: 保存并立即应用 AI 通话翻译设置
+      description: 全局设置作用于当前及后续通话，不获取通话控制租约。默认关闭；所选方向以 AI 译音替换原声，错误时暂停该方向音频，关闭即可恢复原声。保存时重新建立翻译连接。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/CallTranslationConfig'
+                - type: object
+                  properties:
+                    api_key:
+                      type: string
+                      writeOnly: true
+                      description: 省略或空白保留已存密钥
+                    clear_api_key:
+                      type: boolean
+                      description: 删除密钥并关闭翻译
+      responses:
+        '200':
+          description: 已保存并应用
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallTranslationSettings'
+        '400':
+          $ref: '#/components/responses/PhoneError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
   /phone/media:
     post:
       tags: [phone]
@@ -3437,6 +3483,36 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
 
   schemas:
+    CallTranslationConfig:
+      type: object
+      required: [enabled, incoming, outgoing, endpoint, model, max_minutes]
+      properties:
+        enabled: {type: boolean, default: false}
+        incoming: {type: boolean, description: 对方英文到本方中文}
+        outgoing: {type: boolean, description: 本方中文到对方英文}
+        endpoint: {type: string, description: 实时语音翻译 WebSocket 地址；云端仅支持 wss}
+        model: {type: string, default: gpt-realtime-translate}
+        max_minutes: {type: integer, minimum: 1, maximum: 60, default: 30}
+    CallTranslationSettings:
+      allOf:
+        - $ref: '#/components/schemas/CallTranslationConfig'
+        - type: object
+          properties:
+            key_configured: {type: boolean}
+            configuration_error: {type: string, description: 设置文件损坏或读取失败时关闭翻译并返回修复提示}
+            sessions:
+              type: array
+              items:
+                type: object
+                properties:
+                  media_id: {type: string}
+                  incoming: {$ref: '#/components/schemas/CallTranslationStatus'}
+                  outgoing: {$ref: '#/components/schemas/CallTranslationStatus'}
+    CallTranslationStatus:
+      type: object
+      properties:
+        state: {type: string, enum: [off, connecting, translating, error]}
+        error: {type: string, description: 不含上游响应原文或凭据的错误提示}
     PhoneDevice:
       type: object
       required: [id, name, iccid, voice]

@@ -17,6 +17,7 @@ import (
 const defaultRecoveryGrace = 15 * time.Second
 
 type Service struct {
+	translationConfigMu sync.Mutex
 	gateway             VoiceGateway
 	store               RecordStore
 	transcoder          AudioTranscoder
@@ -61,7 +62,8 @@ func NewService(options ServiceOptions) (*Service, error) {
 		service.recoveryGrace = defaultRecoveryGrace
 	}
 	media, err := NewMediaManager(MediaOptions{
-		UDPAddress: options.WebRTCUDPAddress, PublicHost: options.WebRTCPublicHost,
+		TranslationConfigPath: options.TranslationConfigPath,
+		UDPAddress:            options.WebRTCUDPAddress, PublicHost: options.WebRTCPublicHost,
 		ICEServers:     buildICEServers(options.ICEServers),
 		RealtimeCodecs: options.RealtimeCodecs, NewRealtimeCodec: options.NewRealtimeCodec,
 		OnState: service.handleMediaState,

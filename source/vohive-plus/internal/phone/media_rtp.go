@@ -27,21 +27,39 @@ func (s *MediaSession) forwardBrowserRTP(track *webrtc.TrackRemote) {
 		if !ok {
 			continue
 		}
-		s.recordMixedFrame(mixToIMS, packet.Payload)
-		packet.Payload, err = browserPayloadForIMS(packet.Payload, endpoint, codec)
-		if err != nil {
-			s.lost.Add(1)
+		s.translationMu.RLock()
+		if s.translation != nil && s.translation.outgoing != nil {
+			s.translation.outgoing.Push(decodePCMU(packet.Payload))
+			s.translationMu.RUnlock()
+			s.translationMu.Lock()
+			if s.translation != nil {
+				s.translation.lastOutgoing = time.Now()
+			}
+			s.translationMu.Unlock()
 			continue
 		}
-		packet.PayloadType = endpoint.PayloadType
-		packet.Timestamp = scaleTimestamp(packet.Timestamp, browserClockRate, endpoint.ClockRate)
-		raw, err := packet.Marshal()
-		if err != nil {
-			continue
-		}
-		if _, err := s.rtpConn.WriteToUDP(raw, endpoint.Address); err == nil {
-			s.toIMS.Add(1)
-		}
+		// Keep the routing decision and packet write atomic with the on/off switch.
+		s.forwardOriginalBrowserRTP(packet, endpoint, codec)
+		s.translationMu.RUnlock()
+	}
+}
+
+func (s *MediaSession) forwardOriginalBrowserRTP(packet *rtp.Packet, endpoint rtpEndpoint, codec RealtimeCodec) {
+	var err error
+	s.recordMixedFrame(mixToIMS, packet.Payload)
+	packet.Payload, err = browserPayloadForIMS(packet.Payload, endpoint, codec)
+	if err != nil {
+		s.lost.Add(1)
+		return
+	}
+	packet.PayloadType = endpoint.PayloadType
+	packet.Timestamp = scaleTimestamp(packet.Timestamp, browserClockRate, endpoint.ClockRate)
+	raw, err := packet.Marshal()
+	if err != nil {
+		return
+	}
+	if _, err := s.rtpConn.WriteToUDP(raw, endpoint.Address); err == nil {
+		s.toIMS.Add(1)
 	}
 }
 
@@ -72,9 +90,13 @@ func (s *MediaSession) forwardIMSRTP() {
 			switch {
 			case gap:
 				s.lost.Add(1)
-				clock.skip()
+				if !s.writeTranslationDownlink(&clock) {
+					clock.skip()
+				}
 			case packet == nil:
-				clock.idle()
+				if !s.writeTranslationDownlink(&clock) {
+					clock.idle()
+				}
 			default:
 				s.writeBrowserRTP(packet, &clock)
 			}
@@ -194,6 +216,10 @@ func (s *MediaSession) writeBrowserRTP(packet *rtp.Packet, clock *browserRTPCloc
 		return
 	}
 	packet.Payload = payload
+	s.translationMu.RLock()
+	defer s.translationMu.RUnlock()
+	packet.Payload, _ = s.translatedDownlink(payload)
+	payload = packet.Payload
 	s.recordMixedFrame(mixFromIMS, payload)
 	packet.PayloadType = pcmPayloadType
 	packet.Timestamp = scaleTimestamp(packet.Timestamp, endpoint.ClockRate, browserClockRate)
