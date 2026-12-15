@@ -1,5 +1,8 @@
 import { api } from '../stores/auth'
 
+export const LOCAL_TRANSLATION_ENDPOINT = 'ws://127.0.0.1:18778/v1/realtime/translations'
+export const LOCAL_TRANSLATION_MODEL = 'vohive-local-opus-mt'
+
 export type TranslationConfig = {
   enabled: boolean
   incoming: boolean
@@ -15,6 +18,9 @@ export type TranslationSettings = TranslationConfig & {
   sessions: { media_id: string; incoming: TranslationStatus; outgoing: TranslationStatus }[]
 }
 export const callTranslationService = {
+  async localStatus(): Promise<{ ready: boolean; message: string }> {
+    return (await api.get('/phone/translation/local')).data
+  },
   async get(): Promise<TranslationSettings> {
     return (await api.get<TranslationSettings>('/phone/translation')).data
   },

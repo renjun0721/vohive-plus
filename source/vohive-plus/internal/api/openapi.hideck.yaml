@@ -2989,6 +2989,24 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
 
+  /phone/translation/local:
+    get:
+      tags: [phone]
+      summary: 检查本机离线翻译模型服务
+      description: 需要登录。仅检查服务器固定的回环地址，不接受用户输入的探测地址，不经过系统代理。
+      responses:
+        '200':
+          description: 本机服务就绪状态
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ready: {type: boolean}
+                  message: {type: string}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
   /phone/media:
     post:
       tags: [phone]

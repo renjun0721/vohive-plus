@@ -33,6 +33,9 @@ func TestTranslationRoutesRequireAuthAndNeverExposeAPIKey(t *testing.T) {
 		}
 	}
 	token := testSessionToken(t, "secret", time.Now().Add(time.Hour))
+	if performPhoneRequest(router, http.MethodGet, "/api/phone/translation/local", "", "", nil).Code != http.StatusUnauthorized {
+		t.Fatal("local status allowed without login")
+	}
 	cfg := calltranslate.Defaults()
 	key := "fixture-private-translation-key"
 	result := performPhoneRequest(router, http.MethodPut, "/api/phone/translation", token, "", calltranslate.Update{Config: cfg, APIKey: &key})

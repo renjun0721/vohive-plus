@@ -165,3 +165,38 @@ func TestStreamingResamplerPreservesChunkBoundariesAndFiltersAliasing(t *testing
 		t.Fatal("wrong 24 kHz size", got)
 	}
 }
+
+func TestLocalAdapterDoesNotReceiveStoredCloudKey(t *testing.T) {
+	seen := make(chan string, 1)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen <- r.Header.Get("Authorization")
+		conn, err := (&websocket.Upgrader{}).Upgrade(w, r, nil)
+		if err != nil {
+			return
+		}
+		defer conn.Close()
+		for {
+			var event map[string]any
+			if conn.ReadJSON(&event) != nil {
+				return
+			}
+			conn.WriteJSON(map[string]string{"type": "session.updated"})
+		}
+	}))
+	defer server.Close()
+	cfg := Defaults()
+	cfg.Endpoint = "ws" + strings.TrimPrefix(server.URL, "http")
+	cfg.Model = LocalModel
+	cfg.APIKey = "stored-cloud-fixture-key"
+	s := NewStream(context.Background(), cfg, "zh")
+	defer s.Close()
+	select {
+	case auth := <-seen:
+		if auth != "" {
+			t.Fatal("cloud key sent to local model")
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("no local connection")
+	}
+	await(t, func() bool { return s.Status().State == "translating" })
+}

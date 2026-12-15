@@ -40,6 +40,7 @@ type phoneRefreshRequest struct {
 func (s *Server) registerPhoneRoutes(api *gin.RouterGroup) {
 	api.GET("/phone/translation", s.handlePhoneTranslation)
 	api.PUT("/phone/translation", s.handlePhoneTranslation)
+	api.GET("/phone/translation/local", s.handleLocalTranslationStatus)
 	api.GET("/phone/devices", s.handlePhoneDevices)
 	api.POST("/phone/media", s.handlePhoneMedia)
 	api.POST("/phone/calls", s.handlePhoneStartCall)

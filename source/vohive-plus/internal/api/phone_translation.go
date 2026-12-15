@@ -7,6 +7,13 @@ import (
 	"github.com/yibaiba/hideck/internal/calltranslate"
 )
 
+func (s *Server) handleLocalTranslationStatus(c *gin.Context) {
+	if !s.requirePhone(c) {
+		return
+	}
+	c.JSON(http.StatusOK, calltranslate.LocalStatus(c.Request.Context()))
+}
+
 // Translation is an authenticated global preference, explicitly labelled as
 // affecting browser and Groundwire calls. It does not acquire a media lease.
 func (s *Server) handlePhoneTranslation(c *gin.Context) {

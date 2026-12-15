@@ -27,3 +27,7 @@
 **尚未验证：真实云端账户的模型权限、翻译准确度、实际延迟，以及 giffgaff/Tello/Groundwire 实卡端到端译音。不得将合成音频路由测试表述为真实翻译成功。** 候选功能需要完成这些验收后再部署到日常电话实例。
 
 协议依据：[OpenAI 实时语音翻译文档](https://developers.openai.com/api/docs/guides/realtime-translation)。服务端通过 WebSocket 发送/接收 24 kHz PCM16，VoHive 电话边界为 8 kHz PCMU；合成输出按原有 20ms RTP 节奏发送。接收端不会把 AI 译音重新送入翻译模型。
+
+## 本机离线模式
+
+候选新增“本机离线”预设和就绪状态检查。模型服务与VoHive主程序分开运行，使用Silero VAD、SenseVoice Small int8、OPUS-MT int8和Matcha-TTS；无需云端密钥，不发送已有云端密钥。安装、资源限制、许可、合成样本测试和已知翻译歧义见 [本机离线服务说明](services/local-translation/README.md)。尚未部署到日常电话实例，仍需真实通话验收。

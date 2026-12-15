@@ -95,7 +95,7 @@ func (s *Stream) run(cfg Config, language string) {
 	u.RawQuery = q.Encode()
 	dialer := websocket.Dialer{Proxy: http.ProxyFromEnvironment, HandshakeTimeout: 8 * time.Second}
 	header := http.Header{}
-	if cfg.APIKey != "" {
+	if cfg.APIKey != "" && !cfg.IsLocal() {
 		header.Set("Authorization", "Bearer "+cfg.APIKey)
 	}
 	conn, response, err := dialer.DialContext(s.ctx, u.String(), header)
@@ -104,12 +104,19 @@ func (s *Stream) run(cfg Config, language string) {
 	}
 	if err != nil {
 		message := "翻译服务连接失败，请检查地址和网络"
+		if cfg.IsLocal() {
+			message = "本机离线翻译服务连接失败，请先检查本机服务状态"
+		}
 		if response != nil {
 			switch response.StatusCode {
 			case 401, 403:
 				message = "翻译服务认证失败，请检查密钥"
 			case 429:
 				message = "翻译服务配额不足或请求过多"
+			case 503:
+				if cfg.IsLocal() {
+					message = "本机离线翻译服务繁忙，请关闭其他翻译通话后重试"
+				}
 			}
 		}
 		s.fail(message)
@@ -182,7 +189,11 @@ func (s *Stream) run(cfg Config, language string) {
 				return
 			}
 		case "error":
-			s.fail("翻译服务返回错误，请检查模型、权限及配额")
+			if cfg.IsLocal() {
+				s.fail("本机离线翻译处理失败，请检查模型服务或关闭后重试")
+			} else {
+				s.fail("翻译服务返回错误，请检查模型、权限及配额")
+			}
 			return
 		case "session.closed":
 			s.fail("翻译会话已结束，请关闭后重试")

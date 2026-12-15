@@ -14,6 +14,17 @@ import (
 
 const DefaultEndpoint = "wss://api.openai.com/v1/realtime/translations"
 const DefaultModel = "gpt-realtime-translate"
+const LocalEndpoint = "ws://127.0.0.1:18778/v1/realtime/translations"
+const LocalModel = "vohive-local-opus-mt"
+
+func (c Config) IsLocal() bool {
+	u, err := url.Parse(c.Endpoint)
+	if err != nil || c.Model != LocalModel || u.Scheme != "ws" {
+		return false
+	}
+	ip := net.ParseIP(u.Hostname())
+	return ip != nil && ip.IsLoopback()
+}
 
 type Config struct {
 	Enabled    bool   `json:"enabled"`

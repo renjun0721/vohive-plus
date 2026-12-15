@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { callTranslationService, type TranslationConfig, type TranslationSettings } from '../services/call-translation'
+import { callTranslationService, LOCAL_TRANSLATION_ENDPOINT, LOCAL_TRANSLATION_MODEL, type TranslationConfig, type TranslationSettings } from '../services/call-translation'
 
 const props = withDefaults(defineProps<{ detailed?: boolean }>(), { detailed: false })
 const settings = ref<TranslationSettings | null>(null)
@@ -10,6 +10,10 @@ const apiKey = ref('')
 const loading = ref(false)
 const saving = ref(false)
 const error = ref('')
+const localStatus = ref<{ ready: boolean; message: string } | null>(null)
+const checkingLocal = ref(false)
+const localMode = computed(() => form.value?.endpoint === LOCAL_TRANSLATION_ENDPOINT && form.value?.model === LOCAL_TRANSLATION_MODEL)
+const activeLocalMode = computed(() => settings.value?.endpoint === LOCAL_TRANSLATION_ENDPOINT && settings.value?.model === LOCAL_TRANSLATION_MODEL)
 let timer: ReturnType<typeof setInterval> | undefined
 let alive = true
 let revision = 0
@@ -31,6 +35,22 @@ function message(e: unknown, fallback: string): string {
   const value = e as { response?: { data?: { error?: string } } }
   return value.response?.data?.error || fallback
 }
+async function checkLocal() {
+  checkingLocal.value = true
+  try {
+    const result = await callTranslationService.localStatus()
+    if (alive) localStatus.value = result
+  } catch { if (alive) localStatus.value = { ready: false, message: '本机离线服务状态读取失败' } }
+  finally { if (alive) checkingLocal.value = false }
+}
+function selectBackend(local: boolean) {
+  if (!form.value) return
+  form.value.enabled = false
+  apiKey.value = ''
+  form.value.endpoint = local ? LOCAL_TRANSLATION_ENDPOINT : 'wss://api.openai.com/v1/realtime/translations'
+  form.value.model = local ? LOCAL_TRANSLATION_MODEL : 'gpt-realtime-translate'
+  if (local) void checkLocal()
+}
 async function refresh(initial = false) {
   if (saving.value || refreshing) return
   refreshing = true
@@ -41,6 +61,7 @@ async function refresh(initial = false) {
     if (!alive || saving.value || requestRevision !== revision) return
     settings.value = result
     if (initial || !props.detailed) form.value = configOf(result)
+    if (initial && props.detailed && localMode.value) void checkLocal()
     error.value = ''
   } catch (e) { if (initial && alive) error.value = message(e, '读取翻译设置失败') }
   finally { refreshing = false; if (alive) loading.value = false }
@@ -74,9 +95,9 @@ onUnmounted(() => { alive = false; if (timer) clearInterval(timer); apiKey.value
         <h3>AI 中英通话翻译</h3>
         <p>{{ summary }} · 适用于网页电话和 Groundwire</p>
       </div>
-      <el-switch v-if="form" v-model="form.enabled" :disabled="saving" aria-label="开启或关闭 AI 通话翻译" @change="!detailed && save()" />
+      <el-switch v-if="form" v-model="form.enabled" :disabled="saving || (detailed && localMode && !form.enabled && localStatus?.ready === false)" aria-label="开启或关闭 AI 通话翻译" @change="!detailed && save()" />
     </div>
-    <p class="translation-notice">开启后会将所选方向的音频发送给配置的 AI 服务，可能产生费用；请告知对方正在使用 AI 译音。开关和方向设置会应用到当前及后续通话。</p>
+    <p class="translation-notice">{{ activeLocalMode ? '本机离线模式在设备上识别、翻译和播报，不调用云端翻译。' : '开启后会将所选方向的音频发送给配置的 AI 服务，可能产生费用。' }}请告知对方正在使用 AI 译音。开关和方向设置会应用到当前及后续通话。</p>
     <div v-if="error || streamError || settings?.configuration_error" class="translation-error" role="alert">{{ error || streamError || settings?.configuration_error }}。关闭翻译可恢复原声。</div>
     <template v-if="form">
       <div class="translation-directions">
@@ -85,12 +106,20 @@ onUnmounted(() => { alive = false; if (timer) clearInterval(timer); apiKey.value
       </div>
       <p class="translation-notice">翻译需要一定等待时间；开启的方向只播放译音。服务中断时该方向暂停发声，关闭翻译即可恢复原声。</p>
       <div v-if="detailed" class="translation-fields">
-        <p class="translation-notice">支持 OpenAI 实时语音翻译及兼容同一协议的服务。普通聊天 API 地址不能直接用于语音翻译。</p>
+        <div class="translation-actions" aria-label="翻译处理方式">
+          <el-button :type="!localMode ? 'primary' : 'default'" :disabled="saving" @click="selectBackend(false)">云端 API</el-button>
+          <el-button :type="localMode ? 'primary' : 'default'" :disabled="saving" @click="selectBackend(true)">本机离线</el-button>
+        </div>
+        <template v-if="localMode">
+          <p class="translation-notice">本机使用SenseVoice 分段识别、OPUS-MT 和 Matcha 播报，无需云端密钥。按短句翻译，连续长句会分段；使用前请先确认本机服务就绪。</p>
+          <p class="translation-notice" role="status">{{ localStatus?.message || '尚未检查本机服务' }} <el-button text :loading="checkingLocal" @click="checkLocal()">检查本机服务</el-button></p>
+        </template>
+        <p v-else class="translation-notice">支持 OpenAI 实时语音翻译及兼容同一协议的服务。普通聊天 API 地址不能直接用于语音翻译。</p>
         <label>实时翻译 WebSocket 地址<el-input v-model="form.endpoint" placeholder="wss://api.openai.com/v1/realtime/translations" autocomplete="off" /></label>
         <label>模型名称<el-input v-model="form.model" placeholder="gpt-realtime-translate" autocomplete="off" /></label>
-        <label>API 密钥<el-input v-model="apiKey" type="password" show-password autocomplete="new-password" :placeholder="settings?.key_configured ? '已配置，留空保留原密钥' : '填写服务商提供的 API 密钥'" /></label>
+        <label v-if="!localMode">API 密钥<el-input v-model="apiKey" type="password" show-password autocomplete="new-password" :placeholder="settings?.key_configured ? '已配置，留空保留原密钥' : '填写服务商提供的 API 密钥'" /></label>
         <label>单次翻译最长时长（分钟）<el-input-number v-model="form.max_minutes" :min="1" :max="60" /></label>
-        <p class="translation-notice">密钥仅保存在服务器，不会回传到网页。修改并保存设置会重新建立正在使用的翻译连接。</p>
+        <p class="translation-notice">{{ localMode ? '已有云端密钥会保留，不发送给本机模型。' : '密钥仅保存在服务器，不会回传到网页。' }}修改并保存设置会重新建立正在使用的翻译连接。选择处理方式后，请检查开关并保存。</p>
         <div class="translation-actions">
           <el-button type="primary" :loading="saving" @click="save()">保存翻译设置</el-button>
           <el-button v-if="settings?.key_configured" :disabled="saving" @click="save(true)">清除密钥并关闭</el-button>
