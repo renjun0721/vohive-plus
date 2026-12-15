@@ -10,8 +10,11 @@ import (
 	"net"
 	"sync"
 
+	"github.com/yibaiba/hideck/internal/calltranslate"
+
 	"github.com/pion/ice/v4"
 	"github.com/pion/webrtc/v4"
+	"github.com/yibaiba/hideck/internal/callcaption"
 )
 
 const (
@@ -19,13 +22,15 @@ const (
 )
 
 type MediaOptions struct {
-	UDPAddress       string
-	PublicHost       string
-	LookupIPAddr     func(context.Context, string) ([]net.IPAddr, error)
-	ICEServers       []webrtc.ICEServer
-	RealtimeCodecs   []string
-	NewRealtimeCodec RealtimeCodecFactory
-	OnState          func(mediaID string, state webrtc.PeerConnectionState)
+	CaptionConfigPath     string
+	TranslationConfigPath string
+	UDPAddress            string
+	PublicHost            string
+	LookupIPAddr          func(context.Context, string) ([]net.IPAddr, error)
+	ICEServers            []webrtc.ICEServer
+	RealtimeCodecs        []string
+	NewRealtimeCodec      RealtimeCodecFactory
+	OnState               func(mediaID string, state webrtc.PeerConnectionState)
 }
 
 type MediaAnswer struct {
@@ -41,6 +46,9 @@ type MediaStats struct {
 }
 
 type MediaManager struct {
+	captions         *callcaption.Manager
+	captionBroker    *callcaption.Broker
+	translation      *calltranslate.Manager
 	api              *webrtc.API
 	mux              ice.UDPMux
 	publicHost       *webRTCPublicHost
@@ -53,6 +61,10 @@ type MediaManager struct {
 }
 
 func NewMediaManager(options MediaOptions) (*MediaManager, error) {
+	translation, err := calltranslate.NewManager(options.TranslationConfigPath)
+	if err != nil {
+		return nil, err
+	}
 	address := options.UDPAddress
 	if address == "" {
 		address = ":7580"
@@ -84,8 +96,9 @@ func NewMediaManager(options MediaOptions) (*MediaManager, error) {
 		_ = mux.Close()
 		return nil, err
 	}
-	return &MediaManager{
-		api: api, mux: mux, publicHost: publicHost, iceServers: options.ICEServers,
+	return &MediaManager{captions: callcaption.NewManager(options.CaptionConfigPath), captionBroker: callcaption.NewBroker(),
+		translation: translation,
+		api:         api, mux: mux, publicHost: publicHost, iceServers: options.ICEServers,
 		realtimeCodecs:   append([]string(nil), options.RealtimeCodecs...),
 		newRealtimeCodec: options.NewRealtimeCodec,
 		onState:          options.OnState, sessions: make(map[string]*MediaSession),
@@ -148,7 +161,9 @@ func (m *MediaManager) Create(ctx context.Context, owner, offer string) (MediaAn
 		return MediaAnswer{}, err
 	}
 	session, answer, err := newMediaSession(ctx, mediaSessionOptions{
-		ID: mediaID, Lease: lease, Owner: owner, Offer: offer,
+		CaptionManager: m.captions, CaptionBroker: m.captionBroker,
+		TranslationManager: m.translation,
+		ID:                 mediaID, Lease: lease, Owner: owner, Offer: offer,
 		API: api, ICEServers: m.iceServers, RealtimeCodecs: m.realtimeCodecs,
 		NewRealtimeCodec: m.newRealtimeCodec, OnState: m.onState,
 	})

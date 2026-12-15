@@ -9,9 +9,14 @@ import (
 	"sync/atomic"
 
 	"github.com/pion/webrtc/v4"
+	"github.com/yibaiba/hideck/internal/callcaption"
+	"github.com/yibaiba/hideck/internal/calltranslate"
 )
 
 type mediaSessionOptions struct {
+	CaptionManager          *callcaption.Manager
+	CaptionBroker           *callcaption.Broker
+	TranslationManager      *calltranslate.Manager
 	ID, Lease, Owner, Offer string
 	API                     *webrtc.API
 	ICEServers              []webrtc.ICEServer
@@ -21,29 +26,36 @@ type mediaSessionOptions struct {
 }
 
 type MediaSession struct {
-	ID, Lease, Owner string
-	peer             *webrtc.PeerConnection
-	track            *webrtc.TrackLocalStaticRTP
-	rtpConn          *net.UDPConn
-	onState          func(string, webrtc.PeerConnectionState)
-	realtimeCodecs   []string
-	newRealtimeCodec RealtimeCodecFactory
-	mu               sync.RWMutex
-	remote           rtpEndpoint
-	realtimeCodec    RealtimeCodec
-	recorder         *mixedRecorder
-	attached         bool
-	closed           chan struct{}
-	closeOnce        sync.Once
-	silentWorker     sync.WaitGroup
-	silentStarted    bool
-	receiveOnly      bool
-	fromIMS          atomic.Uint64
-	toIMS            atomic.Uint64
-	lost             atomic.Uint64
-	imsRejected      atomic.Uint64
-	imsLate          atomic.Uint64
-	imsRestarts      atomic.Uint64
+	captionMu          sync.RWMutex
+	captionManager     *callcaption.Manager
+	captionBroker      *callcaption.Broker
+	captions           map[string]*callcaption.Stream
+	translationMu      translationLock
+	translation        *translationLegs
+	translationManager *calltranslate.Manager
+	ID, Lease, Owner   string
+	peer               *webrtc.PeerConnection
+	track              *webrtc.TrackLocalStaticRTP
+	rtpConn            *net.UDPConn
+	onState            func(string, webrtc.PeerConnectionState)
+	realtimeCodecs     []string
+	newRealtimeCodec   RealtimeCodecFactory
+	mu                 sync.RWMutex
+	remote             rtpEndpoint
+	realtimeCodec      RealtimeCodec
+	recorder           *mixedRecorder
+	attached           bool
+	closed             chan struct{}
+	closeOnce          sync.Once
+	silentWorker       sync.WaitGroup
+	silentStarted      bool
+	receiveOnly        bool
+	fromIMS            atomic.Uint64
+	toIMS              atomic.Uint64
+	lost               atomic.Uint64
+	imsRejected        atomic.Uint64
+	imsLate            atomic.Uint64
+	imsRestarts        atomic.Uint64
 }
 
 func newMediaSession(ctx context.Context, options mediaSessionOptions) (*MediaSession, string, error) {
@@ -61,7 +73,9 @@ func newMediaSession(ctx context.Context, options mediaSessionOptions) (*MediaSe
 		return nil, "", fmt.Errorf("phone: create PeerConnection: %w", err)
 	}
 	session := &MediaSession{
-		ID: options.ID, Lease: options.Lease, Owner: options.Owner,
+		captionManager: options.CaptionManager, captionBroker: options.CaptionBroker,
+		translationManager: options.TranslationManager,
+		ID:                 options.ID, Lease: options.Lease, Owner: options.Owner,
 		peer: peer, rtpConn: connection, onState: options.OnState,
 		realtimeCodecs:   append([]string(nil), options.RealtimeCodecs...),
 		newRealtimeCodec: options.NewRealtimeCodec, receiveOnly: receiveOnly,
@@ -73,6 +87,7 @@ func newMediaSession(ctx context.Context, options mediaSessionOptions) (*MediaSe
 		return nil, "", err
 	}
 	go session.forwardIMSRTP()
+	go session.forwardTranslationUplink()
 	return session, answer, nil
 }
 
@@ -148,6 +163,12 @@ func (s *MediaSession) Attach(remoteSDP string) error {
 	if primeErr == nil && s.receiveOnly {
 		s.startSilentRTP()
 	}
+	if primeErr == nil && s.translationManager != nil {
+		s.configureTranslation(s.translationManager.Snapshot())
+	}
+	if primeErr == nil {
+		s.configureCaptions()
+	}
 	return errors.Join(closeErr, primeErr)
 }
 
@@ -195,6 +216,8 @@ func (s *MediaSession) Close() error {
 	var result error
 	s.closeOnce.Do(func() {
 		s.stopSilentRTP()
+		s.closeTranslation()
+		s.closeCaptions()
 		s.mu.Lock()
 		codec := s.realtimeCodec
 		s.realtimeCodec = nil

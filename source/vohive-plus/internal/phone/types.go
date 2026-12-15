@@ -60,18 +60,20 @@ type ResultNotifier interface {
 }
 
 type ServiceOptions struct {
-	Gateway          VoiceGateway
-	Store            RecordStore
-	Transcoder       AudioTranscoder
-	Notifier         ResultNotifier
-	RecordingDir     string
-	WebRTCUDPAddress string
-	WebRTCPublicHost string
-	ICEServers       []string
-	RealtimeCodecs   []string
-	NewRealtimeCodec RealtimeCodecFactory
-	RecoveryGrace    time.Duration
-	ResolveICCID     func(string) string
+	CaptionConfigPath     string
+	TranslationConfigPath string
+	Gateway               VoiceGateway
+	Store                 RecordStore
+	Transcoder            AudioTranscoder
+	Notifier              ResultNotifier
+	RecordingDir          string
+	WebRTCUDPAddress      string
+	WebRTCPublicHost      string
+	ICEServers            []string
+	RealtimeCodecs        []string
+	NewRealtimeCodec      RealtimeCodecFactory
+	RecoveryGrace         time.Duration
+	ResolveICCID          func(string) string
 }
 
 type CallRecord struct {

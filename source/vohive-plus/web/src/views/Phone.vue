@@ -16,6 +16,7 @@ import {
   Speaker224Regular
 } from '@vicons/fluent'
 import PageHeader from '../components/PageHeader.vue'
+import CallCaptionsPanel from '../components/CallCaptionsPanel.vue'
 import { t } from '../i18n'
 import PhoneCallHistory from '../components/PhoneCallHistory.vue'
 import PhoneContactsPanel from '../components/PhoneContactsPanel.vue'
@@ -378,6 +379,8 @@ async function sendDTMF(digit: string) {
       <span>{{ phone.error || phone.eventError }}</span>
       <button type="button" aria-label="关闭错误提示" @click="phone.clearError(); phone.eventError = ''">×</button>
     </div>
+
+    <CallCaptionsPanel />
 
     <section class="phone-workspace ui-card ui-workspace-glow">
       <div class="phone-grid">
