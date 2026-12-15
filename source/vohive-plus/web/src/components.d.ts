@@ -18,6 +18,7 @@ declare module 'vue' {
     BalanceDrawer: typeof import('./components/commands/BalanceDrawer.vue')['default']
     BalanceMessage: typeof import('./components/commands/BalanceMessage.vue')['default']
     BalancePanel: typeof import('./components/commands/BalancePanel.vue')['default']
+    CallCaptionsPanel: typeof import('./components/CallCaptionsPanel.vue')['default']
     CallTranslationPanel: typeof import('./components/CallTranslationPanel.vue')['default']
     CardPolicyPanel: typeof import('./components/CardPolicyPanel.vue')['default']
     CarrierWebsheetDialog: typeof import('./components/CarrierWebsheetDialog.vue')['default']

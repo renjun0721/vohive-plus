@@ -9,10 +9,13 @@ import (
 	"sync/atomic"
 
 	"github.com/pion/webrtc/v4"
+	"github.com/yibaiba/hideck/internal/callcaption"
 	"github.com/yibaiba/hideck/internal/calltranslate"
 )
 
 type mediaSessionOptions struct {
+	CaptionManager          *callcaption.Manager
+	CaptionBroker           *callcaption.Broker
 	TranslationManager      *calltranslate.Manager
 	ID, Lease, Owner, Offer string
 	API                     *webrtc.API
@@ -23,6 +26,10 @@ type mediaSessionOptions struct {
 }
 
 type MediaSession struct {
+	captionMu          sync.RWMutex
+	captionManager     *callcaption.Manager
+	captionBroker      *callcaption.Broker
+	captions           map[string]*callcaption.Stream
 	translationMu      translationLock
 	translation        *translationLegs
 	translationManager *calltranslate.Manager
@@ -66,6 +73,7 @@ func newMediaSession(ctx context.Context, options mediaSessionOptions) (*MediaSe
 		return nil, "", fmt.Errorf("phone: create PeerConnection: %w", err)
 	}
 	session := &MediaSession{
+		captionManager: options.CaptionManager, captionBroker: options.CaptionBroker,
 		translationManager: options.TranslationManager,
 		ID:                 options.ID, Lease: options.Lease, Owner: options.Owner,
 		peer: peer, rtpConn: connection, onState: options.OnState,
@@ -158,6 +166,9 @@ func (s *MediaSession) Attach(remoteSDP string) error {
 	if primeErr == nil && s.translationManager != nil {
 		s.configureTranslation(s.translationManager.Snapshot())
 	}
+	if primeErr == nil {
+		s.configureCaptions()
+	}
 	return errors.Join(closeErr, primeErr)
 }
 
@@ -206,6 +217,7 @@ func (s *MediaSession) Close() error {
 	s.closeOnce.Do(func() {
 		s.stopSilentRTP()
 		s.closeTranslation()
+		s.closeCaptions()
 		s.mu.Lock()
 		codec := s.realtimeCodec
 		s.realtimeCodec = nil

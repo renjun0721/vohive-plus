@@ -27,6 +27,7 @@ func (s *MediaSession) forwardBrowserRTP(track *webrtc.TrackRemote) {
 		if !ok {
 			continue
 		}
+		s.observeCaption("me", packet.Payload)
 		s.translationMu.RLock()
 		if s.translation != nil && s.translation.outgoing != nil {
 			s.translation.outgoing.Push(decodePCMU(packet.Payload))
@@ -89,11 +90,13 @@ func (s *MediaSession) forwardIMSRTP() {
 			packet, gap := buffer.pop()
 			switch {
 			case gap:
+				s.observeCaption("remote", nil)
 				s.lost.Add(1)
 				if !s.writeTranslationDownlink(&clock) {
 					clock.skip()
 				}
 			case packet == nil:
+				s.observeCaption("remote", nil)
 				if !s.writeTranslationDownlink(&clock) {
 					clock.idle()
 				}
@@ -216,6 +219,7 @@ func (s *MediaSession) writeBrowserRTP(packet *rtp.Packet, clock *browserRTPCloc
 		return
 	}
 	packet.Payload = payload
+	s.observeCaption("remote", payload)
 	s.translationMu.RLock()
 	defer s.translationMu.RUnlock()
 	packet.Payload, _ = s.translatedDownlink(payload)

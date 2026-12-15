@@ -249,6 +249,7 @@ func main() {
 		IsNative: pool.IsNativeVoLTE,
 	}
 	phoneService, err := phone.NewService(phone.ServiceOptions{
+		CaptionConfigPath:     filepath.Join(filepath.Dir(configPath), "call-captions.json"),
 		TranslationConfigPath: filepath.Join(filepath.Dir(configPath), "call-translation.json"),
 		Gateway:               phoneGateway, Store: db.NewVoiceCallStore(db.DB), Transcoder: audioTranscoder,
 		Notifier: callResultNotifier, RecordingDir: voiceRecordingDirectory,

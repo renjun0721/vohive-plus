@@ -60,6 +60,7 @@ type ResultNotifier interface {
 }
 
 type ServiceOptions struct {
+	CaptionConfigPath     string
 	TranslationConfigPath string
 	Gateway               VoiceGateway
 	Store                 RecordStore

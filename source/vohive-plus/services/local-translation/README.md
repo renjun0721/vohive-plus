@@ -63,3 +63,7 @@ docker run --rm --network host --cpus=1 --memory=512m \
 - Helsinki-NLP [英译中](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh)、[中译英](https://huggingface.co/Helsinki-NLP/opus-mt-zh-en)。模型卡分别标注Apache-2.0、CC-BY-4.0；原始下载包中的LICENSE一并保留。
 - [CTranslate2及原始OPUS权重转换](https://opennmt.net/CTranslate2/guides/opus_mt.html)。
 - [Matcha模型/Vocos](https://k2-fsa.github.io/sherpa/onnx/tts/pretrained_models/matcha.html)。中文Baker模型上游注明训练数据仅供非商用，本候选用于个人实验，未将权重重新上传或发布为通用商业包。
+
+## 实时文字字幕（0.1.39）
+
+`/v1/captions` 提供双语文字中间稿和定稿，不调用TTS。开启方式及国产云端配置见项目 `CALL-CAPTIONS.md`。`run-local.sh` 当前使用0.1.39镜像；旧语音互译仍保持关闭，不因启动字幕服务而开启。

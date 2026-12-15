@@ -62,6 +62,7 @@ func NewService(options ServiceOptions) (*Service, error) {
 		service.recoveryGrace = defaultRecoveryGrace
 	}
 	media, err := NewMediaManager(MediaOptions{
+		CaptionConfigPath:     options.CaptionConfigPath,
 		TranslationConfigPath: options.TranslationConfigPath,
 		UDPAddress:            options.WebRTCUDPAddress, PublicHost: options.WebRTCPublicHost,
 		ICEServers:     buildICEServers(options.ICEServers),

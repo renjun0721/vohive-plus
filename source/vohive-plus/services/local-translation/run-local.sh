@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 component=vohive-local-translation
-image=vohive-local-translation:0.1.38
+image=vohive-local-translation:0.1.39
 model_data=${VOHIVE_LOCAL_TRANSLATION_DATA:-/mnt/sata2-4/vohive-local-translation}
 source_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 case "${1:-}" in

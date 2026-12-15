@@ -9,6 +9,7 @@ import time
 from aiohttp import WSMsgType, web
 import numpy as np
 from engine import Engine, MODEL_NAME
+from captions import CaptionSession
 
 class BacklogError(Exception): pass
 
@@ -123,8 +124,30 @@ async def translate(request):
   if ws.prepared: await ws.close()
  return ws
 
+async def captions(request):
+ try: local=ipaddress.ip_address(request.remote or '').is_loopback
+ except ValueError: local=False
+ if not local or request.headers.get('Origin'): raise web.HTTPForbidden()
+ state=request.app['state']
+ if state['sessions']>=2: raise web.HTTPServiceUnavailable(text='Local capacity reached')
+ state['sessions']+=1
+ ws=web.WebSocketResponse(max_msg_size=70000,heartbeat=20,receive_timeout=15)
+ try:
+  await ws.prepare(request)
+  async with asyncio.timeout(8): event=await ws.receive_json()
+  if event.get('type')!='session.start' or event.get('sample_rate')!=16000: raise ValueError('Invalid session')
+  await ws.send_json({'type':'session.ready'})
+  await CaptionSession(ws,request.app['engine'],request.app['executor'],infer).run()
+ except asyncio.CancelledError: raise
+ except Exception:
+  if ws.prepared and not ws.closed: await ws.send_json({'type':'error','code':'local_captions_failed'})
+ finally:
+  state['sessions']-=1
+  if ws.prepared: await ws.close()
+ return ws
+
 async def health(request):
- return web.json_response({'ready':True,'offline':True,'model':MODEL_NAME,'active_streams':request.app['state']['sessions'],'max_streams':2})
+ return web.json_response({'ready':True,'offline':True,'model':MODEL_NAME,'active_streams':request.app['state']['sessions'],'max_streams':2,'captions':True})
 
 def create_app(engine):
  app=web.Application(client_max_size=70000)
@@ -133,6 +156,7 @@ def create_app(engine):
  app['state']={'sessions':0}
  app.router.add_get('/v1/realtime/translations',translate)
  app.router.add_get('/health',health)
+ app.router.add_get('/v1/captions',captions)
  async def cleanup(app): app['executor'].shutdown(wait=True,cancel_futures=True)
  app.on_cleanup.append(cleanup)
  return app

@@ -14,6 +14,7 @@ import (
 
 	"github.com/pion/ice/v4"
 	"github.com/pion/webrtc/v4"
+	"github.com/yibaiba/hideck/internal/callcaption"
 )
 
 const (
@@ -21,6 +22,7 @@ const (
 )
 
 type MediaOptions struct {
+	CaptionConfigPath     string
 	TranslationConfigPath string
 	UDPAddress            string
 	PublicHost            string
@@ -44,6 +46,8 @@ type MediaStats struct {
 }
 
 type MediaManager struct {
+	captions         *callcaption.Manager
+	captionBroker    *callcaption.Broker
 	translation      *calltranslate.Manager
 	api              *webrtc.API
 	mux              ice.UDPMux
@@ -92,7 +96,7 @@ func NewMediaManager(options MediaOptions) (*MediaManager, error) {
 		_ = mux.Close()
 		return nil, err
 	}
-	return &MediaManager{
+	return &MediaManager{captions: callcaption.NewManager(options.CaptionConfigPath), captionBroker: callcaption.NewBroker(),
 		translation: translation,
 		api:         api, mux: mux, publicHost: publicHost, iceServers: options.ICEServers,
 		realtimeCodecs:   append([]string(nil), options.RealtimeCodecs...),
@@ -157,6 +161,7 @@ func (m *MediaManager) Create(ctx context.Context, owner, offer string) (MediaAn
 		return MediaAnswer{}, err
 	}
 	session, answer, err := newMediaSession(ctx, mediaSessionOptions{
+		CaptionManager: m.captions, CaptionBroker: m.captionBroker,
 		TranslationManager: m.translation,
 		ID:                 mediaID, Lease: lease, Owner: owner, Offer: offer,
 		API: api, ICEServers: m.iceServers, RealtimeCodecs: m.realtimeCodecs,

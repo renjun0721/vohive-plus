@@ -2,6 +2,7 @@ package phone
 
 import (
 	"context"
+	"errors"
 	"sync"
 	"time"
 
@@ -27,6 +28,9 @@ func (s *Service) TranslationSettings() TranslationSettings { return s.media.Tra
 func (s *Service) UpdateTranslation(update calltranslate.Update) (TranslationSettings, error) {
 	s.translationConfigMu.Lock()
 	defer s.translationConfigMu.Unlock()
+	if update.Enabled && s.media.captions.Snapshot().Enabled {
+		return TranslationSettings{}, errors.New("请先关闭实时字幕，再开启语音互译")
+	}
 	if _, err := s.media.translation.Update(update); err != nil {
 		return TranslationSettings{}, err
 	}

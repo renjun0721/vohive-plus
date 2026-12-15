@@ -86,6 +86,9 @@ class Engine:
 
  def feed(self, stream, samples):
   frames=stream.resampler.accept(samples)
+  return self.feed16(stream,frames)
+
+ def feed16(self, stream, frames):
   stream.history=np.concatenate([stream.history,frames])[-16000*12:]
   stream.total+=len(frames)
   stream.pending=np.concatenate([stream.pending,frames])
