@@ -17,7 +17,7 @@ sh run-local.sh status
 
 模型默认放在 `/mnt/sata2-4/vohive-local-translation/models`，不放进项目 Git、Docker 镜像或主应用配置。可通过 `VOHIVE_LOCAL_TRANSLATION_DATA` 指定数据目录。下载器核对 `models.lock.json` 的 SHA-256，保留上游 README/LICENSE；转换原始 Marian 权重只用 NumPy/CTranslate2，不安装 Torch，不执行下载包里的 shell 脚本。下载原包和转换文件会占用数GB空间。
 
-服务仅监听服务器回环地址 `127.0.0.1:18778`，最多两个翻译流，对应一通双向通话。启动脚本限制2个CPU、2300MiB内存、256进程；以非root用户、只读文件系统、只读模型挂载及去除容器capabilities运行，不自动设为开机自启。主 VoHive 容器需使用既有host网络才能访问同一回环地址。脚本不改路由、防火墙、代理或SIM策略。
+服务仅监听服务器回环地址 `127.0.0.1:18778`，最多两个翻译流，对应一通双向通话。启动脚本限制2个CPU、2300MiB内存、256进程；以非root用户、只读文件系统、只读模型挂载及去除容器capabilities运行，采用 Docker `unless-stopped` 自动重启策略，随 Docker 启动恢复；用户显式执行 stop 时仍停止。start 可恢复已停止的本服务容器并保存策略。主 VoHive 容器需使用既有host网络才能访问同一回环地址。脚本不改路由、防火墙、代理或SIM策略。
 
 运行候选 VoHive 后，在“设置 → AI中英通话翻译”选择“本机离线”，检查服务状态，选择方向/开关并保存。预设地址为 `ws://127.0.0.1:18778/v1/realtime/translations`，模型为 `vohive-local-opus-mt`。这里的回环地址指 VoHive 服务器；手机只访问原有受认证管理API。已有云端密钥会保留，但不会随本机模型请求发送。
 
