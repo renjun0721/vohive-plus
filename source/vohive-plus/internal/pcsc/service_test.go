@@ -288,3 +288,35 @@ func TestOpenSessionSerializesReaderAliases(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestLogicalCloseFailureStillReleasesReaderGate(t *testing.T) {
+	for _, reply := range []scriptedReply{{sw: 0x910B}, {sw: 0x6200}, {err: errors.New("transport lost")}} {
+		card := &scriptedCard{replies: []scriptedReply{{data: []byte{1}, sw: 0x9000}, {sw: 0x9000}, reply}}
+		service := NewWithBackend(&scriptedBackend{card: card})
+		selector := Selector{USBPath: "1-2"}
+		channel := NewChannel(service, selector, false)
+		if err := channel.Connect(); err != nil {
+			t.Fatal(err)
+		}
+		logical, err := channel.OpenLogicalChannel([]byte{0xA0})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := channel.CloseLogicalChannel(logical); err == nil {
+			t.Fatal("close error hidden")
+		}
+		if !card.closed {
+			t.Fatal("native transaction leaked")
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+		next, err := service.OpenSession(ctx, selector)
+		cancel()
+		if err != nil {
+			t.Fatalf("reader gate leaked: %v", err)
+		}
+		_ = next.Close()
+		if err := channel.Disconnect(); err != nil {
+			t.Fatal(err)
+		}
+	}
+}

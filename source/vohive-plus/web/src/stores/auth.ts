@@ -7,6 +7,14 @@ export const api: AxiosInstance = axios.create({
   baseURL: '/api'
 })
 
+// An expired request can finish after a new login. It must not revoke that session.
+let sessionGeneration = 0
+type SessionRequest = { authSessionGeneration?: number }
+api.interceptors.request.use((config) => {
+  ;(config as typeof config & SessionRequest).authSessionGeneration = sessionGeneration
+  return config
+})
+
 try {
   const token = localStorage.getItem('token') || ''
   if (token) {
@@ -47,9 +55,10 @@ export const useAuthStore = defineStore('auth', {
   },
   actions: {
     applyToken(token: string) {
-      this.token = token
-      localStorage.setItem('token', token)
+      sessionGeneration++
       api.defaults.headers.common.Authorization = `Bearer ${token}`
+      try { localStorage.setItem('token', token) } catch { /* Keep the in-memory session. */ }
+      this.token = token
     },
     async login(username: string, password: string): Promise<LoginResult> {
       try {
@@ -66,8 +75,9 @@ export const useAuthStore = defineStore('auth', {
       }
     },
     logout() {
+      sessionGeneration++
       this.token = ''
-      localStorage.removeItem('token')
+      try { localStorage.removeItem('token') } catch { /* Storage may be unavailable. */ }
       delete api.defaults.headers.common.Authorization
     }
   }
@@ -78,6 +88,13 @@ api.interceptors.response.use(
   (error) => {
     debugCollector.recordApiError(error)
     if (error?.response?.status === 401) {
+      const request = error.config as SessionRequest | undefined
+      const sentAuthorization = error.config?.headers?.Authorization
+      if (error.config?.url === '/auth/login' ||
+          (sentAuthorization && sentAuthorization !== api.defaults.headers.common.Authorization) ||
+          (request?.authSessionGeneration !== undefined && request.authSessionGeneration !== sessionGeneration)) {
+        return Promise.reject(error)
+      }
       if (isPasswordValidationError(error)) {
         return Promise.reject(error)
       }

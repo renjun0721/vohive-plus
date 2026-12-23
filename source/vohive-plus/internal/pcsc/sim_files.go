@@ -91,7 +91,7 @@ func readICCID(ctx context.Context, card Card) (string, error) {
 	}
 	value := decodeSwappedBCD(data, false)
 	if len(value) < 18 || len(value) > 22 {
-		return "", errors.New("pcsc: card returned an invalid ICCID")
+		return "", ErrInvalidICCID
 	}
 	return value, nil
 }
@@ -126,7 +126,9 @@ func selectUSIM(ctx context.Context, card Card) ([]byte, error) {
 }
 
 func selectMF(ctx context.Context, card Card) error {
-	_, sw, err := card.Transmit(ctx, []byte{0x00, 0xA4, 0x00, 0x04, 0x02, 0x3F, 0x00, 0x00})
+	// MF only sets the current directory. Requesting unused FCP data can
+	// return SW=622F on cards that accept SELECT without response data.
+	_, sw, err := card.Transmit(ctx, []byte{0x00, 0xA4, 0x00, 0x0C, 0x02, 0x3F, 0x00})
 	return requireStatus("select MF", sw, err)
 }
 

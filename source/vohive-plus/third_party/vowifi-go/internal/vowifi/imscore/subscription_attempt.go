@@ -32,6 +32,9 @@ func (s *Service) subscriptionAttemptBlockedLocked(mwi, unsubscribe bool) error 
 	if unsubscribe {
 		return nil
 	}
+	if reason := s.subscriptionPackageBlockReason(mwi); reason != "" {
+		return errors.New(reason)
+	}
 	lifecycle := s.subscriptionFieldsLocked(mwi).lifecycle
 	status := lifecycle.rejectedStatus
 	if rejected := s.subscriptionRegistrations.rejected(

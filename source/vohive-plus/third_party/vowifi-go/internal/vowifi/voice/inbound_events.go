@@ -252,6 +252,11 @@ func (a *Agent) rejectUnownedServerInvite(
 
 // HandleIMSByeEvent retains the v1.5.5 endpoint event entry point.
 func (a *Agent) HandleIMSByeEvent(event imsendpoint.Event) {
+	if a != nil && event.Request != nil {
+		cause, class := networkByeReasonSummary(requestHeaderValue(event.Request, "Reason"))
+		logging.Info("IMS network ended voice call", "device", a.deviceID,
+			"reason_cause", cause, "reason_class", class)
+	}
 	a.handleIMSRequestEvent(event)
 }
 

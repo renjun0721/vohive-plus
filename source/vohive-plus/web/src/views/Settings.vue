@@ -8,6 +8,7 @@ import type { PasswordCredentialStatus } from '../types/credentials'
 import PageHeader from '../components/PageHeader.vue'
 import FieldRow from '../components/FieldRow.vue'
 import PersonalHealth from '../components/settings/PersonalHealth.vue'
+import CallCaptionsPanel from '../components/CallCaptionsPanel.vue'
 import QQNotificationTab from '../components/settings/QQNotificationTab.vue'
 import TelegramNotificationTab from '../components/settings/TelegramNotificationTab.vue'
 import WeComBotNotificationTab from '../components/settings/WeComBotNotificationTab.vue'
@@ -513,7 +514,6 @@ onMounted(() => {
               <FieldRow label="配置路径" :value="systemInfo.config" monospace copyable />
             </div>
             <div class="p-3 bg-gray-50 dark:bg-white/5 rounded-lg">
-              <FieldRow label="交流群" value="https://t.me/vohive" monospace copyable />
             </div>
             <div class="ui-panel-muted px-4 py-4">
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -572,6 +572,7 @@ onMounted(() => {
          </div>
       </div>
     </div>
+    <CallCaptionsPanel detailed />
     <PersonalHealth class="mt-6" />
   </div>
 </template>

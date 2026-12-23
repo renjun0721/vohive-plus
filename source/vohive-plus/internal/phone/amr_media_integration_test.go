@@ -28,7 +28,7 @@ func TestWebRTCBridgeSchedulesAMRAndAMRWBFrames(t *testing.T) {
 func testWebRTCAMRBridge(t *testing.T, imsCodec string, payloadType uint8, clockRate int) {
 	browser, browserTrack, remoteTracks := newPCMUBrowserPeer(t)
 	defer browser.Close()
-	manager, err := NewMediaManager(MediaOptions{
+	manager, err := newLoopbackMediaTestManager(MediaOptions{
 		UDPAddress: ":0", RealtimeCodecs: []string{imsCodec},
 		NewRealtimeCodec: func(codec, fmtp string) (RealtimeCodec, error) {
 			if codec != imsCodec || fmtp != "octet-align=1" {

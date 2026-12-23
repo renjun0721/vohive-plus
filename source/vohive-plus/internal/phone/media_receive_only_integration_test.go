@@ -40,7 +40,7 @@ func TestReceiveOnlyBrowserGetsAudioAndIMSReceivesContinuousSilence(t *testing.T
 func testReceiveOnlyBridge(t *testing.T, config receiveOnlyTest) {
 	browser, remoteTracks := newReceiveOnlyPCMUBrowserPeer(t)
 	defer browser.Close()
-	manager, err := NewMediaManager(receiveOnlyMediaOptions(config))
+	manager, err := newLoopbackMediaTestManager(receiveOnlyMediaOptions(config))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func newReceiveOnlyPCMUBrowserPeer(t *testing.T) (*webrtc.PeerConnection, <-chan
 	}, webrtc.RTPCodecTypeAudio); err != nil {
 		t.Fatal(err)
 	}
-	peer, err := webrtc.NewAPI(webrtc.WithMediaEngine(engine)).NewPeerConnection(webrtc.Configuration{})
+	peer, err := webrtc.NewAPI(webrtc.WithMediaEngine(engine), webrtc.WithSettingEngine(loopbackMediaTestSettings())).NewPeerConnection(webrtc.Configuration{})
 	if err != nil {
 		t.Fatal(err)
 	}

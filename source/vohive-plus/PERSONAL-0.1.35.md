@@ -1,0 +1,1 @@
+PCSC logical-channel close failure now always disconnects the native session and releases the reader gate, retaining the original error. Prevents subsequent eSIM actions from hanging after a close status/transport error. Based on full 0.1.34.

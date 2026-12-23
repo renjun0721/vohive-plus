@@ -8,12 +8,14 @@ import (
 )
 
 type recordingIMSPacketNetwork struct {
-	address *net.UDPAddr
+	address        *net.UDPAddr
+	requestedPorts []int
 }
 
 func (n *recordingIMSPacketNetwork) ListenPacket(_ string, address *net.UDPAddr) (net.PacketConn, error) {
 	n.address = address
-	return net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
+	n.requestedPorts = append(n.requestedPorts, address.Port)
+	return net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: address.Port})
 }
 
 func TestAgentLocalIPPreservesBareIPv6(t *testing.T) {
@@ -49,6 +51,9 @@ func TestVoiceMediaRelayUsesIMSNetworkForIPv6(t *testing.T) {
 		t.Fatalf("newVoiceMediaRelay: %v", err)
 	}
 	t.Cleanup(relay.Stop)
+	if len(network.requestedPorts) < 2 || network.requestedPorts[len(network.requestedPorts)-1] != relay.IMSPort()+1 {
+		t.Fatal("IMS RTCP request does not match advertised port")
+	}
 	if network.address == nil || !network.address.IP.Equal(localIP) {
 		t.Fatalf("IMS listener address=%v want %s", network.address, localIP)
 	}

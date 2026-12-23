@@ -1505,6 +1505,15 @@ func (s *Server) handleGetSMSContacts(c *gin.Context) {
 	}
 	beforePeer := strings.TrimSpace(c.Query("before_peer"))
 
+	// A verified blank eUICC has no SMS history. Return explicitly before the
+	// unfiltered database branch; never show another card's contacts here.
+	if strings.TrimSpace(imsi) == "" && s.pool != nil {
+		if worker := s.pool.GetWorker(strings.TrimSpace(deviceID)); worker.IsUnprovisionedEUICC() {
+			c.JSON(http.StatusOK, []SMSContactWithDevice{})
+			return
+		}
+	}
+
 	var iccid string
 	if strings.TrimSpace(deviceID) != "" {
 		resolved, status, msg := s.resolveSMSICCID(deviceID, imsi)

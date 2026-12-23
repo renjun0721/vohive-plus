@@ -1,0 +1,62 @@
+{
+  "version": "0.1.46-personal-classic",
+  "binary_sha256": "94f5111d637ed8f6159197a6f31b17d0c1fb4ced990bb88e2e29d7f2f93096a5",
+  "source_commit": "679beca8b6f9dc0db4158c10b043aa8a463bf8f8",
+  "build_time": "2026-12-23T02:08:21Z",
+  "tests": [
+    {
+      "name": "focused",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-046-scheduled/focused.log"
+    },
+    {
+      "name": "backend",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-046-scheduled/backend.log"
+    },
+    {
+      "name": "vowifi-backend",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-046-scheduled/vowifi-backend.log"
+    },
+    {
+      "name": "targeted-race",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-046-scheduled/targeted-race.log"
+    },
+    {
+      "name": "vet",
+      "passed": true,
+      "log": "/mnt/sata2-4/vohive/updates/0.1.3/review-046-scheduled/vet.log"
+    }
+  ],
+  "counts": {
+    "backend": {
+      "passed": 2777,
+      "failed": 0,
+      "skipped": 3,
+      "skip_names": [
+        "github.com/yibaiba/hideck/internal/audiotranscode/TestPersonalNativeCodecsWithSyntheticAudio",
+        "github.com/yibaiba/hideck/internal/audiotranscode/TestNativeTranscodeWhenConfigured",
+        "github.com/yibaiba/hideck/internal/phone/TestCaptionsWithActualLocalModelsAndTelephoneRTP"
+      ]
+    },
+    "vowifi-backend": {
+      "passed": 2566,
+      "failed": 0,
+      "skipped": 0,
+      "skip_names": []
+    },
+    "targeted-race": {
+      "passed": 3073,
+      "failed": 0,
+      "skipped": 1,
+      "skip_names": [
+        "github.com/yibaiba/hideck/internal/phone/TestCaptionsWithActualLocalModelsAndTelephoneRTP"
+      ]
+    }
+  },
+  "build_exit_code": 0,
+  "frontend_unchanged_from": "0.1.43-personal-classic",
+  "real_sms_calls_tested": false
+}

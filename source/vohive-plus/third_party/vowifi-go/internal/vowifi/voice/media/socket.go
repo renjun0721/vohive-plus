@@ -56,6 +56,38 @@ func listenIMSPacket(listener imsendpoint.PacketListener, addr *net.UDPAddr) (ne
 	return net.ListenUDP(udpNetwork(addr.IP), addr)
 }
 
+// SDP advertises RTCP at RTP+1. Reserve that exact pair in the IMS
+// network too, including the userspace IPsec listener, rather than choosing
+// two unrelated ephemeral ports. Close both sides on every failed attempt.
+func listenIMSRTPPair(listener imsendpoint.PacketListener, ip net.IP) (net.PacketConn, net.PacketConn, error) {
+	const attempts = 32
+	var lastErr error
+	for attempt := 0; attempt < attempts; attempt++ {
+		rtp, err := listenIMSPacket(listener, &net.UDPAddr{IP: ip})
+		if err != nil {
+			return nil, nil, fmt.Errorf("media: bind IMS RTP: %w", err)
+		}
+		addr := packetConnUDPAddr(rtp)
+		if addr == nil || addr.Port < 1 || addr.Port >= 65535 {
+			_ = rtp.Close()
+			lastErr = errors.New("invalid IMS RTP local port for RTCP pair")
+			continue
+		}
+		rtcp, err := listenIMSPacket(listener, &net.UDPAddr{IP: ip, Port: addr.Port + 1})
+		if err == nil {
+			actual := packetConnUDPAddr(rtcp)
+			if actual != nil && actual.Port == addr.Port+1 {
+				return rtp, rtcp, nil
+			}
+			_ = rtcp.Close()
+			err = errors.New("IMS listener did not bind the requested RTCP port")
+		}
+		_ = rtp.Close()
+		lastErr = err
+	}
+	return nil, nil, fmt.Errorf("media: bind consecutive IMS RTP/RTCP ports: %w", lastErr)
+}
+
 func listenLANRTPPair(address string, start, end int) (*net.UDPConn, *net.UDPConn, error) {
 	bindIP := net.ParseIP(strings.Trim(strings.TrimSpace(address), "[]"))
 	if bindIP == nil {

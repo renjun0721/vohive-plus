@@ -28,7 +28,7 @@ func testWebRTCBridge(t *testing.T, imsCodec string, imsPayloadType uint8) {
 	browser, browserTrack, remoteTracks := newPCMUBrowserPeer(t)
 	defer browser.Close()
 	offer := completeLocalOffer(t, browser)
-	manager, err := NewMediaManager(MediaOptions{UDPAddress: ":0"})
+	manager, err := newLoopbackMediaTestManager(MediaOptions{UDPAddress: ":0"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,7 +130,7 @@ func newPCMUBrowserPeer(t *testing.T) (*webrtc.PeerConnection, *webrtc.TrackLoca
 	}, webrtc.RTPCodecTypeAudio); err != nil {
 		t.Fatal(err)
 	}
-	peer, err := webrtc.NewAPI(webrtc.WithMediaEngine(engine)).NewPeerConnection(webrtc.Configuration{})
+	peer, err := webrtc.NewAPI(webrtc.WithMediaEngine(engine), webrtc.WithSettingEngine(loopbackMediaTestSettings())).NewPeerConnection(webrtc.Configuration{})
 	if err != nil {
 		t.Fatal(err)
 	}

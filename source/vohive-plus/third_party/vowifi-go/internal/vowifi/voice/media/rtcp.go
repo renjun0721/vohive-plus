@@ -51,10 +51,13 @@ func (r *RTPRelay) handleLANRTCPPacket(packet []byte, source *net.UDPAddr) {
 	if remote != nil {
 		if err := writePacket(r.connIMSRTCP, packet, remote); err != nil {
 			r.logWriteError("IMS RTCP", err)
-		} else if atomic.CompareAndSwapUint32(&r.lanRTCPFirstPacket, 0, 1) {
-			r.logFirstRTCP(rtcpPacketTrace{
-				direction: "LAN RTCP → IMS", size: len(packet), source: source, target: remote,
-			})
+		} else {
+			r.lastForwardedRTCP.Store(time.Now().UnixNano())
+			if atomic.CompareAndSwapUint32(&r.lanRTCPFirstPacket, 0, 1) {
+				r.logFirstRTCP(rtcpPacketTrace{
+					direction: "LAN RTCP → IMS", size: len(packet), source: source, target: remote,
+				})
+			}
 		}
 	}
 	atomic.AddUint64(&r.bytesLANRTCPToIMS, uint64(len(packet)))
@@ -106,11 +109,10 @@ func (r *RTPRelay) startRTCPKeepaliveLoop() {
 func (r *RTPRelay) runRTCPKeepalive() {
 	r.mu.RLock()
 	active := r.active
-	monitor := r.Monitor
-	lastOutbound := int64(0)
-	if monitor != nil {
-		lastOutbound = monitor.LastLANToIMS.Load()
-	}
+	// RTP activity is not RTCP activity: the browser bridge sends audio
+	// without forwarding WebRTC RTCP. Suppress only when actual LAN RTCP
+	// was successfully forwarded to the carrier.
+	lastOutbound := r.lastForwardedRTCP.Load()
 	r.mu.RUnlock()
 	if !active || r.isStopped() {
 		return

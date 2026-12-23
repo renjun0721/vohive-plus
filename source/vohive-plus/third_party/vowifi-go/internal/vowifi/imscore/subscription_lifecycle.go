@@ -75,6 +75,9 @@ func (s *Service) trackSubscriptionRegistrationLocked(expires time.Duration) {
 func (s *Service) prepareSubscriptionStart(mwi bool) (bool, string) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if reason := s.subscriptionPackageBlockReason(mwi); reason != "" {
+		return false, reason
+	}
 	if eligible, reason := s.subscriptionGateLocked(); !eligible {
 		return false, reason
 	}

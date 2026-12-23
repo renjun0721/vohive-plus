@@ -137,7 +137,13 @@ func (channel *Channel) Transmit(command []byte) ([]byte, error) {
 func (channel *Channel) CloseLogicalChannel(logical byte) error {
 	channel.mu.Lock()
 	defer channel.mu.Unlock()
-	return channel.closeLogicalChannelLocked(logical)
+	err := channel.closeLogicalChannelLocked(logical)
+	// euicc-go returns immediately on a logical-close error without calling
+	// Disconnect. Always release the native transaction and reader gate here.
+	if err != nil {
+		return errors.Join(err, channel.disconnectLocked())
+	}
+	return nil
 }
 
 func (channel *Channel) closeLogicalChannelLocked(logical byte) error {

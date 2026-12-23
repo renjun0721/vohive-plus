@@ -128,7 +128,9 @@ func (s *Service) startPendingPortSResetFailover() {
 
 func (s *Service) recoverPCSCFAfterPortSReset(failedRegistrar string, observedAt time.Time) {
 	defer s.finishPCSCFRecovery()
-	s.registerMu.Lock()
+	if !s.lockVoiceSafeRecoveryRegistration() {
+		return
+	}
 	defer s.registerMu.Unlock()
 	if s.stopped() {
 		return

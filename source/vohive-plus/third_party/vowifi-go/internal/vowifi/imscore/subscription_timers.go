@@ -8,6 +8,9 @@ import (
 )
 
 func (s *Service) subscriptionDueLocked(mwi bool, now time.Time) bool {
+	if s.subscriptionPackageBlockReason(mwi) != "" {
+		return false
+	}
 	f := s.subscriptionFieldsLocked(mwi)
 	eligible, _ := s.subscriptionGateLocked()
 	if !eligible || f.retryBlocked() || !f.lifecycle.notifyDeadline.IsZero() {
@@ -35,6 +38,9 @@ func (s *Service) nextSubscriptionWakeLocked(now time.Time) time.Time {
 	next := now.Add(imsMaintenancePollInterval)
 	eligible, _ := s.subscriptionGateLocked()
 	for _, mwi := range []bool{false, true} {
+		if s.subscriptionPackageBlockReason(mwi) != "" {
+			continue
+		}
 		f := s.subscriptionFieldsLocked(mwi)
 		if f.lifecycle.started && f.lifecycle.context != s.subscriptionContextLocked() {
 			continue
@@ -65,6 +71,9 @@ func (s *Service) nextSubscriptionWakeLocked(now time.Time) time.Time {
 
 func (s *Service) expireSubscriptionTimersLocked(now time.Time) {
 	for _, mwi := range []bool{false, true} {
+		if s.subscriptionPackageBlockReason(mwi) != "" {
+			continue
+		}
 		f := s.subscriptionFieldsLocked(mwi)
 		if f.lifecycle.context != s.subscriptionContextLocked() {
 			continue

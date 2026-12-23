@@ -14,6 +14,7 @@ type subscriptionFields struct {
 	lastOKAt      *time.Time
 	lastErr       *string
 	mwi           bool
+	refreshLimit  time.Duration
 }
 
 func (s *Service) subscriptionFieldsLocked(mwi bool) subscriptionFields {
@@ -30,6 +31,7 @@ func (s *Service) subscriptionFieldsLocked(mwi bool) subscriptionFields {
 		closed: &s.subscriptionClosed, expires: &s.subscriptionExpires,
 		refreshAt: &s.subscriptionRefreshAt, lastAttemptAt: &s.subscriptionLastAttemptAt,
 		lastOKAt: &s.subscriptionLastOKAt, lastErr: &s.subscriptionLastErr,
+		refreshLimit: s.reginfoPushRefreshLimit(),
 	}
 }
 
@@ -37,7 +39,31 @@ func (f subscriptionFields) refreshDelay(expires time.Duration) time.Duration {
 	if f.mwi {
 		return mwiSubscriptionRefreshDelay(expires)
 	}
-	return subscriptionRefreshDelay(expires)
+	delay := subscriptionRefreshDelay(expires)
+	// Refresh the existing dialog rather than rotating the registration/SA.
+	// Keep the negotiated expiry and all failure Retry-After gates intact.
+	if f.refreshLimit > 0 && delay > f.refreshLimit && f.lifecycle.retryAt.IsZero() && !f.retryBlocked() {
+		return f.refreshLimit
+	}
+	return delay
+}
+
+// These profiles repeatedly lost idle reverse TCP flows. Vodafone DE also
+// rejects the resulting authenticated REGISTER refresh with 403; retain its
+// accepted subscription and exercise the downlink before the idle flow dies.
+// RFC 6665 allows an in-dialog subscription refresh and requires a NOTIFY,
+// providing legitimate downlink traffic instead of unacknowledged port-s CRLF.
+// This is a carrier-scoped interoperability trial, not a generic SIP timer.
+func (s *Service) reginfoPushRefreshLimit() time.Duration {
+	if s == nil || s.cfg == nil {
+		return 0
+	}
+	switch s.cfg.CarrierPresetID {
+	case giffgaffCarrierPresetID, "smart_ph_51503", "vodafone_de_26202":
+		return 90 * time.Second
+	default:
+		return 0
+	}
 }
 
 func (f subscriptionFields) setExpiry(now time.Time, expires time.Duration) {

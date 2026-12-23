@@ -6,6 +6,7 @@ import ListSkeleton from './ListSkeleton.vue'
 import StatusLight from './StatusLight.vue'
 import type { DeviceMgmtListItem } from '../types/api'
 import { isControlOnline, isRadioRegistered, lifecycleStatusLabel, primaryLifecycleStatus } from '../utils/deviceLifecycle'
+import { groundwireDialPrefixes } from '../utils/groundwireDialPrefixes'
 
 const props = defineProps<{
   loading: boolean
@@ -136,9 +137,16 @@ const secondaryStatus = (d: DeviceMgmtListItem) => {
                   {{ secondaryStatus(d) }}
                 </div>
               </div>
-              <div class="flex items-center gap-2">
-                <StatusLight :tone="primaryStatus(d).tone" size="sm" :animated="primaryStatus(d).animated" />
-                <el-tag size="small" :type="primaryStatus(d).tag">{{ primaryStatus(d).label }}</el-tag>
+              <div class="flex shrink-0 flex-col items-end gap-1.5">
+                <div class="flex items-center gap-2">
+                  <StatusLight :tone="primaryStatus(d).tone" size="sm" :animated="primaryStatus(d).animated" />
+                  <el-tag size="small" :type="primaryStatus(d).tag">{{ primaryStatus(d).label }}</el-tag>
+                </div>
+                <span v-if="groundwireDialPrefixes[d.id]"
+                  class="text-[11px] font-mono whitespace-nowrap text-indigo-600 dark:text-indigo-300"
+                  title="Groundwire 拨号前缀，后接电话号码">
+                  拨号 {{ groundwireDialPrefixes[d.id] }}
+                </span>
               </div>
             </div>
           </button>

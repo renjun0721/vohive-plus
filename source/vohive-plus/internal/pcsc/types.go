@@ -10,6 +10,7 @@ import (
 const HardwareKind = "pcsc"
 
 var (
+	ErrInvalidICCID        = errors.New("pcsc: card returned an invalid ICCID")
 	ErrUnsupported         = errors.New("pcsc: platform is not supported")
 	ErrUnavailable         = errors.New("pcsc: service is unavailable")
 	ErrReaderNotFound      = errors.New("pcsc: reader not found")

@@ -48,9 +48,13 @@ func (p *Pool) addPCSCWorkerFromConfig(devCfg config.DeviceConfig, attempt uint6
 		return nil, err
 	}
 	if err := w.RefreshIdentityLive(nil, "pcsc_startup"); err != nil {
-		p.removeWorkerRegistrationIfCurrent(w)
-		_ = deviceBackend.Close()
-		return nil, err
+		if !canManageUnprovisionedPCSCEUICC(err, w.EsimMgr.GetEIDs) {
+			p.removeWorkerRegistrationIfCurrent(w)
+			_ = deviceBackend.Close()
+			return nil, err
+		}
+		w.pcscManagementOnly.Store(true)
+		logger.Info("PC/SC eUICC 已就绪，可管理配置文件；当前无可用 SIM 身份", "device", devCfg.ID)
 	}
 	w.setCachedHealthy(true)
 	p.PersistIdentityState(w)
@@ -59,6 +63,36 @@ func (p *Pool) addPCSCWorkerFromConfig(devCfg config.DeviceConfig, attempt uint6
 	}
 	logger.Info("PC/SC 读卡器设备已启动", "device", devCfg.ID, "reader", reader.Name, "usb_path", reader.USBPath)
 	return w, nil
+}
+
+// An eUICC without an enabled profile may have no ICCID/USIM yet. Keep its
+// management worker only after a successful, read-only EID probe. Never turn
+// PIN, transport, or unrelated failures into an apparently usable SIM.
+func canManageUnprovisionedPCSCEUICC(identityErr error, probe func() ([]esim.EUICCInfo, error)) bool {
+	if !errors.Is(identityErr, pcsc.ErrInvalidICCID) && !errors.Is(identityErr, pcsc.ErrUSIMUnavailable) {
+		return false
+	}
+	infos, err := probe()
+	if err != nil {
+		return false
+	}
+	for _, info := range infos {
+		eid := strings.TrimSpace(info.EID)
+		if len(eid) != 32 {
+			continue
+		}
+		valid := true
+		for _, digit := range eid {
+			if digit < '0' || digit > '9' {
+				valid = false
+				break
+			}
+		}
+		if valid {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *Pool) sharedPCSCService() *pcsc.Service {
@@ -220,4 +254,15 @@ func (p *Pool) newPCSCEsimManager(worker *Worker, service *pcsc.Service, selecto
 			onPhase(token, phase)
 		},
 	})
+}
+
+// IsUnprovisionedEUICC reports a verified management-only eUICC, never a failed
+// modem or an unverified reader. A newly activated identity ends this state.
+func (w *Worker) IsUnprovisionedEUICC() bool {
+	if w == nil || !w.pcscManagementOnly.Load() {
+		return false
+	}
+	w.cacheMu.RLock()
+	defer w.cacheMu.RUnlock()
+	return w.state.Identity.ICCID == "" && w.state.Identity.TargetICCID == "" && w.state.Identity.IMSI == ""
 }

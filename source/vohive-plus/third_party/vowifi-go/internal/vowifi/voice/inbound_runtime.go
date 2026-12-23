@@ -7,6 +7,7 @@ import (
 
 	"github.com/iniwex5/vowifi-go/internal/vowifi/events"
 	"github.com/iniwex5/vowifi-go/internal/vowifi/imscore"
+	"github.com/iniwex5/vowifi-go/internal/vowifi/logging"
 	"github.com/iniwex5/vowifi-go/internal/vowifi/voice/callstate"
 )
 
@@ -110,6 +111,7 @@ func (a *Agent) handleInboundInvite(request imscore.InboundVoiceRequest, call *C
 		a.maybeStartInboundClient(call)
 		return voiceResult(0), nil
 	}
+
 	status, err = a.beginInboundInvite(call, request)
 	if status != 0 || err != nil {
 		return voiceResult(status), err
@@ -145,6 +147,9 @@ func (a *Agent) beginInboundInvite(call *Call, request imscore.InboundVoiceReque
 		call.SetClientCallID(call.CallID() + "-" + voiceHex(16))
 	}
 	call.applyInboundSessionTimer(request.Supported, request.SessionExpires, request.MinSE)
+	logging.Info("IMS inbound voice session timer", "device", a.deviceID,
+		"expires_seconds", int(call.voiceSessionExpires().Seconds()),
+		"refresher", call.sessionRefresherValue(), "min_se_seconds", int(call.sessionMinSEValue().Seconds()))
 	if request.ServerInvite != nil {
 		if _, err := a.rejectStoredServerInvite(call, 100); err != nil {
 			a.releaseInboundCall(call, err, false)

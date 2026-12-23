@@ -42,7 +42,9 @@ func (s *Service) queueGiffgaffPortSUnavailable(err error) bool {
 	}
 	if !s.startPCSCFRecovery(func() {
 		defer s.finishPCSCFRecovery()
-		s.registerMu.Lock()
+		if !s.lockVoiceSafeRecoveryRegistration() {
+			return
+		}
 		defer s.registerMu.Unlock()
 		s.recoverGiffgaffPortSUnavailableLocked(registrar, registrationGeneration, closed, err)
 	}) {

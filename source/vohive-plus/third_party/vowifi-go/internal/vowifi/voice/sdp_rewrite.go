@@ -110,16 +110,64 @@ func codecPTMapping(remote, client *SDPInfo) map[int]int {
 	if remote == nil || client == nil {
 		return mapping
 	}
+	// Reserve identities first. A second AMR variant in the offer must not
+	// acquire the selected client's PT and overwrite its reverse RTP mapping.
+	usedRemote, usedClient := make(map[int]bool), make(map[int]bool)
 	for _, remoteCodec := range remote.Codecs {
-		if remoteCodec.PayloadType < dynamicPayloadStart {
+		for _, clientCodec := range client.Codecs {
+			if remoteCodec.PayloadType == clientCodec.PayloadType &&
+				codecPayloadCompatible(remoteCodec, clientCodec) {
+				usedRemote[remoteCodec.PayloadType] = true
+				usedClient[clientCodec.PayloadType] = true
+				break
+			}
+		}
+	}
+	for _, remoteCodec := range remote.Codecs {
+		if remoteCodec.PayloadType < dynamicPayloadStart || usedRemote[remoteCodec.PayloadType] {
 			continue
 		}
-		clientCodec := client.FindCodec(remoteCodec.Name, remoteCodec.ClockRate, remoteCodec.Channels)
-		if clientCodec != nil && clientCodec.PayloadType != remoteCodec.PayloadType {
+		for _, clientCodec := range client.Codecs {
+			if usedClient[clientCodec.PayloadType] || !codecPayloadCompatible(remoteCodec, clientCodec) {
+				continue
+			}
 			mapping[remoteCodec.PayloadType] = clientCodec.PayloadType
+			usedRemote[remoteCodec.PayloadType] = true
+			usedClient[clientCodec.PayloadType] = true
+			break
 		}
 	}
 	return mapping
+}
+
+func codecPayloadCompatible(remote, client CodecInfo) bool {
+	if !strings.EqualFold(remote.Name, client.Name) || remote.ClockRate != client.ClockRate || remote.Channels != client.Channels {
+		return false
+	}
+	if !strings.EqualFold(remote.Name, "AMR") && !strings.EqualFold(remote.Name, "AMR-WB") {
+		return true
+	}
+	// The relay changes PT labels, never AMR packet framing. Mode/rate choices
+	// may vary, but these parameters change the packet layout itself.
+	remoteFormat, clientFormat := amrPacketFormat(remote.Fmtp), amrPacketFormat(client.Fmtp)
+	return remoteFormat == clientFormat
+}
+
+func amrPacketFormat(fmtp string) [4]string {
+	format := [4]string{"0", "0", "0", "0"}
+	keys := [4]string{"octet-align", "crc", "robust-sorting", "interleaving"}
+	for _, field := range strings.Split(fmtp, ";") {
+		key, value, ok := strings.Cut(field, "=")
+		if !ok {
+			continue
+		}
+		for index, wanted := range keys {
+			if strings.EqualFold(strings.TrimSpace(key), wanted) {
+				format[index] = strings.TrimSpace(value)
+			}
+		}
+	}
+	return format
 }
 
 func rewriteClientSDPLine(

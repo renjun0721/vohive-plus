@@ -1,7 +1,57 @@
 <script setup lang="ts">
-defineProps<{ disabled?: boolean }>()
+import { onBeforeUnmount, watch } from 'vue'
 
-defineEmits<{ digit: [digit: string] }>()
+const props = defineProps<{ disabled?: boolean; allowPlus?: boolean }>()
+const emit = defineEmits<{ digit: [digit: string] }>()
+let holdTimer: ReturnType<typeof setTimeout> | undefined
+let activePointer: number | undefined
+let activeDigit = ''
+let longPressed = false
+
+function clearHold() {
+  clearTimeout(holdTimer)
+  holdTimer = undefined
+}
+
+function cancelHold() {
+  clearHold()
+  activePointer = undefined
+  activeDigit = ''
+}
+
+function startHold(event: PointerEvent, digit: string) {
+  if (!event.isPrimary || event.button !== 0 || props.disabled) return
+  event.preventDefault()
+  cancelHold()
+  activePointer = event.pointerId
+  activeDigit = digit
+  longPressed = false
+  if (!props.allowPlus || digit !== '0') return
+  holdTimer = setTimeout(() => {
+    holdTimer = undefined
+    if (props.disabled || !props.allowPlus || activePointer === undefined) return
+    longPressed = true
+    emit('digit', '+')
+  }, 500)
+}
+
+function release(event: PointerEvent) {
+  if (event.pointerId !== activePointer) return
+  event.preventDefault()
+  const digit = activeDigit
+  const emitDigit = !longPressed && !props.disabled
+  cancelHold()
+  if (emitDigit) emit('digit', digit)
+}
+
+function keyboardClick(digit: string, event: MouseEvent) {
+  // Touch/mouse input is handled immediately at pointerup; skip its synthetic click.
+  if (event.detail === 0 && !props.disabled) emit('digit', digit)
+}
+
+watch(() => props.disabled, (disabled) => { if (disabled) cancelHold() })
+watch(() => props.allowPlus, clearHold)
+onBeforeUnmount(cancelHold)
 
 const keys = [
   { digit: '1', letters: '' }, { digit: '2', letters: 'ABC' }, { digit: '3', letters: 'DEF' },
@@ -20,7 +70,13 @@ const keys = [
       class="dial-key"
       :disabled="disabled"
       :aria-label="`按键 ${key.digit}${key.letters ? `，${key.letters}` : ''}`"
-      @click="$emit('digit', key.digit)"
+      @pointerdown="startHold($event, key.digit)"
+      @pointerup="release"
+      @pointerleave="cancelHold"
+      @pointercancel="cancelHold"
+      @contextmenu.prevent
+      @selectstart.prevent
+      @click="keyboardClick(key.digit, $event)"
     >
       <span>{{ key.digit }}</span>
       <small>{{ key.letters || '&nbsp;' }}</small>
@@ -49,16 +105,24 @@ const keys = [
   background: var(--ui-surface-muted);
   color: var(--ui-text);
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
   transition: border-color 160ms ease, background-color 160ms ease, transform 120ms ease;
 }
 
+@media (hover: hover) {
 .dial-key:hover:not(:disabled) {
   border-color: var(--ui-primary);
   background: color-mix(in srgb, var(--ui-primary) 9%, var(--ui-surface));
 }
 
+}
+
 .dial-key:active:not(:disabled) { transform: scale(.96); }
 .dial-key:disabled { cursor: not-allowed; opacity: .45; }
+.dial-key span, .dial-key small { pointer-events: none; }
 .dial-key span { font-family: "v-mono", monospace; font-size: 22px; line-height: 1; }
 .dial-key small { min-height: 12px; margin-top: 4px; color: var(--ui-text-muted); font-size: 9px; letter-spacing: .12em; }
 

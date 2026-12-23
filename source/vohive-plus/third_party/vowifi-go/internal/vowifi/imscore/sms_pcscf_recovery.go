@@ -45,7 +45,9 @@ func (s *Service) recoverPCSCFAfterMTReportReject(
 	unavailableUntil time.Time,
 ) {
 	defer s.finishPCSCFRecovery()
-	s.registerMu.Lock()
+	if !s.lockVoiceSafeRecoveryRegistration() {
+		return
+	}
 	defer s.registerMu.Unlock()
 	if s.stopped() {
 		return

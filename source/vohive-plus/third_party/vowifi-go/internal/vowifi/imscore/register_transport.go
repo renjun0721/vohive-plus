@@ -407,6 +407,13 @@ func (s *Service) portSReconnectWatchFired(generation uint64, registrar string) 
 		return
 	}
 	s.protectedConnMu.Unlock()
+	if s.deferPortSWatchForVoice() {
+		return
+	}
+	if s.pcscfRecoveryPending.Load() {
+		s.schedulePortSReconnectWatchAt(time.Now().Add(voiceRecoveryWatchDelay))
+		return
+	}
 	if s.portSRecoveryAwaitingFlow.Swap(false) {
 		s.backoffMissingPortSAfterRegister()
 		return

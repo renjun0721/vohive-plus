@@ -157,3 +157,23 @@ func TestDeleteSMSThreadByICCIDDoesNotDeleteSharedIMSIThread(t *testing.T) {
 		t.Fatalf("remaining shared-IMSI thread messages=%d, want 1", remaining)
 	}
 }
+
+func TestBlankEUICCContactsAreEmptyAndDoNotReadOtherSIMHistory(t *testing.T) {
+	// No database is installed: a blank card must not query any global history.
+	previousDB := db.DB
+	db.DB = nil
+	t.Cleanup(func() { db.DB = previousDB })
+	pool := device.NewPool(&config.Config{})
+	t.Cleanup(func() { _ = pool.Shutdown() })
+	worker := &device.Worker{ID: "blank"}
+	setNestedPrivateField(t, worker, []string{"pcscManagementOnly", "v"}, uint32(1))
+	setNestedPrivateField(t, pool, []string{"workers"}, map[string]*device.Worker{"blank": worker})
+	server := &Server{pool: pool}
+	router := gin.New()
+	router.GET("/sms/contacts", server.handleGetSMSContacts)
+	recorder := httptest.NewRecorder()
+	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/sms/contacts?device_id=blank", nil))
+	if recorder.Code != http.StatusOK || recorder.Body.String() != "[]" {
+		t.Fatalf("status=%d body=%s", recorder.Code, recorder.Body.String())
+	}
+}

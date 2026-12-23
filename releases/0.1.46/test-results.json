@@ -1,0 +1,61 @@
+{
+  "counts": {
+    "backend": {
+      "passed": 2777,
+      "failed": 0,
+      "skipped": 3,
+      "skip_names": [
+        "github.com/yibaiba/hideck/internal/audiotranscode/TestPersonalNativeCodecsWithSyntheticAudio",
+        "github.com/yibaiba/hideck/internal/audiotranscode/TestNativeTranscodeWhenConfigured",
+        "github.com/yibaiba/hideck/internal/phone/TestCaptionsWithActualLocalModelsAndTelephoneRTP"
+      ]
+    },
+    "vowifi-backend": {
+      "passed": 2566,
+      "failed": 0,
+      "skipped": 0,
+      "skip_names": []
+    },
+    "targeted-race": {
+      "passed": 3073,
+      "failed": 0,
+      "skipped": 1,
+      "skip_names": [
+        "github.com/yibaiba/hideck/internal/phone/TestCaptionsWithActualLocalModelsAndTelephoneRTP"
+      ]
+    }
+  },
+  "logs": {
+    "focused": {
+      "sha256": "4a17730dc7bdab198313afaf327ad692c0189383a2d8adfbfbc26f05c1c99c07",
+      "bytes": 52,
+      "exit": 0
+    },
+    "backend": {
+      "sha256": "500afe49a08a0e1befe0b7d41fc310814396c07d46ffb77639acedaf497b2a6e",
+      "bytes": 2812969,
+      "exit": 0
+    },
+    "vowifi-backend": {
+      "sha256": "fe8a327a061ac3689d7dbddbb88f0ec2ed0d80a0e8e6fe63e80c7a7d8d83bd3a",
+      "bytes": 3822873,
+      "exit": 0
+    },
+    "targeted-race": {
+      "sha256": "7ec42e909d80e8d3ea3003cb214bcd687dcf57c3119378ab8ec3f2d4f9e78b4e",
+      "bytes": 4542086,
+      "exit": 0
+    },
+    "vet": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exit": 0
+    },
+    "build": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exit": 0
+    }
+  },
+  "baseline_regression_exit": 1
+}

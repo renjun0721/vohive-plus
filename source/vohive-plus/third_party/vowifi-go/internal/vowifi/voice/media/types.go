@@ -96,6 +96,9 @@ type RTPRelay struct {
 	dtmfSequenceOffset  uint16
 	dtmfLastRTPPacketAt time.Time
 	sendPaused          uint32
+
+	// Appended to preserve the recovered struct field prefix.
+	lastForwardedRTCP atomic.Int64
 }
 
 // RTPMonitor stores monotonic media activity timestamps as Unix nanoseconds.

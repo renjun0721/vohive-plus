@@ -180,9 +180,13 @@ func setCallClientSDP(call *Call, raw []byte) {
 }
 
 func applyRelayPTMapping(relay *media.RTPRelay, mapping map[int]int) {
+	// Replace the complete mapping for each negotiation, including an empty
+	// one, so an earlier offer cannot keep rewriting the selected answer PT.
+	lanToIMS := make(map[int]int, len(mapping))
 	for imsPayloadType, clientPayloadType := range mapping {
-		relay.SetPTMapping(imsPayloadType, clientPayloadType)
+		lanToIMS[clientPayloadType] = imsPayloadType
 	}
+	relay.SetPTMapping(lanToIMS)
 }
 
 // ProcessIncomingIMSSDPCurrent retains the displaced parser-only helper.

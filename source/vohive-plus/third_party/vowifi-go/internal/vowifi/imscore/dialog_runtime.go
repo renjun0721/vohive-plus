@@ -74,7 +74,11 @@ func (s *Service) closeDialogHandle(handle *imscoreDialogHandle) error {
 	if dialogs := s.dialogs(); dialogs != nil {
 		dialogs.delete(handle.id)
 	}
-	return closeDialogSessions(handle)
+	err := closeDialogSessions(handle)
+	if !s.stopped() && !s.pcscfRecoveryPending.Load() && s.portSReconnectWaiting.Load() && !s.hasActiveVoiceDialogs() {
+		s.schedulePortSReconnectWatchAt(time.Now())
+	}
+	return err
 }
 
 // SendDialogRequest sends a structured request using the retained dialog route.

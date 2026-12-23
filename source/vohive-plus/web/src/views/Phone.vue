@@ -16,6 +16,7 @@ import {
   Speaker224Regular
 } from '@vicons/fluent'
 import PageHeader from '../components/PageHeader.vue'
+import CallCaptionsPanel from '../components/CallCaptionsPanel.vue'
 import { t } from '../i18n'
 import PhoneCallHistory from '../components/PhoneCallHistory.vue'
 import PhoneContactsPanel from '../components/PhoneContactsPanel.vue'
@@ -61,8 +62,10 @@ watch(() => phone.history.map((item) => `${item.device_id}\u0000${item.peer}`).j
     if (record.peer) void identities.resolve(record.peer, record.device_id)
   }
 }, { immediate: true })
-watch([callee, selectedDevice], ([value, deviceId]) => {
-  if (CALLEE_PATTERN.test(value)) void identities.resolve(value, deviceId)
+watch([callee, selectedDevice], ([value, deviceId], _, onCleanup) => {
+  if (!CALLEE_PATTERN.test(value)) return
+  const timer = setTimeout(() => { void identities.resolve(value, deviceId) }, 300)
+  onCleanup(() => clearTimeout(timer))
 })
 
 onMounted(async () => {
@@ -379,6 +382,8 @@ async function sendDTMF(digit: string) {
       <button type="button" aria-label="关闭错误提示" @click="phone.clearError(); phone.eventError = ''">×</button>
     </div>
 
+    <CallCaptionsPanel />
+
     <section class="phone-workspace ui-card ui-workspace-glow">
       <div class="phone-grid">
       <section class="phone-console" aria-labelledby="phone-console-title">
@@ -643,7 +648,7 @@ async function sendDTMF(digit: string) {
             <small v-else-if="identities.subtitleFor(callee, selectedDevice)" class="callee-hint">{{ identities.titleFor(callee, selectedDevice) }}{{ identities.subtitleFor(callee, selectedDevice) ? ` · ${identities.subtitleFor(callee, selectedDevice)}` : '' }}</small>
           </div>
 
-          <PhoneDialPad @digit="appendDigit" />
+          <PhoneDialPad :allow-plus="!callee" @digit="appendDigit" />
 
           <div class="call-mode-actions" aria-label="呼叫模式">
             <button

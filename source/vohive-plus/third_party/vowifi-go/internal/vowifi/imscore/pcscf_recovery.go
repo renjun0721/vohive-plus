@@ -137,7 +137,9 @@ func (s *Service) recoverPCSCFAfter503(
 	decision pcscf503RecoveryDecision,
 ) {
 	defer s.finishPCSCFRecovery()
-	s.registerMu.Lock()
+	if !s.lockVoiceSafeRecoveryRegistration() {
+		return
+	}
 	defer s.registerMu.Unlock()
 	if s.stopped() {
 		return

@@ -9,6 +9,7 @@ import (
 
 	"github.com/iniwex5/vowifi-go/internal/vowifi/imscore"
 	"github.com/iniwex5/vowifi-go/internal/vowifi/imsendpoint"
+	"github.com/iniwex5/vowifi-go/internal/vowifi/logging"
 	"github.com/iniwex5/vowifi-go/internal/vowifi/voice/media"
 )
 
@@ -103,6 +104,11 @@ func (a *Agent) applyInboundAnswer(call *Call, answer string) (InboundAnswer, er
 		return InboundAnswer{}, err
 	}
 	ExtractAndApplyPTMapping(call, []byte(call.remoteSDPValue()))
+	offerInfo, _ := ParseSDP([]byte(call.remoteSDPValue()))
+	answerInfo, _ := ParseSDP([]byte(answer))
+	logging.Info("IMS inbound audio codec selection", "device", a.deviceID,
+		"offered_codecs", audioCaptureCodecs(offerInfo),
+		"selected_codecs", audioCaptureCodecs(answerInfo))
 	call.setLocalSDP(answer, string(imsAnswer))
 	markLocalSDPSessionEstablished(call)
 	return InboundAnswer{CallID: call.CallID(), OfferSDP: call.clientRemoteSDPValue(), State: call.CallState().String()}, nil

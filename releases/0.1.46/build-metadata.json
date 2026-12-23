@@ -1,0 +1,14 @@
+{
+  "version": "0.1.46-personal-classic",
+  "source_commit": "679beca8b6f9dc0db4158c10b043aa8a463bf8f8",
+  "build_time": "2026-12-23T02:08:21Z",
+  "binary_sha256": "94f5111d637ed8f6159197a6f31b17d0c1fb4ced990bb88e2e29d7f2f93096a5",
+  "exit_code": 0,
+  "frontend_changed": false,
+  "selected_upstream": "fc85b662db9e935718dae77f231d69df50d045b8",
+  "real_sms_calls_or_notifications_tested": false,
+  "production_upgrade_from": "0.1.43-personal-classic",
+  "public_source_previous_version": "0.1.25-personal-classic",
+  "runtime_image": "vohive-plus-personal:0.1.46",
+  "runtime_base": "vohive-plus-personal:0.1.25"
+}

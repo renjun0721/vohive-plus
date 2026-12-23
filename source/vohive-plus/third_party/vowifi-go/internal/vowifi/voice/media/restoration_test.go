@@ -156,7 +156,7 @@ func TestRTCPKeepaliveWireSuppressionAndTimerReplacement(t *testing.T) {
 	silent := newRTPRelay(nil, nil, silentRTCP, nil)
 	silent.remoteAddrRTCP.Store(silentPeer.LocalAddr().(*net.UDPAddr))
 	silent.Monitor = NewRTPMonitor()
-	silent.Monitor.UpdateLAN()
+	silent.lastForwardedRTCP.Store(time.Now().UnixNano())
 	silent.mu.Lock()
 	silent.active = true
 	silent.mu.Unlock()
@@ -166,7 +166,7 @@ func TestRTCPKeepaliveWireSuppressionAndTimerReplacement(t *testing.T) {
 	}
 	buffer := make([]byte, len(emptyReceiverReport))
 	if _, _, err := silentPeer.ReadFromUDP(buffer); !isRTPRelayReadTimeout(err) {
-		t.Fatalf("recent outbound activity did not suppress RTCP keepalive: %v", err)
+		t.Fatalf("recent forwarded RTCP did not suppress RTCP keepalive: %v", err)
 	}
 	silent.Stop()
 }
